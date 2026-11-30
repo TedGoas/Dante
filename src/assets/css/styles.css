@@ -3704,7 +3704,7 @@ hr {
   min-width: 0;
 }
 
-.think-figure__axis > span {
+.think-figure__axis > span:not(.think-figure__arrow) {
   flex: 0 1 auto;
   min-width: 0;
 }
