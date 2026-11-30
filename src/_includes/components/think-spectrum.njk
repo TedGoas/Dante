@@ -1,7 +1,6 @@
 <figure class="think-figure think-figure--wide think-spectrum">
   <figcaption class="think-figure__caption">
     <strong class="think-figure__heading">What AI should automate</strong>
-    <span class="think-figure__summary">The column a task lands in is a design decision, not a model decision.</span>
   </figcaption>
   <ol class="think-spectrum__columns">
     <li class="think-spectrum__column think-spectrum__column--low">
@@ -10,9 +9,10 @@
       <strong class="think-figure__title">AI handles it</strong>
       {% include "components/think-dash-rule.njk" %}
       <ul class="think-spectrum__examples">
-        <li>Routine customer questions</li>
-        <li>Call wrap-up notes, cut from minutes to about 30 seconds</li>
-        <li>Summarizing a long ticket thread</li>
+        <li>Answer routine FAQ questions</li>
+        <li>Summarize a long email thread</li>
+        <li>Suggest calendar times for a meeting</li>
+        <li>Autofill a form from info you already entered</li>
       </ul>
     </li>
     <li class="think-spectrum__column think-spectrum__column--middle">
@@ -22,20 +22,21 @@
       {% include "components/think-dash-rule.njk" %}
       <ul class="think-spectrum__examples">
         <li>Refunds under a set dollar amount</li>
-        <li>Replies drafted, not sent</li>
-        <li>QA scores on every call, spot-checked by a person</li>
-        <li>Hands off to a person when unsure</li>
+        <li>Auto-schedule a meeting only inside work hours</li>
+        <li>Change a shipping address before the package ships</li>
+        <li>Hands off to a person when confidence is low</li>
       </ul>
     </li>
     <li class="think-spectrum__column think-spectrum__column--high">
       {% include "components/think-frame.njk" %}
       <span class="think-figure__kicker">High stakes</span>
-      <strong class="think-figure__title">A person decides, or the steps are fixed</strong>
+      <strong class="think-figure__title">A person or workflow steps in</strong>
       {% include "components/think-dash-rule.njk" %}
       <ul class="think-spectrum__examples">
-        <li>Payroll and finance</li>
-        <li>Health</li>
-        <li>Legal paperwork</li>
+        <li>Payroll and moving money</li>
+        <li>Health records and medical advice</li>
+        <li>Legal contracts</li>
+        <li>Changing someone’s account ownership</li>
       </ul>
     </li>
   </ol>
