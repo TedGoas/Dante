@@ -3621,8 +3621,8 @@ hr {
   --think-dash: color-mix(in srgb, var(--color-site-fg) 18%, var(--color-site-bg));
   --think-faint: color-mix(in srgb, var(--color-site-fg) 14%, var(--color-site-bg));
   --think-ink: var(--color-site-fg);
-  --think-muted: color-mix(in srgb, var(--color-site-fg) 58%, var(--color-site-bg));
-  --think-quiet: color-mix(in srgb, var(--color-site-fg) 44%, var(--color-site-bg));
+  --think-muted: color-mix(in srgb, var(--color-site-fg) 62%, var(--color-site-bg));
+  --think-quiet: color-mix(in srgb, var(--color-site-fg) 62%, var(--color-site-bg)); /* match --color-site-fg-muted AA floor */
   margin: 2.5rem 0;
   padding: clamp(1rem, 3vw, 2rem);
   background: var(--think-panel);
@@ -3699,8 +3699,14 @@ hr {
 .think-figure__axis {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.think-figure__axis > span {
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 /* Hand-ink axis arrow: flex line + fixed head (avoids stretching the tip) */
@@ -3756,7 +3762,8 @@ hr {
 /* --- Process: two swim lanes, six steps --- */
 .think-process__grid {
   display: grid;
-  grid-template-columns: 1.5rem repeat(6, minmax(0, 1fr));
+  /* 2.25rem lane: Architects Daughter at 0.9375rem needs more than 1.5rem */
+  grid-template-columns: 2.25rem repeat(6, minmax(0, 1fr));
   grid-template-rows: auto auto auto;
   column-gap: var(--think-gap);
 }
@@ -3790,10 +3797,10 @@ hr {
 /* Process lane: span the full figure (SVG needs an explicit width) */
 .think-process__lane .think-figure__dash {
   position: absolute;
-  left: 1.75rem;
+  left: 2.5rem;
   right: 0;
   bottom: 0;
-  width: calc(100% - 1.75rem);
+  width: calc(100% - 2.5rem);
   margin: 0;
 }
 
@@ -3858,7 +3865,8 @@ hr {
   margin-top: 1rem !important;
 }
 
-@media (max-width: 56rem) {
+/* Stack before six handwriting columns crush (was 56rem; overflow just above that) */
+@media (max-width: 72rem) {
   .think-process__grid {
     display: block;
   }
