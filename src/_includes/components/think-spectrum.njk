@@ -5,6 +5,7 @@
   </figcaption>
   <ol class="think-spectrum__columns">
     <li class="think-spectrum__column think-spectrum__column--low">
+      {% include "components/think-frame.njk" %}
       <span class="think-figure__kicker">Low stakes</span>
       <strong class="think-figure__title">AI handles it</strong>
       <ul class="think-spectrum__examples">
@@ -14,6 +15,7 @@
       </ul>
     </li>
     <li class="think-spectrum__column think-spectrum__column--middle">
+      {% include "components/think-frame.njk" %}
       <span class="think-figure__kicker">The messy middle</span>
       <strong class="think-figure__title">AI acts within limits</strong>
       <ul class="think-spectrum__examples">
@@ -24,6 +26,7 @@
       </ul>
     </li>
     <li class="think-spectrum__column think-spectrum__column--high">
+      {% include "components/think-frame.njk" %}
       <span class="think-figure__kicker">High stakes</span>
       <strong class="think-figure__title">A person decides, or the steps are fixed</strong>
       <ul class="think-spectrum__examples">
@@ -35,7 +38,7 @@
   </ol>
   <p class="think-figure__axis think-spectrum__axis">
     <span>Cheap mistakes</span>
-    <span class="think-figure__arrow" aria-hidden="true"></span>
+    {% include "components/think-arrow.njk" %}
     <span class="visually-hidden">to</span>
     <span>Costly mistakes</span>
   </p>

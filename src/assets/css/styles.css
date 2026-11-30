@@ -3605,15 +3605,17 @@ hr {
 
 /*
  * How I Think diagrams (think-process, think-spectrum, think-doors partials).
- * HTML/CSS only. Minimal schematic style: tinted panel, 1px boxes, small radius,
- * monochrome. Diagrams (only) use a system monospace stack — an explicit
- * exception to the two-font lock; swap --think-font to var(--font-sans) to revert.
- * --wide figures break out to the right of the left-aligned reading column.
+ * Schematic notebook: tinted panel, monochrome. Box frames, axis arrows, and
+ * the process lane rule are single thin SVG strokes with slightly imperfect
+ * paths (marker/pencil, no turbulence filter) — static, no animation.
+ * Body type: Architects Daughter (diagrams-only exception). Figure title +
+ * summary stay system mono. --wide figures break out to the right of the
+ * left-aligned reading column.
  */
 .think-figure {
-  --think-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --think-font: "Architects Daughter", cursive;
+  --think-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --think-gap: 0.75rem;
-  --think-radius: 3px;
   --think-panel: color-mix(in srgb, var(--color-site-fg) 4%, var(--color-site-bg));
   --think-line: color-mix(in srgb, var(--color-site-fg) 26%, var(--color-site-bg));
   --think-faint: color-mix(in srgb, var(--color-site-fg) 14%, var(--color-site-bg));
@@ -3624,9 +3626,11 @@ hr {
   padding: clamp(1rem, 3vw, 2rem);
   background: var(--think-panel);
   font-family: var(--think-font);
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--think-muted);
+  overflow: visible;
 }
 
 /* Wide figures span the full layout width (right edge lines up with the nav). */
@@ -3660,28 +3664,33 @@ hr {
 .think-figure__kicker,
 .think-figure__axis,
 .think-process__lane {
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
+  font-size: 0.9375rem; /* 15px */
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  font-weight: 400;
   color: var(--think-quiet);
 }
 
 .think-figure__title {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 400;
   color: var(--think-ink);
 }
 
-/* Title + summary at the top of the panel */
+/* Title + summary at the top of the panel — mono, not handwriting */
 .think-figure__caption {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   max-width: 43rem;
   margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--think-font-mono);
+  font-size: 0.8125rem; /* 13px — original diagram mono size */
+  line-height: 1.45;
 }
 
 .think-figure__heading {
+  font-size: 0.875rem; /* 14px */
   font-weight: 600;
   color: var(--think-ink);
 }
@@ -3693,36 +3702,54 @@ hr {
   white-space: nowrap;
 }
 
+/* Hand-ink axis arrow: flex line + fixed head (avoids stretching the tip) */
 .think-figure__arrow {
-  position: relative;
+  display: flex;
+  align-items: center;
   flex: 1 1 auto;
   min-width: 2rem;
-  height: 1px;
-  background: var(--think-line);
+  gap: 0.125rem;
+  height: 0.75rem;
+  color: var(--think-line);
+  overflow: visible;
+  pointer-events: none;
 }
 
-.think-figure__arrow::after {
-  content: "";
+.think-figure__arrow-line {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 0.5rem;
+  overflow: visible;
+}
+
+.think-figure__arrow-head {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  overflow: visible;
+}
+
+/* Hand-ink box frame (think-frame.njk) — single thin marker stroke */
+.think-figure__frame {
   position: absolute;
-  right: 0;
-  top: 50%;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-top: 1px solid var(--think-line);
-  border-right: 1px solid var(--think-line);
-  transform: translateY(-50%) rotate(45deg);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--think-line);
+  overflow: visible;
+  pointer-events: none;
 }
 
-/* Shared box */
+/* Shared box — frame SVG draws the border; padding keeps type clear of the stroke */
 .think-process__step,
 .think-spectrum__column,
 .think-doors__door {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.75rem 0.875rem;
-  border: 1px solid var(--think-line);
-  border-radius: var(--think-radius);
+  padding: 1.125rem 1.25rem;
+  overflow: visible;
 }
 
 /* --- Process: two swim lanes, six steps --- */
@@ -3734,6 +3761,7 @@ hr {
 }
 
 .think-process__lane {
+  position: relative;
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
@@ -3741,11 +3769,23 @@ hr {
 
 .think-process__lane--human {
   grid-row: 1;
-  border-bottom: 1px dashed var(--think-faint);
 }
 
 .think-process__lane--ai {
   grid-row: 2;
+}
+
+/* Hand-ink dashed lane divider (think-lane-rule.njk) */
+.think-process__lane-rule {
+  position: absolute;
+  left: 1.75rem;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: 0.4rem;
+  color: var(--think-faint);
+  overflow: visible;
+  pointer-events: none;
 }
 
 .think-process__lane span {
