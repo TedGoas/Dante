@@ -85,12 +85,16 @@ export function AiSuggestion({
     if (editing) inputRef.current?.select()
   }, [editing])
 
+  // Only react to signals sent after mount. The parent's counter never
+  // resets, so a stale value must not open the editor on the next field.
+  const seenSignal = React.useRef(editSignal)
   React.useEffect(() => {
+    if (editSignal === seenSignal.current) return
+    seenSignal.current = editSignal
     if (editSignal && state === 'pending') {
       setDraft(value)
       setEditing(true)
     }
-    // Only react to new signals.
   }, [editSignal])
 
   const cell = density === 'cell'

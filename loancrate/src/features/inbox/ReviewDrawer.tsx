@@ -67,7 +67,9 @@ function ReviewWorkspace({ itemParam, demo, onClose, onOpen }: { itemParam: stri
   })
   const ids = React.useMemo(() => groups.flatMap((g) => g.ids), [groups])
   const [origin] = React.useState<Record<string, Folder>>(() => Object.fromEntries(ids.map((id) => [id, inbox.get(id)?.folder ?? 'closer'])))
-  const decided = (id: string) => inbox.get(id)?.folder !== origin[id]
+  // Decided = resolved into Done. Moving an item between sections (e.g. to
+  // Needs judgment) keeps it open in the queue.
+  const decided = (id: string) => origin[id] !== 'done' && inbox.get(id)?.folder === 'done'
 
   const [currentId, setCurrentId] = React.useState<string | undefined>(() => (itemParam && ids.includes(itemParam) ? itemParam : ids.find((id) => !decided(id))))
   const index = currentId ? ids.indexOf(currentId) : -1
