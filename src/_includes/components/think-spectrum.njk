@@ -1,0 +1,49 @@
+<figure class="think-figure think-figure--wide think-spectrum">
+  <figcaption class="think-figure__caption">
+    <strong class="think-figure__heading">What AI should automate</strong>
+  </figcaption>
+  <ol class="think-spectrum__columns">
+    <li class="think-spectrum__column think-spectrum__column--low">
+      {% include "components/think-frame.njk" %}
+      <span class="think-figure__kicker">Low stakes</span>
+      <strong class="think-figure__title">AI handles it</strong>
+      {% include "components/think-dash-rule.njk" %}
+      <ul class="think-spectrum__examples">
+        <li>Answer routine FAQ questions</li>
+        <li>Summarize a long email thread</li>
+        <li>Suggest calendar times for a meeting</li>
+        <li>Autofill a form from info you already entered</li>
+      </ul>
+    </li>
+    <li class="think-spectrum__column think-spectrum__column--middle">
+      {% include "components/think-frame.njk" %}
+      <span class="think-figure__kicker">The messy middle</span>
+      <strong class="think-figure__title">AI acts within limits</strong>
+      {% include "components/think-dash-rule.njk" %}
+      <ul class="think-spectrum__examples">
+        <li>Refunds under a set dollar amount</li>
+        <li>Auto-schedule a meeting only inside work hours</li>
+        <li>Change a shipping address before the package ships</li>
+        <li>Hands off to a person when confidence is low</li>
+      </ul>
+    </li>
+    <li class="think-spectrum__column think-spectrum__column--high">
+      {% include "components/think-frame.njk" %}
+      <span class="think-figure__kicker">High stakes</span>
+      <strong class="think-figure__title">A person or workflow steps in</strong>
+      {% include "components/think-dash-rule.njk" %}
+      <ul class="think-spectrum__examples">
+        <li>Payroll and moving money</li>
+        <li>Health records and medical advice</li>
+        <li>Legal contracts</li>
+        <li>Changing someone’s account ownership</li>
+      </ul>
+    </li>
+  </ol>
+  <p class="think-figure__axis think-spectrum__axis">
+    <span>Cheap mistakes</span>
+    {% include "components/think-arrow.njk" %}
+    <span class="visually-hidden">to</span>
+    <span>Costly mistakes</span>
+  </p>
+</figure>
