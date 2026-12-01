@@ -64,7 +64,7 @@ function DialogBase({
       className={cn(
         'dialog-motion flex-col bg-background p-0 text-foreground shadow-menu backdrop:bg-gray-900/40 open:flex',
         placement === 'right'
-          ? 'my-0 mr-0 ml-auto h-dvh max-h-dvh w-[440px] max-w-[calc(100vw-2rem)]'
+          ? cn('my-0 mr-0 ml-auto h-dvh max-h-dvh max-w-[calc(100vw-2rem)]', width ?? 'w-[440px]')
           : cn('m-auto max-h-[85dvh] max-w-[calc(100vw-2rem)] rounded-2xl', width ?? 'w-[520px]'),
         className
       )}

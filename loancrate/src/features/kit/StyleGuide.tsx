@@ -63,6 +63,8 @@ const sections = [
   ['tool-chips', 'Tool chips'],
   ['selection', 'Selection actions'],
   ['command', 'Command search'],
+  ['inbox', 'Inbox rows'],
+  ['copilot', 'Copilot'],
 ] as const
 
 /** Style guide. `section` (from #/kit/{id}) scrolls that section into view. */

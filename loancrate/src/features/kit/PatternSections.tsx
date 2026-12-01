@@ -23,6 +23,10 @@ import { proposals } from '@/data/proposals'
 import { summaries } from '@/data/summaries'
 import { traceForId } from '@/data/traces'
 import { uploadQueue } from '@/data/uploads'
+import { seedItems } from '@/data/inbox'
+import { Copilot } from '@/features/inbox/Copilot'
+import { CompactRow, ConfidenceBar, QueueRow } from '@/features/inbox/QueueRows'
+import { LoanProgress } from '@/features/inbox/parts'
 import { MOTION } from '@/lib/motion'
 import { Section, Specimen, StateCell } from './layout'
 
@@ -64,6 +68,14 @@ export function PatternSections() {
       </Section>
       <Section id="command" title="Command search" description={<>Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> anywhere, or use the demo below. Arrow keys and Enter; filtering is instant.</>}>
         <CommandDemo />
+      </Section>
+      <Section id="inbox" title="Inbox rows" description={<>Notification rows from the D6 inbox (<a className="text-link hover:underline" href="#/inbox">open it</a>). Kind tag, loan, deadline, and confidence are all icon plus words.</>}>
+        <InboxRowsDemo />
+      </Section>
+      <Section id="copilot" title="Copilot" description={<>Ask or steer the agent; steering regenerates the item as a new version (<a className="text-link hover:underline" href="#/inbox?item=income-nguyen">see it in the review drawer</a>). Scripted replies live in data/copilot.ts. This demo shares its thread with the review drawer.</>}>
+        <div className="h-[520px] max-w-[380px] overflow-hidden rounded-xl border border-border bg-white">
+          <Copilot item={seedItems.find((i) => i.id === 'plan-haddad')!} className="h-full" />
+        </div>
       </Section>
     </>
   )
@@ -215,5 +227,43 @@ function CommandDemo() {
       </Button>
       <CommandPalette open={open} onClose={() => setOpen(false)} items={items} placeholder="Try “brennan” or “statement”" />
     </>
+  )
+}
+
+function InboxRowsDemo() {
+  const [ticked, setTicked] = React.useState(true)
+  const { toast } = useToast()
+  const item = (id: string) => seedItems.find((i) => i.id === id)!
+  const opened = (id: string) => toast({ tone: 'info', title: 'Opens the review drawer', body: item(id).title })
+  return (
+    <div className="flex flex-col gap-6">
+      <StateCell label="Queue rows: low risk (checkbox) and needs judgment (dot + action)">
+        <ul className="max-w-[760px] overflow-hidden rounded-xl border border-border bg-white">
+          <QueueRow item={item('bank-okafor')} variant="low" ticked={ticked} onTick={setTicked} onOpen={() => opened('bank-okafor')} />
+          <QueueRow item={item('income-nguyen')} variant="judgment" onOpen={() => opened('income-nguyen')} />
+          <QueueRow item={item('question-patel')} variant="judgment" onOpen={() => opened('question-patel')} />
+        </ul>
+      </StateCell>
+      <StateCell label="Compact rows: also needs you, waiting on others">
+        <ul className="max-w-[760px] overflow-hidden rounded-xl border border-border bg-white">
+          <CompactRow item={item('ratelock-okafor')} onOpen={() => opened('ratelock-okafor')} />
+          <CompactRow item={item('hoa-brennan')} showUrgency={false} right={item('hoa-brennan').status} onOpen={() => opened('hoa-brennan')} />
+        </ul>
+      </StateCell>
+      <div className="grid max-w-xl grid-cols-1 gap-4 sm:grid-cols-3">
+        <StateCell label="Confidence bar">
+          <span className="flex flex-col gap-1.5">
+            <ConfidenceBar value={0.97} />
+            <ConfidenceBar value={0.61} />
+          </span>
+        </StateCell>
+        <StateCell label="My conditions · overnight">
+          <LoanProgress done={14} total={22} overnight={3} label="Example progress" />
+        </StateCell>
+        <StateCell label="With projected approval">
+          <LoanProgress done={14} total={22} overnight={3} projected={1} label="Example projected progress" />
+        </StateCell>
+      </div>
+    </div>
   )
 }

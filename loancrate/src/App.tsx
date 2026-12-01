@@ -1,4 +1,4 @@
-import { FileTextIcon, FolderOpenIcon, LayoutGridIcon, ListChecksIcon, SearchIcon, TableIcon } from 'lucide-react'
+import { FileTextIcon, FolderOpenIcon, InboxIcon, LayoutGridIcon, ListChecksIcon, SearchIcon, SparklesIcon, TableIcon } from 'lucide-react'
 import * as React from 'react'
 
 import { CommandPalette, type CommandItem } from '@/components/ui/command'
@@ -7,7 +7,12 @@ import { ToastProvider } from '@/components/ui/toast'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { conditions } from '@/data/conditions'
 import { documents } from '@/data/documents'
+import { getInboxLoan, kindMeta, seedItems } from '@/data/inbox'
 import { DEMO_LOAN_ID, getLoan, loans } from '@/data/loans'
+import { BriefPage } from '@/features/inbox/BriefPage'
+import { inboxHref } from '@/features/inbox/route'
+import { SteeringProvider } from '@/features/inbox/steering'
+import { InboxProvider, useInbox } from '@/features/inbox/store'
 import { StyleGuide } from '@/features/kit/StyleGuide'
 import { LoanDetail } from '@/features/loan/LoanDetail'
 import { PipelinePage } from '@/features/pipeline/PipelinePage'
@@ -18,17 +23,20 @@ import { cn } from '@/lib/utils'
  *   #/kit[/section]   style guide
  *   #/pipeline        loan pipeline
  *   #/loan/{id}       loan detail (?doc={docId} or ?condition={conditionId})
+ *   #/inbox           notifications inbox as an agent briefing (?item={id} opens the review drawer; &demo={text} sends it to the copilot)
  */
 type Route =
   | { view: 'kit'; section?: string }
   | { view: 'pipeline' }
   | { view: 'loan'; loanId: string; doc?: string; condition?: string }
+  | { view: 'inbox'; item?: string; demo?: string }
 
 function parse(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#/, '').split('?')
   const [, view, arg] = path.split('/')
   const params = new URLSearchParams(query)
   if (view === 'pipeline') return { view: 'pipeline' }
+  if (view === 'inbox') return { view: 'inbox', item: params.get('item') ?? undefined, demo: params.get('demo') ?? undefined }
   if (view === 'loan') return { view: 'loan', loanId: arg || DEMO_LOAN_ID, doc: params.get('doc') ?? undefined, condition: params.get('condition') ?? undefined }
   return { view: 'kit', section: arg }
 }
@@ -41,6 +49,16 @@ const go = (hash: string) => {
 const commandItems: CommandItem[] = [
   { id: 'nav-kit', group: 'Go to', label: 'Style guide', icon: <LayoutGridIcon />, onSelect: () => go('#/kit') },
   { id: 'nav-pipeline', group: 'Go to', label: 'Pipeline', icon: <TableIcon />, onSelect: () => go('#/pipeline') },
+  { id: 'nav-inbox', group: 'Go to', label: 'Inbox · morning brief', icon: <InboxIcon />, onSelect: () => go(inboxHref()) },
+  ...seedItems.map((i) => ({
+    id: `inbox-${i.id}`,
+    group: 'Inbox',
+    label: i.title,
+    hint: `${getInboxLoan(i.loanId)?.short} · ${kindMeta[i.kind].label}`,
+    keywords: `${i.summary} ${getInboxLoan(i.loanId)?.borrower} ${getInboxLoan(i.loanId)?.number}`,
+    icon: <SparklesIcon />,
+    onSelect: () => go(inboxHref(i.id)),
+  })),
   ...loans.map((l) => ({
     id: `loan-${l.id}`,
     group: 'Loans',
@@ -72,10 +90,10 @@ const commandItems: CommandItem[] = [
   })),
 ]
 
-function useHashRoute(): Route {
-  const [route, setRoute] = React.useState(() => parse(window.location.hash))
+function useHashRoute(): Route & { nonce: number } {
+  const [route, setRoute] = React.useState(() => ({ ...parse(window.location.hash), nonce: 0 }))
   React.useEffect(() => {
-    const onChange = () => setRoute(parse(window.location.hash))
+    const onChange = () => setRoute((r) => ({ ...parse(window.location.hash), nonce: r.nonce + 1 }))
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
@@ -84,6 +102,7 @@ function useHashRoute(): Route {
 
 const nav = [
   { view: 'kit', label: 'Style guide', href: '#/kit' },
+  { view: 'inbox', label: 'Inbox', href: '#/inbox' },
   { view: 'pipeline', label: 'Pipeline', href: '#/pipeline' },
   { view: 'loan', label: 'Loan detail', href: `#/loan/${DEMO_LOAN_ID}` },
 ] as const
@@ -110,6 +129,8 @@ export default function App() {
   return (
     <TooltipProvider delayDuration={300}>
       <ToastProvider>
+        <InboxProvider>
+        <SteeringProvider>
         <header className="sticky top-0 z-40 flex h-[49px] items-center gap-6 border-b border-border bg-white/90 px-5 backdrop-blur">
           <span className="flex items-center gap-2 text-sm font-semibold text-gray-900">
             <span aria-hidden className="grid size-6 place-items-center rounded-md bg-primary text-xs text-white">
@@ -123,13 +144,14 @@ export default function App() {
                 <li key={item.view}>
                   <a
                     href={item.href}
-                    aria-current={route.view === item.view ? 'page' : undefined}
+                    aria-current={route.view.startsWith(item.view) ? 'page' : undefined}
                     className={cn(
-                      'block rounded-lg px-2.5 py-1.5 text-[13px] font-medium',
-                      route.view === item.view ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-900'
+                      'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium',
+                      route.view.startsWith(item.view) ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-900'
                     )}
                   >
                     {item.label}
+                    {item.view === 'inbox' && <InboxCount />}
                   </a>
                 </li>
               ))}
@@ -152,11 +174,27 @@ export default function App() {
         <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} items={commandItems} />
 
         {route.view === 'kit' && <StyleGuide section={route.section} />}
+        {route.view === 'inbox' && <BriefPage key={route.nonce} itemParam={route.item} demo={route.demo} />}
         {route.view === 'pipeline' && <PipelinePage />}
         {route.view === 'loan' && (
           <LoanDetail key={route.loanId} loanId={route.loanId} docParam={route.doc} conditionParam={route.condition} />
         )}
+        </SteeringProvider>
+        </InboxProvider>
       </ToastProvider>
     </TooltipProvider>
+  )
+}
+
+/** Items that need the user: Needs a closer look + Probably fine. */
+function InboxCount() {
+  const { counts } = useInbox()
+  const n = counts.closer + counts.fine
+  if (!n) return null
+  return (
+    <span className="grid h-4.5 min-w-4.5 place-items-center rounded-full bg-gray-900 px-1 text-[10px] font-medium text-white tabular-nums">
+      {n}
+      <span className="sr-only"> need you</span>
+    </span>
   )
 }

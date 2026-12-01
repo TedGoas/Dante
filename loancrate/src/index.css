@@ -63,6 +63,42 @@
   --animate-slide-next: slide-next 180ms var(--ease-quint) both;
   --animate-slide-prev: slide-prev 180ms var(--ease-quint) both;
   --animate-indeterminate: indeterminate 1.4s ease-in-out infinite;
+  --animate-roll-in: roll-in 260ms var(--ease-quint) both;
+  --animate-check-pop: check-pop 280ms var(--ease-quint) both;
+  --animate-row-exit: row-exit 140ms var(--ease-quint) both;
+  --animate-bubble-in: bubble-in 200ms var(--ease-quint) both;
+
+  /* A changed value rolls up into place (number tickers, regenerated cells). */
+  @keyframes roll-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+      filter: blur(2px);
+    }
+  }
+
+  @keyframes check-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-12deg);
+    }
+  }
+
+  /* Soft exit before a row is removed; the rest FLIP into place. */
+  @keyframes row-exit {
+    to {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+  }
+
+  /* Chat bubbles grow from their tail corner. */
+  @keyframes bubble-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.96);
+    }
+  }
 
   @keyframes fade-up {
     from {
@@ -190,6 +226,23 @@
 }
 
 @layer components {
+  /* Content being regenerated: dims, and a soft light passes over it. */
+  .regenerating {
+    position: relative;
+    opacity: 0.55;
+    transition: opacity 180ms var(--ease-quint);
+  }
+  .regenerating::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--color-indigo-200) 70%, transparent) 50%, transparent 70%);
+    background-size: 250% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
   /* Native <dialog>: slides in, leaves faster. Ported from sumble/. */
   .dialog-motion,
   .dialog-motion::backdrop {
@@ -294,5 +347,9 @@
 
   .cell-sweep {
     background-image: none;
+  }
+
+  .regenerating::after {
+    background: none;
   }
 }

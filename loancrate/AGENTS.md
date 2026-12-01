@@ -5,7 +5,7 @@ Read this before working in `loancrate/`. The root [`AGENTS.md`](../AGENTS.md) s
 ## Goal
 
 - A **standalone product prototype** for a design exercise for [LoanCrate](https://www.loancrate.com/), an AI-assisted mortgage Loan Origination System. AI reviews documents on arrival, auto-processes them, and generates conditions from extracted data.
-- **The exercise brief is not known yet.** For now the app is a toolkit: a style guide, a pipeline, and an example loan detail view (see *Exercise toolkit*). Replace or extend `App.tsx` once the brief arrives, and record the brief, problems, and assumptions here (see `sumble/AGENTS.md` for the shape).
+- **Current build: the notifications inbox** (see *Inbox (D3 agent briefing)*). Alongside it, the toolkit: a style guide, a pipeline, and an example loan detail view (see *Exercise toolkit*).
 - Ted has no product login, so the visual language comes from loancrate.com's marketing site and the product mockup on its homepage.
 - It lives at **`tedgoas.com/loancrate`** and must stay **hidden**: nothing on the site links to it, it's not in the sitemap or RSS, and it's `noindex`.
 - It must **not inherit anything from Dante**: no shared CSS, tokens, layouts, scripts, or Eleventy templates.
@@ -64,7 +64,7 @@ Don't copy LoanCrate's logo or imagery. The kit uses a placeholder "L" mark. All
 
 ```
 loancrate/src/
-  App.tsx                      Top bar + hash routes: #/kit[/section], #/pipeline, #/loan/{id}. ToastProvider + TooltipProvider
+  App.tsx                      Top bar + hash routes: #/kit[/section], #/inbox[?item=], #/pipeline, #/loan/{id}. ToastProvider + InboxProvider + SteeringProvider + TooltipProvider
   index.css                    Tailwind + @theme tokens (incl. --color-ai*, paper, motion keyframes), dialog motion, reduced motion
   lib/
     utils.ts                   cn() = clsx + tailwind-merge
@@ -81,6 +81,8 @@ loancrate/src/
     proposals.ts               AI-proposed 1003 edits for the diff table (loan-0)
     automations.ts             What the AI did on its own (tool chips)
     uploads.ts                 Upload queue seed (task rows)
+    copilot.ts                 Scripted copilot per item: suggestions, intents (regex → reply, optional regenerated ArtifactVersion)
+    inbox.ts                   Inbox cast (7 loans, separate from loans.ts), items per folder with detail unions, overnight log, trust bars
   components/ui/               Kit (edit freely)
     button badge chip card field input textarea select radio checkbox
     dropdown-menu popover tooltip icon-button table
@@ -107,6 +109,17 @@ loancrate/src/
   components/data-table/       Generic TanStack v9 table (+ onRowClick)
   features/
     kit/                       StyleGuide.tsx, ToolkitSections.tsx, PatternSections.tsx (every component, every state), layout.tsx
+    inbox/
+      store.tsx                InboxProvider + useInbox(): items, sections (lowRisk/judgment/alsoYou/waiting/fyi), ticks, my-conditions deltas; every action snapshots for toast Undo
+      route.ts                 inboxHref(item?)
+      BriefPage.tsx            The page: review queue (low risk + needs judgment), also needs you, FYI; right column panels; every open slides in the review drawer
+      ReviewDrawer.tsx         Wide drawer (≤1360px): queue | item (max 660) | copilot. Snapshot queue, pause-then-advance, J/K/A/R/E/C
+      Copilot.tsx              Chat for the current item: thinking, replies with sources, version cards, suggestion chips, composer
+      steering.tsx             SteeringProvider + useSteering(item): per-item thread, versions, active version
+      ItemDetail.tsx           Item header (tag, loan, chips, my-conditions projection, version switcher) + bodies: income, question, plan, alert, mention, quick, waiting, fyi
+      QueueRows.tsx            QueueRow (low: checkbox · judgment: dot + Review/Answer), CompactRow, ConfidenceBar
+      SidePanels.tsx           OvernightPanel (with per-entry Undo), WaitingPanel, TrustCard
+      parts.tsx                KindTag, UrgencyChip, LoanProgress, AgentAvatar, Eyebrow
     pipeline/                  PipelinePage, PipelineTable, columns (loan # links to #/loan/{id})
     loan/
       LoanDetailShell.tsx      Layout with slots: header / documents / documentsCompact / viewer / panel
@@ -115,6 +128,28 @@ loancrate/src/
       LoanPanel.tsx            Tabs: Conditions / Data (1003 vs docs) / Activity
       LoanDetail.tsx           Example composition wiring all of the above. Copy this to start a screen
 ```
+
+## Inbox (D3 agent briefing)
+
+Notifications for a processor (Dana, corner = Processing), built as Direction 3 from the Claude Design canvas (https://claude.ai/artifact/E54o3yk6Fv3S3wLPrCK9pF, artboards D3a and D3b). A D6 folder-inbox version came first; Ted rejected it because folders hide things behind clicks.
+
+- **Everything is in the open on one page.** No folder navigation. Left: the **Review queue** batched by risk, **Also needs you** (not from the agent), and **FYI** (collapsed). Right (sticky): **What I did overnight**, **Waiting on others**, and **Trust settings**.
+- **Risk batches come from confidence + the trust dial:**
+  - *Low risk*: at or above the category's bar and batchable. Rows are ticked by default, and **Approve all** approves the ticked ones.
+  - *Needs your judgment*: below the bar, or an "always review" category. **Start review** (or Enter) opens the drawer.
+- **The review drawer (`#/inbox?item=`)** opens over the brief, so there's no page change. A full review page was tried and rejected because the page-to-page jump felt wrong. The drawer is wide (up to 1360px) with three columns: the queue (every open section, snapshotted so decided items stay with a check), the item (capped at 660px), and the copilot (in a nested Sheet below 1240px; the queue becomes a select below 1100px). A decision pauses on the result, then advances to the next open item. Keys: J/K, A, R, E, C or / for the copilot, Esc to close.
+- **Copilot steering:** ask why, or steer ("what if the rate is 6.25%?", "keep the payment under $3,200", "get DTI under 41%", "use the lower bonus year", "base salary only"). Steering regenerates the item as a new version: a switcher in the item header, changed cells struck old → new with a sweep, ops and steps marked Changed or Removed, and a warning banner when the agent disagrees. Approve uses the active version and records it in the outcome. Replies are scripted in `data/copilot.ts` (no model call), and new versions are built from the original. To add a scenario, add an intent there. `&demo=<text>` on `#/inbox?item=` sends a message on load, for screenshots.
+- **Micro-interactions (after beautifului.dev), all off under reduced motion:**
+  - Copilot thinking checks off steps one by one, with a shimmer on the current step.
+  - While a regenerate is pending, the item shows "Regenerating…" with an indeterminate bar, and the affected table, ops or steps dim under a passing light (`.regenerating`).
+  - Changed values roll in (`Roll`, `animate-roll-in`) with a cell sweep; changed ops stagger in; the version card pops in; the version pill glides.
+  - Chat bubbles grow from their tail (`animate-bubble-in`); used suggestion chips get a check.
+  - Batch approve shows "Approving N…", then a check pops in, then the rows slide out (`animate-row-exit`) and the rest FLIP up.
+  - The decided check in the queue pops in (`animate-check-pop`); the "N of M left" count rolls; the Done banner pops in.
+- **Income item:** operations can be unticked to skip them, Edit values (E) edits the qualifying income inline, and there's a note to the agent.
+- **Urgency is a property** (chips on every row), not a section. **My corner:** "My conditions 14 of 22 → 15 if you approve" with a projected bar segment.
+- **Live:** every action updates counts, the nav badge, and loan progress, with toast Undo. The overnight panel's Undo expands to per-loan entries that reopen conditions.
+- **Not built:** the bell popover and trust settings (these show info toasts).
 
 ## Exercise toolkit
 
