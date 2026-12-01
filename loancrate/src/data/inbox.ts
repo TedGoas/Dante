@@ -136,7 +136,7 @@ export const seedItems: InboxItem[] = [
     folder: 'closer',
     kind: 'rate-lock',
     loanId: 'okafor',
-    title: 'Rate lock expires Dec 4 — closing is Dec 5',
+    title: 'Rate lock expires Dec 4, closing is Dec 5',
     summary: '3-day extension at 0.125 pts ($437). Needs LO sign-off.',
     at: '8:02 AM',
     urgency: { label: 'Lock exp. 3d', tier: 'today', tone: 'now' },
@@ -250,7 +250,7 @@ export const seedItems: InboxItem[] = [
     kind: 'ai-question',
     loanId: 'patel',
     title: 'Treat Acme → Brightline as a job change or two concurrent jobs?',
-    summary: 'VOE dates overlap 11 days (Mar 3–14, 2025)',
+    summary: 'VOE dates overlap 11 days (Mar 3 to 14, 2025)',
     at: '7:31 AM',
     urgency: { label: 'Blocks SLA', tier: 'week', tone: 'soon' },
     confidence: 0.61,
@@ -260,8 +260,8 @@ export const seedItems: InboxItem[] = [
       type: 'question',
       prompt: 'Two VOEs overlap by 11 days. How should employment history be read?',
       facts: [
-        { label: 'Acme Logistics · VOE', value: 'Jun 2019 – Mar 14, 2025' },
-        { label: 'Brightline Health · VOE', value: 'Mar 3, 2025 – present' },
+        { label: 'Acme Logistics · VOE', value: 'Jun 2019 to Mar 14, 2025' },
+        { label: 'Brightline Health · VOE', value: 'Mar 3, 2025 to now' },
         { label: 'Overlap', value: '11 days', strong: true },
         { label: 'Gap in 24 months', value: 'None' },
       ],
@@ -290,7 +290,7 @@ export const seedItems: InboxItem[] = [
       intro: 'Eight of your conditions can move today. One clears from a document already on file; the rest need outreach or an order.',
       steps: [
         { id: 'clear', label: 'Clear “Fully executed purchase contract”', detail: 'Signed addendum on file since last night' },
-        { id: 'email', label: 'Email borrower for 5 documents', detail: 'Oct–Nov statements (2), 2025 1099-INT, gift letter, LOX for Nov 8 deposit' },
+        { id: 'email', label: 'Email borrower for 5 documents', detail: 'Oct and Nov statements, 2025 1099-INT, gift letter, and LOX for the Nov 8 deposit' },
         { id: 'pest', label: 'Order pest inspection', detail: 'Bay Area Pest · ETA Dec 3' },
         { id: 'block', label: 'Mark “HOA certification” blocked', detail: 'Single-family, no HOA. Ask UW to waive.' },
       ],
@@ -321,7 +321,7 @@ export const seedItems: InboxItem[] = [
     folder: 'fine',
     kind: 'ai-action',
     loanId: 'okafor',
-    title: 'Reject bank statement — pages 3–4 missing',
+    title: 'Reject bank statement: pages 3 and 4 missing',
     summary: 'Chase ••4410 Oct statement shows “Page 2 of 4”. Agent re-requests by text.',
     at: '6:55 AM',
     urgency: { label: 'Closes Dec 5', tier: 'week', tone: 'soon' },
@@ -329,10 +329,10 @@ export const seedItems: InboxItem[] = [
     routedBy: { category: 'Document review', bar: 0.9 },
     detail: {
       type: 'quick',
-      agentWill: 'Mark the upload incomplete, text Adaeze for pages 3–4, and remind in 24h.',
+      agentWill: 'Mark the upload incomplete, text Adaeze for pages 3 and 4, and remind her in 24 hours.',
       evidence: [
         { label: 'Chase ••4410 · Oct statement', value: 'Footer: “Page 2 of 4”' },
-        { label: 'Pages received', value: '1–2' },
+        { label: 'Pages received', value: '1 and 2' },
       ],
     },
   },
@@ -385,7 +385,7 @@ export const seedItems: InboxItem[] = [
     kind: 'borrower',
     loanId: 'brennan',
     title: 'HOA name, manager & phone',
-    summary: '2 emails, 1 text — none opened · Call scheduled 3 PM',
+    summary: '2 emails and 1 text, none opened · Call at 3 PM',
     at: 'Nov 27',
     urgency: { label: 'Closes Dec 20', tier: 'later', tone: 'later' },
     detail: {
@@ -459,7 +459,7 @@ export const seedItems: InboxItem[] = [
     folder: 'waiting',
     kind: 'employer',
     loanId: 'nguyen',
-    title: 'Verbal VOE — Meridian Health HR',
+    title: 'Verbal VOE: Meridian Health HR',
     summary: 'Call 1: voicemail 8:15 AM · Retry 2 PM',
     at: '8:15 AM',
     urgency: { label: 'UW submit 5 PM', tier: 'today', tone: 'now' },
@@ -508,7 +508,7 @@ export const seedItems: InboxItem[] = [
 ]
 
 /** What the agent did on its own overnight. Undo reopens the conditions. */
-export type AwayEntry = { id: string; group: 'cleared' | 'sent' | 'reviewed' | 'called'; loanId: string; text: string; count: number; undoable?: boolean }
+export type AwayEntry = { id: string; group: 'cleared' | 'sent' | 'reviewed' | 'called'; loanId: string; text: string; count: number; undoable?: boolean; /** Few words for one-line summaries. */ short?: string }
 
 export const awayGroups: Record<AwayEntry['group'], string> = {
   cleared: 'Cleared {n} conditions',
@@ -522,13 +522,13 @@ export const awayLog: AwayEntry[] = [
   { id: 'a2', group: 'cleared', loanId: 'castillo', text: 'VA certificate of eligibility, pest clearance', count: 2, undoable: true },
   { id: 'a3', group: 'cleared', loanId: 'okafor', text: 'Gift letter, donor bank statement', count: 2, undoable: true },
   { id: 'a4', group: 'cleared', loanId: 'haddad', text: 'Purchase contract addendum, EMD receipt', count: 2, undoable: true },
-  { id: 'a5', group: 'sent', loanId: 'brennan', text: 'HOA contact — email + text to borrower', count: 1 },
-  { id: 'a6', group: 'sent', loanId: 'patel', text: 'HOI dec page — email to borrower', count: 1 },
-  { id: 'a7', group: 'sent', loanId: 'castillo', text: 'Title fee update — email to Liberty Title', count: 1 },
-  { id: 'a8', group: 'sent', loanId: 'haddad', text: '5 docs — email to borrower (part of plan, awaiting your OK)', count: 1 },
-  { id: 'a9', group: 'reviewed', loanId: 'brennan', text: '6 new uploads — 4 classified, 2 in progress', count: 6 },
-  { id: 'a10', group: 'reviewed', loanId: 'okafor', text: 'Oct Chase statement — incomplete (now in Low risk)', count: 17 },
-  { id: 'a11', group: 'called', loanId: 'nguyen', text: 'Meridian Health HR — voicemail, retry 2 PM', count: 1 },
+  { id: 'a5', group: 'sent', loanId: 'brennan', text: 'HOA contact: email and text to borrower', short: 'HOA contact', count: 1 },
+  { id: 'a6', group: 'sent', loanId: 'patel', text: 'HOI dec page: email to borrower', short: 'HOI dec page', count: 1 },
+  { id: 'a7', group: 'sent', loanId: 'castillo', text: 'Title fee update: email to Liberty Title', short: 'title fees', count: 1 },
+  { id: 'a8', group: 'sent', loanId: 'haddad', text: '5 docs: email to borrower (part of a plan that needs your OK)', short: '5 docs', count: 1 },
+  { id: 'a9', group: 'reviewed', loanId: 'brennan', text: '6 new uploads: 4 classified, 2 in progress', count: 6 },
+  { id: 'a10', group: 'reviewed', loanId: 'okafor', text: 'Oct Chase statement: incomplete (now in Low risk)', count: 17 },
+  { id: 'a11', group: 'called', loanId: 'nguyen', text: 'Meridian Health HR: voicemail, trying again at 2 PM', count: 1 },
 ]
 
 export const trustBars = [

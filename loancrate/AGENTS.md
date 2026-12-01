@@ -189,6 +189,10 @@ Generic pieces for "AI working on a loan file". Recombine; don't treat `LoanDeta
 Patterns are inspired by [beautifului.dev](https://www.beautifului.dev/) (loading state, thinking, streaming text, approval card, diff table, task rows, tool chips, search, selection actions, sidebar glide). Its motion values aren't public, so the craft follows the repo skill [`.cursor/skills/motion/SKILL.md`](../.cursor/skills/motion/SKILL.md).
 
 - **Beats** live in `MOTION` (`src/lib/motion.ts`), and the CSS keyframes in `index.css` match them: ease `cubic-bezier(0.23, 1, 0.32, 1)`, chrome 120–220ms, exits 140ms, stagger 50ms, stream 28ms/word, sweep 270ms/row.
+- **Never animate text on load.** Streaming only answers an action (Regenerate, a copilot message). `AiSummary` takes `stream` for the rare case that needs it on load.
+- **Menus, popovers, and tooltips** use `.popover-motion` / `.tooltip-motion`: they grow from the trigger (Radix origin) and leave faster than they arrive. Tooltips after the first in a group open instantly with no animation.
+- **Inbox beats** live in `MOTION` too: `settle`, `approveWork`, `approveHold`, `thinkLead`, `thinkStep`, `rowExit`. No literal timings in components.
+- **Copy follows `ted-voice`:** no em or en dashes in UI or seed copy, sentence case, Oxford comma, and short plain replies.
 - **Opacity and transform only.** Enter from scale ≥ 0.97, ease-out only, exits faster than enters.
 - **Keyboard paths never wait.** Arrow keys in lists and filtering in ⌘K are instant; glides snap on keyboard moves.
 - **Reduced motion = final frame.** `useReveal` returns everything immediately. The global CSS rule kills animations and transitions. `.shimmer-text` and `.cell-sweep` have static fallbacks. `useFlip` no-ops.

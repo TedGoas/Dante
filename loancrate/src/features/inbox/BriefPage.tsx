@@ -4,7 +4,7 @@ import * as React from 'react'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { inboxLoans, type InboxItem } from '@/data/inbox'
-import { prefersReducedMotion, useFlip } from '@/lib/motion'
+import { MOTION, prefersReducedMotion, useFlip } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { CompactRow, QueueRow } from './QueueRows'
 import { inboxHref } from './route'
@@ -69,7 +69,7 @@ export function BriefPage({ itemParam, demo }: { itemParam?: string; demo?: stri
 
           <QueueSection
             label={`Low risk · ${lowRisk.length}`}
-            note="≥ 95% confidence, categories you allow"
+            note="95% sure or more, in categories you allow"
             empty="Nothing low-risk waiting."
             action={
               lowRisk.length > 0 && (
@@ -200,14 +200,14 @@ function ApproveButton({ count, label, onApprove }: { count: number; label: stri
   const [phase, setPhase] = React.useState<'idle' | 'working' | 'done'>('idle')
   React.useEffect(() => {
     if (phase === 'working') {
-      const t = window.setTimeout(() => setPhase('done'), 420)
+      const t = window.setTimeout(() => setPhase('done'), MOTION.approveWork)
       return () => window.clearTimeout(t)
     }
     if (phase === 'done') {
       const t = window.setTimeout(() => {
         onApprove()
         setPhase('idle')
-      }, 260)
+      }, MOTION.approveHold)
       return () => window.clearTimeout(t)
     }
   }, [phase])
@@ -252,7 +252,7 @@ function FlipList({ items, empty, children, className }: { items: InboxItem[]; e
     prev.current = items
     if (gone.length === 0 || prefersReducedMotion()) return
     setLeaving((list) => [...list, ...gone])
-    const t = window.setTimeout(() => setLeaving((list) => list.filter((l) => !gone.some((g) => g.item.id === l.item.id))), 150)
+    const t = window.setTimeout(() => setLeaving((list) => list.filter((l) => !gone.some((g) => g.item.id === l.item.id))), MOTION.rowExit)
     return () => window.clearTimeout(t)
   }, [items])
   // Leaving rows stay where they were until their exit finishes.

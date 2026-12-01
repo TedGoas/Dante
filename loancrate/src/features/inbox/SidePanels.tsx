@@ -37,9 +37,9 @@ export function OvernightPanel() {
 
   const summary: Record<AwayEntry['group'], { n: number; detail: string }> = {
     cleared: { n: live('cleared').reduce((s, e) => s + e.count, 0), detail: live('cleared').map((e) => `${short(e)} ${e.count}`).join(' · ') || 'All undone' },
-    sent: { n: live('sent').length, detail: live('sent').map((e) => `${short(e)}: ${e.text.split(' — ')[0]}`).join(' · ') },
+    sent: { n: live('sent').length, detail: live('sent').map((e) => `${short(e)}, ${e.short ?? e.text}`).join(' · ') },
     reviewed: { n: live('reviewed').reduce((s, e) => s + e.count, 0), detail: '6 new uploads from Brennan, 2 still in progress' },
-    called: { n: live('called').length, detail: 'VVOE for Nguyen — voicemail, retry 2 PM' },
+    called: { n: live('called').length, detail: 'Verbal VOE for Nguyen. Voicemail, trying again at 2 PM.' },
   }
   const cleared = awayLog.filter((e) => e.group === 'cleared')
 

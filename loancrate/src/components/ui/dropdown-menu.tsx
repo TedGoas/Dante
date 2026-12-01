@@ -19,7 +19,7 @@ function DropdownMenuContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'z-50 min-w-44 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-menu',
+          'popover-motion z-50 min-w-44 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-menu',
           className
         )}
         {...props}

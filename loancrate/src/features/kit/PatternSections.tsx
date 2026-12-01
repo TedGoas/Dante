@@ -41,7 +41,7 @@ export function PatternSections() {
       <Section id="trace" title="AI trace" description="What the AI did with a document, step by step. Collapsed to one line by default; live mode reveals steps as they run.">
         <TraceDemo onShowEvidence={evidence} />
       </Section>
-      <Section id="summary" title="Streamed summary" description="Streams word by word with a caret. Citations open the evidence; source cards appear when it finishes. Skip or regenerate anytime.">
+      <Section id="summary" title="Streamed summary" description="Shows in full on load (text never animates on load). Regenerate streams it word by word with a caret. Citations open the evidence.">
         <AiSummary summary={summaries['loan-0']} onShowEvidence={evidence} className="max-w-2xl" />
       </Section>
       <Section id="review-queue" title="Review queue" description="One suggestion at a time, lowest confidence first. Click into the card, then A, E, R, J, K. Decisions are shared with the viewer through useFieldReviews.">

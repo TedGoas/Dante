@@ -23,7 +23,7 @@ function Tooltip({
           side={side}
           sideOffset={6}
           className={cn(
-            'z-50 rounded-md bg-primary px-2 py-1 text-xs font-medium text-white shadow-card'
+            'tooltip-motion z-50 rounded-md bg-primary px-2 py-1 text-xs font-medium text-white shadow-card'
           )}
         >
           {content}

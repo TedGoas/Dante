@@ -28,7 +28,7 @@ import { Radio } from '@/components/ui/radio'
 import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/components/ui/toast'
 import { getInboxLoan, kindMeta, type Detail, type Fact, type InboxItem } from '@/data/inbox'
-import { useReveal } from '@/lib/motion'
+import { MOTION, prefersReducedMotion, useReveal } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { Eyebrow, KindTag, LoanProgress, Roll, UrgencyChip } from './parts'
 import { ConfidenceBar } from './QueueRows'
@@ -86,7 +86,7 @@ export function ItemDetail({ item, onSelect }: { item: InboxItem; onSelect: (id:
         {item.folder !== 'done' && steering.versions.length > 1 && <VersionBar item={item} />}
         {steering.regenerating && (
           <div role="status" className="flex animate-fade-in flex-col gap-1.5 rounded-xl border border-ai-border bg-ai-soft/40 px-3.5 py-2.5">
-            <AiWorking elapsed>Regenerating from your request…</AiWorking>
+            <AiWorking elapsed>Rebuilding from your request…</AiWorking>
             <Progress tone="ai" label="Regenerating" className="h-1" />
           </div>
         )}
@@ -113,7 +113,7 @@ function VersionBar({ item }: { item: InboxItem }) {
         <div key={steering.active} className={cn('flex animate-pop-in items-start gap-2 rounded-xl border px-3.5 py-2.5 text-[13px]', v.warning ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-ai-border bg-ai-soft/50 text-gray-800')}>
           {v.warning ? <TriangleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-700" /> : <SparklesIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-ai" />}
           <p className="flex-1">
-            <b className="font-medium">{v.warning ?? 'Regenerated from your request'}</b>
+            <b className="font-medium">{v.warning ?? 'Rebuilt from your request'}</b>
             {v.request && <span className="block text-gray-600">“{v.request}”{v.note ? ` · ${v.note}` : ''}</span>}
           </p>
           <Button size="xs" variant="ghost" onClick={() => steering.setActive(0)}>
@@ -248,7 +248,7 @@ function AgentNote({ preparedBy }: { preparedBy?: string }) {
       <label htmlFor={id} className="sr-only">
         Ask the agent or leave a note
       </label>
-      <Input id={id} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ask the agent or leave a note… (e.g. “exclude 2024 bonus”)" className="h-8 min-w-60 flex-1 text-[13px]" />
+      <Input id={id} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ask the agent or leave a note, like “drop the 2024 bonus”" className="h-8 min-w-60 flex-1 text-[13px]" />
       {preparedBy && <span className="text-xs text-gray-500">Prepared by {preparedBy}</span>}
     </form>
   )
@@ -322,7 +322,7 @@ function RejectDialog({ title, onClose, onSubmit }: { title: string; onClose: ()
             setReason(e.target.value)
             setError(undefined)
           }}
-          placeholder="e.g. Bonus isn’t guaranteed per employer letter"
+          placeholder="Like: the employer letter says the bonus isn’t guaranteed"
         />
         {error && (
           <p id={`${fieldId}-err`} className="text-xs text-red-600">
@@ -370,7 +370,7 @@ function IncomeBody({ item, d, onProjecting }: { item: InboxItem; d: Of<'income'
               `Approved · agent ran ${chosen.length} operations`,
             `Approved${versionName ? ` ${versionName}` : ''}: ${version?.title ?? item.title}`
           ),
-        350
+        prefersReducedMotion() ? 0 : MOTION.approveHold
       )
       return () => window.clearTimeout(t)
     }

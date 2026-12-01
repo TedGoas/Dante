@@ -15,6 +15,16 @@ export const MOTION = {
   streamWordMs: 28,
   sweepCellMs: 90,
   traceStepMs: 520,
+  /** Pause on a decided item before the queue advances. */
+  settle: 450,
+  /** Batch approve: "Approving N…" beat, then the check holds before rows leave. */
+  approveWork: 420,
+  approveHold: 260,
+  /** Copilot thinking: lead-in, then one beat per step. */
+  thinkLead: 260,
+  thinkStep: 340,
+  /** Row soft exit before removal (matches --animate-row-exit). */
+  rowExit: 140,
   ease: 'cubic-bezier(0.23, 1, 0.32, 1)',
 } as const
 

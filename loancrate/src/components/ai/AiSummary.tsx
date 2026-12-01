@@ -10,9 +10,9 @@ import { MOTION, useReveal } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 /*
- * Streamed AI summary with inline citations and source cards
- * (beautifului.dev "Streaming text" + "Context cards"). Streams word by word
- * with a caret; citations open the evidence. Reduced motion shows the full
+ * AI summary with inline citations and source cards
+ * (beautifului.dev "Streaming text" + "Context cards"). Shows in full on load;
+ * Regenerate streams it word by word with a caret. Citations open the evidence. Reduced motion shows the full
  * text at once. Screen readers get the final text once, not every word.
  */
 
@@ -31,17 +31,20 @@ export function AiSummary({
   title = 'AI summary',
   onShowEvidence,
   showSources = true,
+  stream = false,
   className,
 }: {
   summary: LoanSummary
   title?: string
   onShowEvidence?: (evidence: Evidence) => void
   showSources?: boolean
+  /** Stream on first render. Off by default: text never animates on load, only when Regenerate is clicked. */
+  stream?: boolean
   className?: string
 }) {
   const tokens = React.useMemo(() => tokenize(summary), [summary])
   const [runKey, setRunKey] = React.useState(0)
-  const { count, done, skip } = useReveal(tokens.length, { stepMs: MOTION.streamWordMs, runKey })
+  const { count, done, skip } = useReveal(tokens.length, { stepMs: MOTION.streamWordMs, runKey, running: stream || runKey > 0 })
   const sourceTitle = (n: number) => {
     const s = summary.sources[n - 1]
     return s ? `${getDocument(s.evidence.docId)?.title ?? 'Document'} · ${s.label}` : `Source ${n}`

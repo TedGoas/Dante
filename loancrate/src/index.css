@@ -68,12 +68,25 @@
   --animate-row-exit: row-exit 140ms var(--ease-quint) both;
   --animate-bubble-in: bubble-in 200ms var(--ease-quint) both;
 
+  /* Popover/menu/tooltip motion (see .popover-motion, .tooltip-motion). */
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
   /* A changed value rolls up into place (number tickers, regenerated cells). */
   @keyframes roll-in {
     from {
       opacity: 0;
       transform: translateY(0.45em);
-      filter: blur(2px);
     }
   }
 
@@ -226,6 +239,35 @@
 }
 
 @layer components {
+  /*
+   * Menus and popovers grow from their trigger (Radix sets the origin) and
+   * leave a little faster than they arrive. Radix waits for the exit
+   * animation before unmounting.
+   */
+  .popover-motion {
+    transform-origin: var(--radix-popper-transform-origin);
+  }
+  .popover-motion[data-state='open'] {
+    animation: pop-in 140ms var(--ease-quint) both;
+  }
+  .popover-motion[data-state='closed'] {
+    animation: pop-out 100ms var(--ease-quint) both;
+  }
+
+  /*
+   * Tooltips: the first in a group eases in; once one is open, the next
+   * ones are instant (Radix marks them instant-open), per the motion skill.
+   */
+  .tooltip-motion {
+    transform-origin: var(--radix-popper-transform-origin);
+  }
+  .tooltip-motion[data-state='delayed-open'] {
+    animation: pop-in 120ms var(--ease-quint) both;
+  }
+  .tooltip-motion[data-state='closed'] {
+    animation: fade-out 100ms var(--ease-quint) both;
+  }
+
   /* Content being regenerated: dims, and a soft light passes over it. */
   .regenerating {
     position: relative;

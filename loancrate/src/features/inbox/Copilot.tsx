@@ -50,7 +50,7 @@ export const Copilot = React.forwardRef<HTMLTextAreaElement, { item: InboxItem; 
         <AgentAvatar size="sm" />
         <div className="min-w-0 flex-1">
           <h2 className="text-[13px] font-medium tracking-normal">{steering.script.agent}</h2>
-          <p className="text-xs text-gray-500">Copilot · steer this item</p>
+          <p className="text-xs text-gray-500">Copilot for this item</p>
         </div>
       </header>
 
@@ -105,7 +105,7 @@ export const Copilot = React.forwardRef<HTMLTextAreaElement, { item: InboxItem; 
                 send(draft)
               }
             }}
-            placeholder="Ask or steer… e.g. “optimize for a 6.25% rate”"
+            placeholder="Ask or steer, like “optimize for a 6.25% rate”"
             className="min-h-10 flex-1 resize-none bg-transparent py-1 text-[13px] outline-none placeholder:text-gray-400"
           />
           <Button type="submit" size="icon-sm" aria-label="Send" disabled={!draft.trim() || busy}>
@@ -158,7 +158,7 @@ function ThinkingSteps({ steps, stepMs, regenerating }: { steps: string[]; stepM
   const { count } = useReveal(steps.length, { stepMs: Math.max(stepMs, 1) })
   return (
     <div className="flex flex-col gap-1.5 rounded-2xl rounded-tl-md border border-ai-border bg-ai-soft/40 px-3 py-2.5">
-      <AiWorking elapsed>{regenerating ? 'Regenerating this item' : 'Thinking'}</AiWorking>
+      <AiWorking elapsed>{regenerating ? 'Rebuilding this item' : 'Thinking'}</AiWorking>
       <ol className="flex flex-col gap-1 pl-0.5 text-xs">
         {steps.slice(0, Math.min(count + 1, steps.length)).map((step, i) => (
           <li key={step} className="flex animate-fade-in items-center gap-2">

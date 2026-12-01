@@ -8,7 +8,7 @@ import { Kbd } from '@/components/ui/kbd'
 import { Progress } from '@/components/ui/progress'
 import { Select } from '@/components/ui/select'
 import { getInboxLoan, type Folder } from '@/data/inbox'
-import { prefersReducedMotion } from '@/lib/motion'
+import { MOTION, prefersReducedMotion } from '@/lib/motion'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { cn } from '@/lib/utils'
 import { Copilot } from './Copilot'
@@ -101,7 +101,7 @@ function ReviewWorkspace({ itemParam, demo, onClose, onOpen }: { itemParam: stri
         const j = nextOpen(index)
         setCurrentId(j < 0 ? undefined : ids[j])
       },
-      prefersReducedMotion() ? 0 : 450
+      prefersReducedMotion() ? 0 : MOTION.settle
     )
     return () => window.clearTimeout(t)
   }, [currentDecided, index])

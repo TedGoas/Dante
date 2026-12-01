@@ -88,7 +88,7 @@ const incomeBase: ArtifactVersion = {
 
 const income: CopilotScript = {
   agent: 'Income agent',
-  greeting: 'I prepared this from 5 documents. Ask me why, or steer it: change which income counts, target a DTI, reprice at a rate, or cap the payment. I’ll regenerate it as a new version.',
+  greeting: 'I built this from 5 documents. Ask me why, or steer it. I can change which income counts, hit a DTI, reprice at a rate, or cap the payment, and I’ll make a new version.',
   suggestions: ['What if the rate is 6.25%?', 'Keep the payment under $3,200', 'Get DTI under 41%', 'Use the lower bonus year', 'Base salary only', 'Why average the bonus?'],
   base: incomeBase,
   intents: [
@@ -96,7 +96,7 @@ const income: CopilotScript = {
       match: /\brate\b|6\.25|reprice|buy ?down/i,
       thinking: ['Pricing $412,000 at 6.25%', 'Recalculating PITI', 'Recalculating DTI'],
       reply:
-        'At 6.25% the principal and interest drops from $2,707 to $2,537, so housing goes to $3,157 and DTI to 40.7%. Hitting 6.25% takes about 1.75 points (~$7,210), so Marcus needs to reprice it. I added that as an operation.',
+        'At 6.25%, principal and interest drops $170 to $2,537. DTI goes to 40.7%. Getting that rate costs about 1.75 points ($7,210), so Marcus needs to reprice. I added that step.',
       version: {
         label: 'Rate 6.25%',
         table: incomeTable({ bonusAvg: '$24,500 · 2-year average', qualifying: '$142,500', monthly: '$11,875', housing: '$3,157 at 6.25%', dti: '40.7%' }),
@@ -108,20 +108,20 @@ const income: CopilotScript = {
       match: /payment|\$\s?3,?\d{3}|piti|cap/i,
       thinking: ['Solving for the loan amount', 'Checking funds to close', 'Recalculating DTI'],
       reply:
-        'To keep PITI at $3,200 at 6.875%, the loan needs to come down to $392,700, which means $19,300 more down. DTI lands at 41.0%. I added a condition to verify the extra funds; assets on file show $76,890, so it looks doable.',
+        'For a $3,200 payment at 6.875%, the loan drops to $392,700. That’s $19,300 more down, and DTI lands at 41.0%. Assets on file show $76,890, so it looks doable. I added a condition to verify the funds.',
       cites: ['Oct statement · $76,890.05'],
       version: {
         label: 'Payment $3,200',
         table: incomeTable({ bonusAvg: '$24,500 · 2-year average', qualifying: '$142,500', monthly: '$11,875', housing: '$3,200 on $392,700', dti: '41.0%' }),
         operations: [OPS.base, OPS.bonus, 'Recalculate DTI → 41.0% (from 43.8%)', 'Ask LO to restructure loan amount to $392,700', 'Add condition: verify additional $19,300 funds to close', OPS.clear, OPS.attach],
-        note: 'Changes the loan amount, so the LE needs a redisclosure.',
+        note: 'The loan amount changes, so the LE needs to be redisclosed.',
       },
     },
     {
       match: /dti|debt.to.income|under 4\d|below 4\d/i,
       thinking: ['Checking income the documents support', 'Looking for debts to pay off', 'Recalculating DTI'],
       reply:
-        'The documents don’t support more income than $142,500, so I looked at debts instead. Paying off the auto loan ($375/mo, $8,900 balance) brings other debts to $1,298 and DTI to 38.9%. I added a PTC condition for the payoff.',
+        'The documents won’t support more than $142,500, so I looked at debts instead. Paying off the $8,900 auto loan drops DTI to 38.9%. I added a PTC condition for the payoff.',
       cites: ['Credit report · auto $375/mo'],
       version: {
         label: 'DTI 38.9%',
@@ -133,7 +133,7 @@ const income: CopilotScript = {
     {
       match: /lower|conservative|2024 bonus|one year|single year/i,
       thinking: ['Re-reading WVOE bonus history', 'Recalculating qualifying income'],
-      reply: 'Using only the lower year ($22,000) gives $140,000 qualifying and a DTI of 42.9%. It’s more conservative than averaging, and still well inside guidelines.',
+      reply: 'Using only the lower year ($22,000) gets you $140,000 and a DTI of 42.9%. It’s more cautious than averaging, and still well inside guidelines.',
       version: {
         label: 'Lower bonus year',
         title: 'Update qualifying income to $140,000',
@@ -145,26 +145,26 @@ const income: CopilotScript = {
       match: /base (salary )?only|drop (the )?bonus|exclude (the )?bonus|without (the )?bonus|no bonus/i,
       thinking: ['Removing bonus income', 'Recalculating DTI'],
       reply:
-        'Base only is $118,000, which puts DTI at 50.8%. That’s over the 50% maximum, so this version wouldn’t pass underwriting. I don’t recommend it, but here it is if you want to compare.',
+        'Base only is $118,000, which puts DTI at 50.8%. That’s over the 50% max, so underwriting would decline it. I don’t recommend it, but here it is to compare.',
       version: {
         label: 'Base only',
         title: 'Update qualifying income to $118,000',
         table: incomeTable({ bonusAvg: 'Excluded', qualifying: '$118,000', monthly: '$9,833', dti: '50.8%' }),
         operations: [OPS.base, 'Recalculate DTI → 50.8% (from 43.8%)', OPS.clear, OPS.attach],
-        warning: 'DTI 50.8% is over the 50% maximum. This version would be declined.',
+        warning: 'DTI of 50.8% is over the 50% max. Underwriting would decline this version.',
       },
     },
     {
       match: /why|averag/i,
       thinking: ['Reading the bonus history'],
       reply:
-        'Bonus has a 2-year history and it’s rising ($22,000 → $27,000), so averaging the two years is the standard treatment. If it were falling, I’d use the lower, more recent year instead.',
+        'The bonus has a 2-year history and it’s going up ($22,000, then $27,000), so averaging is standard. If it were going down, I’d use the lower, more recent year.',
       cites: ['WVOE · The Work Number'],
     },
     {
       match: /source|where|base salary|wvoe|paystub/i,
       thinking: ['Finding the source'],
-      reply: 'Base salary of $118,000 comes from the WVOE (The Work Number). The 11/15 paystub’s YTD of $108,166 annualizes to the same number.',
+      reply: 'The $118,000 base comes from the WVOE (The Work Number). The 11/15 paystub’s YTD of $108,166 works out to the same yearly number.',
       cites: ['WVOE · Base $118,000', 'Paystub 11/15/26 · YTD $108,166'],
     },
   ],
@@ -174,21 +174,21 @@ const income: CopilotScript = {
 
 const planSteps: PlanStep[] = [
   { id: 'clear', label: 'Clear “Fully executed purchase contract”', detail: 'Signed addendum on file since last night' },
-  { id: 'email', label: 'Email borrower for 5 documents', detail: 'Oct–Nov statements (2), 2025 1099-INT, gift letter, LOX for Nov 8 deposit' },
+  { id: 'email', label: 'Email borrower for 5 documents', detail: 'Oct and Nov statements, 2025 1099-INT, gift letter, and LOX for the Nov 8 deposit' },
   { id: 'pest', label: 'Order pest inspection', detail: 'Bay Area Pest · ETA Dec 3' },
   { id: 'block', label: 'Mark “HOA certification” blocked', detail: 'Single-family, no HOA. Ask UW to waive.' },
 ]
 
 const plan: CopilotScript = {
   agent: 'Conditions agent',
-  greeting: 'This plan moves 8 of your conditions. Ask me about any step, or tell me how you want it done and I’ll rework it.',
+  greeting: 'This plan moves 8 of your conditions. Ask about any step, or tell me how you’d do it and I’ll rework it.',
   suggestions: ['Call the borrower instead', 'Skip the pest inspection', 'Why mark HOA blocked?'],
   base: { label: 'Original', steps: planSteps },
   intents: [
     {
       match: /call|phone/i,
       thinking: ['Checking borrower contact preferences', 'Reworking outreach'],
-      reply: 'Sami picks up calls before 11 AM, so I’ll call at 10 and follow with an email checklist with upload links. Same 5 documents.',
+      reply: 'Sami answers calls before 11 AM, so I’ll call at 10 and follow up with an email checklist and upload links. Same 5 documents.',
       version: {
         label: 'Call first',
         steps: planSteps.map((s) => (s.id === 'email' ? { ...s, label: 'Call borrower, then email a checklist for 5 documents', detail: 'Call today 10:00 AM; email follows with upload links' } : s)),
@@ -197,14 +197,14 @@ const plan: CopilotScript = {
     {
       match: /pest/i,
       thinking: ['Reading the purchase contract', 'Checking investor requirements'],
-      reply: 'The contract has no pest contingency and the investor doesn’t require one for this property, so it’s safe to drop. That leaves 7 conditions in the plan.',
+      reply: 'The contract has no pest contingency and the investor doesn’t need one here, so it’s safe to drop. That leaves 7 conditions.',
       cites: ['Purchase contract · §12'],
       version: { label: 'No pest', steps: planSteps.filter((s) => s.id !== 'pest') },
     },
     {
       match: /hoa|block/i,
       thinking: ['Checking property type'],
-      reply: 'It’s a single-family home with no HOA. The condition was added by default, so marking it blocked asks UW to waive it rather than chasing a document that doesn’t exist.',
+      reply: 'It’s a single-family home with no HOA. The condition got added by default. Marking it blocked asks UW to waive it, so nobody chases a document that doesn’t exist.',
       cites: ['Appraisal · Single-family, no HOA'],
     },
   ],
@@ -214,24 +214,24 @@ const plan: CopilotScript = {
 
 const question: CopilotScript = {
   agent: 'Income agent',
-  greeting: 'I’m 61% on this one, which is why it’s yours. Ask me what I’d pick or what drives it.',
+  greeting: 'I’m only 61% sure on this one, so it’s yours. Ask what I’d pick, or what’s driving it.',
   suggestions: ['What would you pick?', 'What do guidelines say about overlap?', 'What happens to the SLA?'],
   intents: [
     {
       match: /pick|recommend|you think|would you/i,
       thinking: ['Re-reading both VOEs'],
-      reply: 'Job change. Acme’s last paystub on Mar 14 is a PTO payout, not regular hours, so there was no real concurrent income. It’s also the simpler file: no second-job LOX.',
+      reply: 'Job change. Acme’s Mar 14 paystub is a PTO payout, not regular hours, so there was no real second income. It’s also the simpler file, with no second-job LOX.',
       cites: ['Acme paystub 3/14/25 · PTO payout'],
     },
     {
       match: /guideline|overlap|rule/i,
       thinking: ['Checking employment history rules'],
-      reply: 'A short overlap during a move between employers is normally read as a job change. Counting two jobs needs a history of working both at once, which this file doesn’t show.',
+      reply: 'A short overlap when someone switches employers usually counts as a job change. Counting two jobs needs a history of working both at once, and this file doesn’t show that.',
     },
     {
       match: /sla|deadline|time/i,
       thinking: ['Checking the submission clock'],
-      reply: 'Answering clears “Verify employment history”, leaving only the HOI dec page before the 2:30 PM submission.',
+      reply: 'Answering clears “Verify employment history.” Then only the HOI dec page stands between you and the 2:30 PM submission.',
     },
   ],
 }
@@ -261,4 +261,4 @@ export function scriptFor(item: InboxItem): CopilotScript {
   )
 }
 
-export const fallbackReply = 'I can only do a few things in this prototype. Try one of the suggestions below.'
+export const fallbackReply = 'I can only do a few things in this prototype. Try a suggestion below.'

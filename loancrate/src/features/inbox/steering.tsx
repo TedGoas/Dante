@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import { fallbackReply, scriptFor, type ArtifactVersion } from '@/data/copilot'
 import type { InboxItem } from '@/data/inbox'
-import { prefersReducedMotion } from '@/lib/motion'
+import { MOTION, prefersReducedMotion } from '@/lib/motion'
 
 /*
  * Per-item copilot state: the chat thread and the versions it produced.
@@ -42,7 +42,7 @@ export function SteeringProvider({ children }: { children: React.ReactNode }) {
     const intent = script.intents.find((i) => i.match.test(text))
     const thinkingId = nextId++
     const steps = intent?.thinking ?? ['Reading your request']
-    const stepMs = prefersReducedMotion() ? 0 : 340
+    const stepMs = prefersReducedMotion() ? 0 : MOTION.thinkStep
     setThreads((all) => {
       const t = ensure(all, item)
       return {
@@ -53,7 +53,7 @@ export function SteeringProvider({ children }: { children: React.ReactNode }) {
         },
       }
     })
-    const delay = prefersReducedMotion() ? 0 : 260 + steps.length * stepMs
+    const delay = prefersReducedMotion() ? 0 : MOTION.thinkLead + steps.length * stepMs
     window.setTimeout(() => {
       setThreads((all) => {
         const t = ensure(all, item)
