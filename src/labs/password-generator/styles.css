@@ -1,0 +1,146 @@
+/* Layout and function only. Visual direction is still to come. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --text: #141414;
+  --muted: #595959;
+  --line: #8a8a8a;
+  --number: #1d5fbf;
+  --symbol: #b3381f;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: #fff;
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.generator {
+  max-width: 36rem;
+  margin: 3rem auto;
+}
+
+/* The mirror sizes the box and paints the text; the textarea on top takes the input. */
+.password {
+  position: relative;
+  border: 1px solid var(--line);
+}
+
+.password:focus-within {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.password__mirror,
+.password__input {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  font: 1.25rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.password__input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text);
+}
+
+.password__input::selection {
+  background: rgb(29 95 191 / 25%);
+  color: transparent;
+}
+
+.password__number {
+  color: var(--number);
+}
+
+.password__symbol {
+  color: var(--symbol);
+}
+
+.strength__track {
+  height: 4px;
+  margin-top: 0.5rem;
+  background: #e0e0e0;
+}
+
+.strength__fill {
+  height: 100%;
+  background: #b3381f;
+}
+
+.strength[data-level='fair'] .strength__fill {
+  background: #a66a00;
+}
+
+.strength[data-level='good'] .strength__fill,
+.strength[data-level='strong'] .strength__fill {
+  background: #2e7d32;
+}
+
+.strength__text,
+.generator__note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.generator__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.options__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
+
+@media (forced-colors: active) {
+  .password__mirror {
+    visibility: hidden;
+  }
+
+  .password__input {
+    color: CanvasText;
+  }
+
+  .password__input::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .strength__track {
+    border: 1px solid CanvasText;
+  }
+
+  .strength__fill {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+}

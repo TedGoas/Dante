@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Generate a four-word password you can remember, then tweak it."
+    />
+    <title>Password Generator — Labs</title>
+    <link rel="stylesheet" href="/labs/password-generator/styles.css" />
+  </head>
+  <body>
+    <a class="labs-back" href="/labs/">← Labs</a>
+
+    <main class="generator">
+      <h1>Password Generator</h1>
+      <noscript><p>This one needs JavaScript to make a password.</p></noscript>
+
+      <label class="generator__label" for="password">Password</label>
+      <div class="password">
+        <div class="password__mirror" id="password-mirror" aria-hidden="true"></div>
+        <textarea
+          class="password__input"
+          id="password"
+          rows="1"
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          data-1p-ignore
+          data-lpignore="true"
+          aria-describedby="strength-text"
+        ></textarea>
+      </div>
+
+      <div class="strength" id="strength" data-level="empty">
+        <div class="strength__track" aria-hidden="true">
+          <div class="strength__fill" id="strength-fill"></div>
+        </div>
+        <p class="strength__text" id="strength-text"></p>
+      </div>
+
+      <div class="generator__actions">
+        <button type="button" id="regenerate">Generate another</button>
+        <button type="button" id="copy">Copy</button>
+        <span class="generator__status" id="status" role="status"></span>
+      </div>
+
+      <fieldset class="options">
+        <legend>Options</legend>
+        <label class="options__row">
+          <span>Spaces between words</span>
+          <input type="checkbox" id="spaces" autocomplete="off" checked />
+        </label>
+        <label class="options__row">
+          <span>Capitalize each word</span>
+          <input type="checkbox" id="caps" autocomplete="off" />
+        </label>
+        <label class="options__row">
+          <span>Symbols</span>
+          <input type="number" id="symbols" inputmode="numeric" autocomplete="off" min="0" max="5" step="1" value="0" />
+        </label>
+        <label class="options__row">
+          <span>Numbers</span>
+          <input type="number" id="numbers" inputmode="numeric" autocomplete="off" min="0" max="5" step="1" value="0" />
+        </label>
+      </fieldset>
+
+      <p class="generator__note">
+        Made in your browser. Nothing is saved or sent. Words from the
+        <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">EFF word list</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, four hyphenated words removed).
+      </p>
+    </main>
+
+    <script src="/labs/password-generator/words.js" defer></script>
+    <script src="/labs/password-generator/generator.js" defer></script>
+    <script src="/labs/password-generator/app.js" defer></script>
+  </body>
+</html>

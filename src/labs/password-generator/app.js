@@ -1,0 +1,146 @@
+(function () {
+  'use strict';
+
+  var model = window.PasswordGenerator;
+  var words = window.PASSWORD_WORDS;
+  var FULL_BAR_BITS = 80;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  var input = byId('password');
+  var mirror = byId('password-mirror');
+  var strength = byId('strength');
+  var strengthFill = byId('strength-fill');
+  var strengthText = byId('strength-text');
+  var status = byId('status');
+  var spaces = byId('spaces');
+  var caps = byId('caps');
+  var steppers = { symbol: byId('symbols'), number: byId('numbers') };
+
+  var chars = [];
+  var statusTimer;
+
+  function charClass(ch) {
+    if (/\s/.test(ch)) return 'space';
+    if (/\d/.test(ch)) return 'number';
+    return /[\p{L}\p{M}]/u.test(ch) ? 'letter' : 'symbol';
+  }
+
+  function renderMirror(text) {
+    var fragment = document.createDocumentFragment();
+    var run = null;
+    var runClass = '';
+    text.split('').forEach(function (ch) {
+      var type = charClass(ch);
+      if (!run || type !== runClass) {
+        run = document.createElement('span');
+        run.className = 'password__' + type;
+        runClass = type;
+        fragment.appendChild(run);
+      }
+      run.textContent += ch;
+    });
+    // Holds the line open when the field is empty.
+    fragment.appendChild(document.createTextNode('​'));
+    mirror.replaceChildren(fragment);
+  }
+
+  function render() {
+    var text = model.toText(chars);
+    if (input.value !== text) input.value = text;
+    renderMirror(text);
+
+    Object.keys(steppers).forEach(function (kind) {
+      steppers[kind].value = model.count(chars, kind);
+    });
+
+    var result = model.strength(chars, words.length);
+    strength.dataset.level = result.label.toLowerCase();
+    strengthFill.style.width = Math.min(100, (result.bits / FULL_BAR_BITS) * 100) + '%';
+    strengthText.textContent = chars.length
+      ? 'Estimated strength: ' + result.label + (result.edited ? ' (edited by hand)' : '')
+      : 'No password yet';
+  }
+
+  function announce(message) {
+    clearTimeout(statusTimer);
+    status.textContent = message;
+    statusTimer = setTimeout(function () { status.textContent = ''; }, 3000);
+  }
+
+  function update(next) {
+    chars = next;
+    status.textContent = '';
+    render();
+  }
+
+  function readStepper(stepper) {
+    var value = Math.round(Number(stepper.value));
+    return Math.min(model.MAX_EXTRAS, Math.max(0, value || 0));
+  }
+
+  function regenerate() {
+    update(model.generate(words, {
+      spaces: spaces.checked,
+      caps: caps.checked,
+      symbols: readStepper(steppers.symbol),
+      numbers: readStepper(steppers.number)
+    }));
+  }
+
+  input.addEventListener('beforeinput', function (event) {
+    if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') {
+      event.preventDefault();
+    }
+  });
+
+  input.addEventListener('input', function () {
+    var caret = input.selectionEnd;
+    var text = input.value;
+    if (/[\r\n]/.test(text)) {
+      caret = text.slice(0, caret).replace(/[\r\n]/g, '').length;
+      text = text.replace(/[\r\n]/g, '');
+      input.value = text;
+      input.setSelectionRange(caret, caret);
+    }
+    update(model.applyEdit(chars, text, caret));
+  });
+
+  spaces.addEventListener('change', function () {
+    update(model.setSpaces(chars, spaces.checked));
+  });
+
+  caps.addEventListener('change', function () {
+    update(model.setCaps(chars, caps.checked));
+  });
+
+  Object.keys(steppers).forEach(function (kind) {
+    var stepper = steppers[kind];
+    stepper.addEventListener('input', function () {
+      // Blank means mid-edit; wait for a number.
+      if (stepper.value !== '') update(model.setCount(chars, kind, readStepper(stepper)));
+    });
+    stepper.addEventListener('blur', render);
+  });
+
+  byId('regenerate').addEventListener('click', regenerate);
+
+  byId('copy').addEventListener('click', function () {
+    if (!input.value) {
+      announce('Nothing to copy');
+      return;
+    }
+    Promise.resolve()
+      .then(function () { return navigator.clipboard.writeText(input.value); })
+      .then(function () { announce('Copied'); })
+      .catch(function () {
+        input.focus();
+        input.select();
+        announce('Couldn’t copy. The password is selected, so copy it by hand.');
+      });
+  });
+
+  regenerate();
+})();

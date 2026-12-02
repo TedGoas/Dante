@@ -1,0 +1,18 @@
+# Labs / Password Generator
+
+Four random words, a few options, and a field you can edit. For [TedGoas/Dante#266](https://github.com/TedGoas/Dante/issues/266).
+
+- `words.js`: [EFF Long Wordlist](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four hyphenated entries removed, leaving 7,772 words.
+- `generator.js`: password model, no DOM. Randomness comes from `crypto.getRandomValues`.
+- `app.js`: page wiring.
+
+## Rules
+
+- Symbols and numbers fill the start, each gap, then the end. A symbol goes before a number in the same spot.
+- Options change only their own characters, so manual edits survive. Generating another password discards them.
+- Symbol and number counts cover generated characters only, not typed ones.
+- Strength is an estimate based on how the password was made. Hand-typed text earns little credit.
+
+## Local URL
+
+With `npm start`: [http://localhost:8080/labs/password-generator/](http://localhost:8080/labs/password-generator/)
