@@ -5,6 +5,8 @@ Four random words, a few options, and a field you can edit. For [TedGoas/Dante#2
 - `words.js`: [EFF Long Wordlist](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four hyphenated entries removed, leaving 7,772 words.
 - `generator.js`: password model, no DOM. Randomness comes from `crypto.getRandomValues`.
 - `app.js`: page wiring.
+- `background.js`: decorative character grid. Brightens and scrambles near a mouse pointer; a still frame on touch devices and under reduced motion. Tuning constants are at the top.
+- `fonts/`: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) 400 and 500, Latin subset, self-hosted. [SIL Open Font License](fonts/OFL.txt).
 
 ## Rules
 

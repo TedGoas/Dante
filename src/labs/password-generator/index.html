@@ -8,16 +8,27 @@
       content="Generate a four-word password you can remember, then tweak it."
     />
     <title>Password Generator — Labs</title>
+    <link
+      rel="preload"
+      href="/labs/password-generator/fonts/hanken-grotesk-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/labs/password-generator/styles.css" />
   </head>
   <body>
-    <a class="labs-back" href="/labs/">← Labs</a>
+    <canvas class="backdrop" id="backdrop" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="topbar__back" href="/labs/">← Labs</a>
+      <h1 class="topbar__title">Password Generator</h1>
+    </header>
 
     <main class="generator">
-      <h1>Password Generator</h1>
-      <noscript><p>This one needs JavaScript to make a password.</p></noscript>
+      <noscript><p class="generator__noscript">This one needs JavaScript to make a password.</p></noscript>
 
-      <label class="generator__label" for="password">Password</label>
+      <label class="visually-hidden" for="password">Password</label>
       <div class="password">
         <div class="password__mirror" id="password-mirror" aria-hidden="true"></div>
         <textarea
@@ -41,41 +52,47 @@
         <p class="strength__text" id="strength-text"></p>
       </div>
 
-      <div class="generator__actions">
-        <button type="button" id="regenerate">Generate another</button>
-        <button type="button" id="copy">Copy</button>
-        <span class="generator__status" id="status" role="status"></span>
+      <div class="actions">
+        <button type="button" class="button" id="regenerate">Generate another</button>
+        <button type="button" class="button" id="copy">Copy</button>
       </div>
 
       <fieldset class="options">
-        <legend>Options</legend>
-        <label class="options__row">
-          <span>Spaces between words</span>
+        <legend class="visually-hidden">Options</legend>
+        <label class="option">
           <input type="checkbox" id="spaces" autocomplete="off" checked />
+          <span>Spaces</span>
         </label>
-        <label class="options__row">
-          <span>Capitalize each word</span>
+        <label class="option">
           <input type="checkbox" id="caps" autocomplete="off" />
+          <span>Capitalize</span>
         </label>
-        <label class="options__row">
-          <span>Symbols</span>
-          <input type="number" id="symbols" inputmode="numeric" autocomplete="off" min="0" max="5" step="1" value="0" />
-        </label>
-        <label class="options__row">
-          <span>Numbers</span>
-          <input type="number" id="numbers" inputmode="numeric" autocomplete="off" min="0" max="5" step="1" value="0" />
-        </label>
+        <div class="option stepper" role="group" aria-labelledby="symbols-label">
+          <span id="symbols-label">Symbols</span>
+          <button type="button" class="stepper__button" data-stepper="symbols" data-step="-1" aria-label="Fewer symbols">−</button>
+          <input type="number" class="stepper__input" id="symbols" aria-labelledby="symbols-label" inputmode="numeric" autocomplete="off" min="0" max="5" step="1" value="0" />
+          <button type="button" class="stepper__button" data-stepper="symbols" data-step="1" aria-label="More symbols">+</button>
+        </div>
+        <div class="option stepper" role="group" aria-labelledby="numbers-label">
+          <span id="numbers-label">Numbers</span>
+          <button type="button" class="stepper__button" data-stepper="numbers" data-step="-1" aria-label="Fewer numbers">−</button>
+          <input type="number" class="stepper__input" id="numbers" aria-labelledby="numbers-label" inputmode="numeric" autocomplete="off" min="0" max="5" step="1" value="0" />
+          <button type="button" class="stepper__button" data-stepper="numbers" data-step="1" aria-label="More numbers">+</button>
+        </div>
       </fieldset>
 
-      <p class="generator__note">
-        Made in your browser. Nothing is saved or sent. Words from the
-        <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">EFF word list</a>
-        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, four hyphenated words removed).
-      </p>
+      <p class="status" id="status" role="status"></p>
     </main>
+
+    <footer class="note">
+      Made in your browser. Nothing is saved or sent. Words from the
+      <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">EFF word list</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, four hyphenated words removed).
+    </footer>
 
     <script src="/labs/password-generator/words.js" defer></script>
     <script src="/labs/password-generator/generator.js" defer></script>
     <script src="/labs/password-generator/app.js" defer></script>
+    <script src="/labs/password-generator/background.js" defer></script>
   </body>
 </html>

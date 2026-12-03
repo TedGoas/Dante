@@ -20,6 +20,12 @@
   var steppers = { symbol: byId('symbols'), number: byId('numbers') };
 
   var chars = [];
+
+  function stepButtons(kind) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-stepper="' + steppers[kind].id + '"]')
+    );
+  }
   var statusTimer;
 
   function charClass(ch) {
@@ -53,7 +59,12 @@
     renderMirror(text);
 
     Object.keys(steppers).forEach(function (kind) {
-      steppers[kind].value = model.count(chars, kind);
+      var value = model.count(chars, kind);
+      steppers[kind].value = value;
+      stepButtons(kind).forEach(function (button) {
+        var step = Number(button.dataset.step);
+        button.disabled = step < 0 ? value <= 0 : value >= model.MAX_EXTRAS;
+      });
     });
 
     var result = model.strength(chars, words.length);
@@ -123,6 +134,12 @@
       if (stepper.value !== '') update(model.setCount(chars, kind, readStepper(stepper)));
     });
     stepper.addEventListener('blur', render);
+    stepButtons(kind).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var target = model.count(chars, kind) + Number(button.dataset.step);
+        update(model.setCount(chars, kind, Math.min(model.MAX_EXTRAS, Math.max(0, target))));
+      });
+    });
   });
 
   byId('regenerate').addEventListener('click', regenerate);
