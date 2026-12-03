@@ -17,6 +17,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/labs/password-generator/fonts/GeistPixel-Line.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/labs/password-generator/styles.css" />
   </head>
   <body>
@@ -24,36 +31,55 @@
 
     <header class="topbar">
       <a class="topbar__back" href="/labs/">← Labs</a>
-      <h1 class="topbar__title">Password Generator</h1>
     </header>
 
     <main class="generator">
       <noscript><p class="generator__noscript">This one needs JavaScript to make a password.</p></noscript>
 
+      <h1 class="title">Password Generator</h1>
+
       <section class="composer" aria-label="Password">
         <div class="composer__main">
           <label class="visually-hidden" for="password">Password</label>
-          <div class="password">
-            <div class="password__mirror" id="password-mirror" aria-hidden="true"></div>
-            <textarea
-              class="password__input"
-              id="password"
-              rows="1"
-              autocomplete="off"
-              autocapitalize="none"
-              autocorrect="off"
-              spellcheck="false"
-              data-1p-ignore
-              data-lpignore="true"
-              aria-describedby="strength-text"
-            ></textarea>
+          <div class="password-row">
+            <div class="password">
+              <div class="password__mirror" id="password-mirror" aria-hidden="true"></div>
+              <textarea
+                class="password__input"
+                id="password"
+                rows="1"
+                autocomplete="off"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                data-1p-ignore
+                data-lpignore="true"
+                aria-describedby="strength-text"
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              class="icon-button"
+              id="copy"
+              aria-label="Copy to clipboard"
+              data-tooltip="Copy to clipboard"
+            >
+              <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </button>
           </div>
 
-          <div class="strength" id="strength" data-level="empty">
-            <div class="strength__track" aria-hidden="true">
-              <div class="strength__fill" id="strength-fill"></div>
-            </div>
-            <p class="strength__text" id="strength-text"></p>
+        </div>
+
+        <div class="strength" id="strength" data-level="empty">
+          <p class="strength__text" id="strength-text"></p>
+          <div class="strength__track" aria-hidden="true">
+            <div class="strength__fill" id="strength-fill"></div>
           </div>
         </div>
 
@@ -83,13 +109,13 @@
           </fieldset>
 
           <div class="actions">
-            <button type="button" class="button" id="regenerate">Generate another</button>
-            <button type="button" class="button button--accent" id="copy">Copy</button>
+            <button type="button" class="button button--quiet" id="regenerate">Generate another</button>
           </div>
         </div>
       </section>
 
       <p class="status" id="status" role="status"></p>
+      <p class="visually-hidden" id="copy-live" role="status"></p>
     </main>
 
     <footer class="note">

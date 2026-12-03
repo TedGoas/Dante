@@ -27,6 +27,10 @@
     );
   }
   var statusTimer;
+  var COPY_RESET_MS = 2000; // How long the check stays before the copy icon returns.
+  var copyButton = byId('copy');
+  var copyLive = byId('copy-live');
+  var copyTimer;
 
   function charClass(ch) {
     if (/\s/.test(ch)) return 'space';
@@ -144,14 +148,30 @@
 
   byId('regenerate').addEventListener('click', regenerate);
 
-  byId('copy').addEventListener('click', function () {
+  function setCopied(copied) {
+    var label = copied ? 'Copied' : 'Copy to clipboard';
+    copyButton.classList.toggle('is-copied', copied);
+    copyButton.setAttribute('aria-label', label);
+    copyButton.setAttribute('data-tooltip', label);
+  }
+
+  copyButton.addEventListener('click', function () {
     if (!input.value) {
       announce('Nothing to copy');
       return;
     }
     Promise.resolve()
       .then(function () { return navigator.clipboard.writeText(input.value); })
-      .then(function () { announce('Copied'); })
+      .then(function () {
+        setCopied(true);
+        copyLive.textContent = '';
+        copyLive.textContent = 'Copied';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          setCopied(false);
+          copyLive.textContent = '';
+        }, COPY_RESET_MS);
+      })
       .catch(function () {
         input.focus();
         input.select();

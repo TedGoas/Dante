@@ -8,7 +8,7 @@ Four random words, a few options, and a field you can edit. For [TedGoas/Dante#2
 - `generator.js`: password model, no DOM. Randomness comes from `crypto.getRandomValues`.
 - `app.js`: page wiring.
 - `background.js`: decorative character grid. Brightens and scrambles near a mouse pointer; a still frame on touch devices and under reduced motion. Tuning constants are at the top.
-- `fonts/`: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) 400 and 500, Latin subset, self-hosted. [SIL Open Font License](fonts/OFL.txt).
+- `fonts/`: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) 400 and 500, Latin subset, self-hosted. [SIL Open Font License](fonts/OFL.txt). The title uses [Geist Pixel Line](https://vercel.com/font) by Vercel (`fonts/GeistPixel-Line.woff2`, from the `geist` npm package 1.9.2, copied in, not installed), [SIL Open Font License](fonts/OFL-geist.txt).
 
 ## Rules
 
@@ -17,6 +17,7 @@ Four random words, a few options, and a field you can edit. For [TedGoas/Dante#2
 - Symbol and number counts cover generated characters only, not typed ones.
 - Strength is an estimate based on how the password was made. Generated words earn full credit (about 11.55 bits each). Hand-typed text splits into parts at symbols, numbers and capitals; each part earns 2 bits per letter, up to one generated word, and typed symbols and numbers earn 3.32 bits each like generated ones.
 - Colors: dark only, with every color tinted toward the accent green (#3ecf8e). Tokens live in `:root` in `styles.css`; the background characters blend from a dim green-gray to the accent near the cursor (`INK_FAR` / `INK_NEAR` in `background.js`).
+- Copy: an icon button at the end of the password row, ported from Sizzle Reel's `CopyButton.vue`. The tooltip reads "Copy to clipboard"; after a copy the icon turns into a check for 2 seconds (`COPY_RESET_MS` in `app.js`). If copying fails, the password is selected and a message explains.
 - Labels: Weak under 46 bits (below four plain words), Good under 56, Strong under 70, Very strong at 70 or more.
 
 ## Local URL

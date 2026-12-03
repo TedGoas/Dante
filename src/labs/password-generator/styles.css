@@ -14,6 +14,14 @@
   src: url('/labs/password-generator/fonts/hanken-grotesk-latin-500-normal.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Geist Pixel Line';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/labs/password-generator/fonts/GeistPixel-Line.woff2') format('woff2');
+}
+
 *,
 *::before,
 *::after {
@@ -27,18 +35,17 @@
   --surface: #1b2220;
   --text: #e6f2ec;
   --muted: #8fa39a;
-  --line: #2c3833;
-  --line-strong: #4a5a53;
+  --line: rgb(230 242 236 / 12%);
+  --line-strong: rgb(230 242 236 / 22%);
   --box: #161b19;
   --box-bar: #121715;
-  --box-line: #26302c;
+  --box-line: rgb(230 242 236 / 9%);
   --accent: #3ecf8e;
-  --on-accent: #0b1a13;
   --number: #3ecf8e;
   --symbol: #e8b65c;
   --weak: #e8b65c;
   --good: #3ecf8e;
-  --password-size: clamp(1.6875rem, 1.05rem + 2.7vw, 3.375rem);
+  --password-size: clamp(1.25rem, 0.8rem + 1.8vw, 2.25rem);
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif;
 }
@@ -116,16 +123,10 @@ a {
   text-decoration: underline;
 }
 
-.topbar__title {
-  margin: 0;
-  color: var(--muted);
-  font-size: inherit;
-  font-weight: 400;
-}
-
 /* Main column */
 
 .generator {
+  min-width: 0; /* Lets the column shrink, so the box's max-content width can't widen the page. */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,24 +137,36 @@ a {
   padding: 2rem 1rem;
 }
 
+.title {
+  margin: 0 0 2rem;
+  color: var(--text);
+  font-family: 'Geist Pixel Line', 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
 /* Compose box: solid, so the character grid never shows through. */
 
+/* Grows with a long password; never narrower than 51.25rem or wider than the column. */
 .composer {
-  width: min(100%, 64rem);
-  overflow: hidden;
+  width: max-content;
+  min-width: min(100%, 51.25rem);
+  max-width: 100%;
   border: 1px solid var(--box-line);
-  border-radius: 16px;
+  border-radius: 0;
   background: var(--box);
   box-shadow: 0 16px 48px -16px rgb(0 0 0 / 60%);
   transition: border-color 150ms var(--ease-out);
 }
 
 .composer:focus-within {
-  border-color: var(--accent);
+  border-color: rgb(230 242 236 / 18%);
 }
 
 .composer__main {
-  padding: 2rem 2rem 1.5rem;
+  padding: 2rem 2rem 1.25rem;
 }
 
 .composer__bar {
@@ -163,7 +176,6 @@ a {
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   padding: 0.75rem 1rem 0.75rem 2rem;
-  border-top: 1px solid var(--box-line);
   background: var(--box-bar);
 }
 
@@ -217,17 +229,17 @@ a {
   color: var(--symbol);
 }
 
-/* Strength */
+/* Strength: the track doubles as the divider between the password and the options. */
 
 .strength {
-  margin-top: 1.25rem;
+  margin: 0;
 }
 
 .strength__track {
-  height: 3px;
+  height: 2px;
   overflow: hidden;
-  border-radius: 3px;
-  background: var(--line);
+  border-radius: 0;
+  background: var(--box-line);
 }
 
 .strength__fill {
@@ -243,7 +255,8 @@ a {
 }
 
 .strength__text {
-  margin: 0.5rem 0 0;
+  margin: 0 0 0.5rem;
+  padding: 0 2rem;
   color: var(--muted);
   font-size: 0.8125rem;
 }
@@ -255,30 +268,121 @@ a {
   gap: 0.5rem;
 }
 
+/* No border or fill until hover; the transparent border keeps the size steady. */
 .button {
   min-height: 2.5rem;
   padding: 0 1.125rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 
 .button:hover {
-  border-color: var(--line-strong);
+  background: var(--surface);
 }
 
-.button--accent {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+/* Same size, weight and color as the option labels. */
+.button--quiet {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
-.button--accent:hover {
-  border-color: var(--text);
+.button--quiet:hover {
+  color: var(--text);
+}
+
+/* Copy: icon button at the end of the password row. The check shows for COPY_RESET_MS. */
+.password-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.password-row .password {
+  flex: 1;
+  min-width: 0;
+}
+
+.icon-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  /* Center on the first line of the password. */
+  margin-top: calc(0.25rem + (var(--password-size) * 1.15 - 2.5rem) / 2);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.icon-button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.icon-button.is-copied {
+  color: var(--accent);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--check,
+.icon-button.is-copied .icon--copy {
+  display: none;
+}
+
+.icon-button.is-copied .icon--check {
+  display: block;
+}
+
+/* Tooltip: soft fade and slight scale, above the button, right-aligned. */
+.icon-button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: bottom right;
+  transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.icon-button:hover::after,
+.icon-button:focus-visible::after {
+  opacity: 1;
+  transform: none;
 }
 
 .button:active {
@@ -330,15 +434,16 @@ label.option {
   width: 1.75rem;
   height: 1.75rem;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
   line-height: 1;
   cursor: pointer;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 
 .stepper__button:hover:not(:disabled) {
-  border-color: var(--line-strong);
+  background: var(--surface);
 }
 
 .stepper__button:disabled {
@@ -386,7 +491,11 @@ label.option {
 
 @media (max-width: 40rem) {
   .composer__main {
-    padding: 1.5rem 1.25rem 1.25rem;
+    padding: 1.5rem 1.25rem 1rem;
+  }
+
+  .strength__text {
+    padding: 0 1.25rem;
   }
 
   .composer__bar {
@@ -405,7 +514,10 @@ label.option {
 @media (prefers-reduced-motion: reduce) {
   .composer,
   .strength__fill,
-  .button {
+  .button,
+  .stepper__button,
+  .icon-button,
+  .icon-button::after {
     transition: none;
   }
 
