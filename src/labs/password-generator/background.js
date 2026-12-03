@@ -26,7 +26,6 @@
   var FAST_SPEED = 1.2; // px per ms; at or above this, scrambling runs at full rate.
   var RISE = 0.3; // Share of the gap closed per frame while brightening.
   var SETTLE_MS = 400;
-  var CENTER_QUIET = 0.4; // Grid opacity multiplier behind the centered controls.
   var STILL_PATCH = { x: 0.22, y: 0.68 }; // Where the oval sits in the still frame.
   var RESIZE_DEBOUNCE_MS = 150;
   var CHARS =
@@ -57,14 +56,6 @@
     return 1 - Math.pow(1 - t, 3);
   }
 
-  // Quieter in an ellipse around the center, where the password and options sit.
-  function centerMask(x, y) {
-    var dx = (x - width / 2) / Math.max(width * 0.42, 1);
-    var dy = (y - height / 2) / Math.max(height * 0.34, 1);
-    var t = Math.min(1, Math.sqrt(dx * dx + dy * dy));
-    return CENTER_QUIET + (1 - CENTER_QUIET) * t * t * (3 - 2 * t);
-  }
-
   function build() {
     var ratio = window.devicePixelRatio || 1;
     width = window.innerWidth;
@@ -85,7 +76,7 @@
       for (var column = 0; column < columns; column += 1) {
         var x = offsetX + column * CELL_WIDTH;
         var y = offsetY + row * CELL_HEIGHT;
-        cells.push({ x: x, y: y, ch: randomChar(), glow: 0, mask: centerMask(x, y) });
+        cells.push({ x: x, y: y, ch: randomChar(), glow: 0 });
       }
     }
   }
@@ -109,7 +100,7 @@
   function draw() {
     context.clearRect(0, 0, width, height);
     cells.forEach(function (cell) {
-      var alpha = cell.glow * cell.mask;
+      var alpha = cell.glow;
       if (alpha < 0.002) return;
       context.fillStyle = 'rgba(' + INK + ', ' + alpha.toFixed(3) + ')';
       context.fillText(cell.ch, cell.x, cell.y);
