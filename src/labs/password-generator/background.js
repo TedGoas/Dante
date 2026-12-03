@@ -30,7 +30,9 @@
   var RESIZE_DEBOUNCE_MS = 150;
   var CHARS =
     'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*?-_+=<>/';
-  var INK = '20, 20, 20';
+  // Characters shift from a dim green-gray to the accent green as they brighten near the cursor.
+  var INK_FAR = [143, 163, 154];
+  var INK_NEAR = [62, 207, 142];
 
   var canvas = document.getElementById('backdrop');
   if (!canvas || !canvas.getContext) return;
@@ -97,12 +99,20 @@
     return OVAL_ALPHA * (1 - smoothstep(oval)) + (PEAK_ALPHA - OVAL_ALPHA) * close;
   }
 
+  function ink(alpha) {
+    var t = Math.min(1, Math.max(0, (alpha - OVAL_ALPHA) / (PEAK_ALPHA - OVAL_ALPHA)));
+    var rgb = INK_FAR.map(function (far, i) {
+      return Math.round(far + (INK_NEAR[i] - far) * t);
+    });
+    return 'rgba(' + rgb.join(', ') + ', ' + alpha.toFixed(3) + ')';
+  }
+
   function draw() {
     context.clearRect(0, 0, width, height);
     cells.forEach(function (cell) {
       var alpha = cell.glow;
       if (alpha < 0.002) return;
-      context.fillStyle = 'rgba(' + INK + ', ' + alpha.toFixed(3) + ')';
+      context.fillStyle = ink(alpha);
       context.fillText(cell.ch, cell.x, cell.y);
     });
   }

@@ -21,19 +21,23 @@
 }
 
 :root {
-  --canvas: #f3f3f3;
-  --surface: rgb(255 255 255 / 70%);
-  --text: #141414;
-  --muted: #5c5c5c;
-  --line: #cfcfcf;
-  --line-strong: #8f8f8f;
-  --box: #fff;
-  --box-bar: #fafafa;
-  --box-line: #dcdcdc;
-  --number: #1d5fbf;
-  --symbol: #b3381f;
-  --weak: #b3381f;
-  --good: #2e7d32;
+  /* Dark only. Every color leans green, so nothing is pure white, black or gray. */
+  color-scheme: dark;
+  --canvas: #0e1211;
+  --surface: #1b2220;
+  --text: #e6f2ec;
+  --muted: #8fa39a;
+  --line: #2c3833;
+  --line-strong: #4a5a53;
+  --box: #161b19;
+  --box-bar: #121715;
+  --box-line: #26302c;
+  --accent: #3ecf8e;
+  --on-accent: #0b1a13;
+  --number: #3ecf8e;
+  --symbol: #e8b65c;
+  --weak: #e8b65c;
+  --good: #3ecf8e;
   --password-size: clamp(1.6875rem, 1.05rem + 2.7vw, 3.375rem);
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif;
@@ -63,7 +67,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -140,12 +144,12 @@ a {
   border: 1px solid var(--box-line);
   border-radius: 16px;
   background: var(--box);
-  box-shadow: 0 1px 2px rgb(20 20 20 / 4%), 0 8px 24px -12px rgb(20 20 20 / 12%);
+  box-shadow: 0 16px 48px -16px rgb(0 0 0 / 60%);
   transition: border-color 150ms var(--ease-out);
 }
 
 .composer:focus-within {
-  border-color: var(--line-strong);
+  border-color: var(--accent);
 }
 
 .composer__main {
@@ -201,7 +205,7 @@ a {
 }
 
 .password__input::selection {
-  background: rgb(29 95 191 / 22%);
+  background: rgb(62 207 142 / 25%);
   color: transparent;
 }
 
@@ -267,6 +271,16 @@ a {
   border-color: var(--line-strong);
 }
 
+.button--accent {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button--accent:hover {
+  border-color: var(--text);
+}
+
 .button:active {
   transform: scale(0.97);
 }
@@ -301,7 +315,7 @@ label.option {
   width: 1rem;
   height: 1rem;
   margin: 0;
-  accent-color: var(--text);
+  accent-color: var(--accent);
 }
 
 .stepper {
