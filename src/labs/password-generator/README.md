@@ -2,7 +2,9 @@
 
 Four random words, a few options, and a field you can edit. For [TedGoas/Dante#266](https://github.com/TedGoas/Dante/issues/266).
 
-- `words.js`: [EFF Long Wordlist](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four hyphenated entries removed, leaving 7,772 words.
+- `words.js`: 3,000 common words, so passwords are easy to type. Four random words give about 46 bits.
+  - 1,920 from [Jeff Preshing's xkcd generator](https://preshing.com/20110811/xkcd-password-generator) (Modified BSD, see `LICENSE-preshing.txt`). Words under 3 letters, archaic words (thee, thou, thy), a typo and a few charged words removed.
+  - 1,080 from the [EFF Long Wordlist](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): 3–8 letter words, most common first by [Peter Norvig's web word counts](https://norvig.com/ngrams/), skipping brands, names and crude or charged words.
 - `generator.js`: password model, no DOM. Randomness comes from `crypto.getRandomValues`.
 - `app.js`: page wiring.
 - `background.js`: decorative character grid. Brightens and scrambles near a mouse pointer; a still frame on touch devices and under reduced motion. Tuning constants are at the top.
