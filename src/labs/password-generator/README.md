@@ -15,7 +15,8 @@ Four random words, a few options, and a field you can edit. For [TedGoas/Dante#2
 - Symbols and numbers fill the start, each gap, then the end. A symbol goes before a number in the same spot.
 - Options change only their own characters, so manual edits survive. Generating another password discards them.
 - Symbol and number counts cover generated characters only, not typed ones.
-- Strength is an estimate based on how the password was made. Hand-typed text earns little credit.
+- Strength is an estimate based on how the password was made. Generated words earn full credit (about 11.55 bits each). Hand-typed text splits into parts at symbols, numbers and capitals; each part earns 2 bits per letter, up to one generated word, and typed symbols and numbers earn 3.32 bits each like generated ones.
+- Labels: Weak under 46 bits (below four plain words), Good under 56, Strong under 70, Very strong at 70 or more.
 
 ## Local URL
 

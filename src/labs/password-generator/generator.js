@@ -14,7 +14,7 @@
   var WORD_COUNT = 4;
   var MAX_EXTRAS = 5;
   var SETS = { symbol: '!@#$%&*?-_', number: '0123456789' };
-  var TYPED_BITS_PER_CHAR = 1.5;
+  var TYPED_BITS_PER_CHAR = 2;
   var nextId = 1;
 
   // Unbiased random integer in [0, max): values past the last full multiple are redrawn.
@@ -236,8 +236,39 @@
     return renumber(before.concat(typed, after));
   }
 
+  // Hand-typed or edited text. Letters split into parts at symbols, numbers and
+  // capitals ("enjoyPizza" is two parts). Each part earns a little per letter, up to
+  // one generated word, and a repeated part counts once. Typed symbols and numbers
+  // earn the same as generated ones.
+  function typedBits(word, wordBits, seen) {
+    var bits = 0;
+    var part = '';
+    function flush() {
+      var key = part.toLowerCase();
+      if (part && !seen[key]) {
+        seen[key] = true;
+        bits += Math.min(wordBits, part.length * TYPED_BITS_PER_CHAR);
+      }
+      part = '';
+    }
+    word.forEach(function (char) {
+      var ch = char.ch;
+      if (/\p{L}/u.test(ch)) {
+        var upper = ch !== ch.toLowerCase();
+        var prev = part[part.length - 1];
+        if (upper && prev && prev === prev.toLowerCase()) flush();
+        part += ch;
+        return;
+      }
+      flush();
+      bits += /[0-9]/.test(ch) ? Math.log2(SETS.number.length) : Math.log2(SETS.symbol.length);
+    });
+    flush();
+    return bits;
+  }
+
   // Estimate from how the password was made. Untouched random parts get full credit,
-  // hand-typed text gets very little, and a repeated typed word counts once.
+  // hand-typed text gets much less.
   function strength(chars, listSize) {
     var wordBits = Math.log2(listSize);
     var seen = {};
@@ -253,15 +284,14 @@
         return;
       }
       edited = true;
-      var text = 'w:' + toText(word).toLowerCase();
-      if (seen[text]) return;
-      seen[text] = true;
-      bits += Math.min(wordBits, word.length * TYPED_BITS_PER_CHAR);
+      bits += typedBits(word, wordBits, seen);
     });
     bits += count(chars, 'symbol') * Math.log2(SETS.symbol.length);
     bits += count(chars, 'number') * Math.log2(SETS.number.length);
 
-    var label = bits >= 65 ? 'Strong' : bits >= 50 ? 'Good' : bits >= 40 ? 'Fair' : 'Weak';
+    // Four untouched words (about 46.2 bits with 3,000 words) is the baseline.
+    // Anything below it is Weak.
+    var label = bits >= 70 ? 'Very strong' : bits >= 56 ? 'Strong' : bits >= 46 ? 'Good' : 'Weak';
     return { bits: bits, label: chars.length ? label : 'Empty', edited: edited };
   }
 

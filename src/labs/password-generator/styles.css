@@ -33,7 +33,6 @@
   --number: #1d5fbf;
   --symbol: #b3381f;
   --weak: #b3381f;
-  --fair: #a66a00;
   --good: #2e7d32;
   --password-size: clamp(1.6875rem, 1.05rem + 2.7vw, 3.375rem);
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
@@ -233,12 +232,9 @@ a {
   transition: width 240ms var(--ease-out), background-color 240ms var(--ease-out);
 }
 
-.strength[data-level='fair'] .strength__fill {
-  background: var(--fair);
-}
-
 .strength[data-level='good'] .strength__fill,
-.strength[data-level='strong'] .strength__fill {
+.strength[data-level='strong'] .strength__fill,
+.strength[data-level='very-strong'] .strength__fill {
   background: var(--good);
 }
 

@@ -68,7 +68,7 @@
     });
 
     var result = model.strength(chars, words.length);
-    strength.dataset.level = result.label.toLowerCase();
+    strength.dataset.level = result.label.toLowerCase().replace(' ', '-');
     strengthFill.style.width = Math.min(100, (result.bits / FULL_BAR_BITS) * 100) + '%';
     strengthText.textContent = chars.length
       ? 'Estimated strength: ' + result.label + (result.edited ? ' (edited by hand)' : '')
