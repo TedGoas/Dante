@@ -119,12 +119,70 @@
     </main>
 
     <footer class="note">
-      Made in your browser. Nothing is saved or sent. Words from
-      <a href="https://preshing.com/20110811/xkcd-password-generator">Jeff Preshing’s xkcd generator</a>
-      (<a href="/labs/password-generator/LICENSE-preshing.txt">BSD</a>) and the
-      <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">EFF word list</a>
-      (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+      <p>Made in your browser. Nothing is saved or sent.</p>
+      <p>
+        <button type="button" class="note__link" id="about-open" aria-haspopup="dialog" aria-controls="about">
+          That’s a battery staple? What is this?
+        </button>
+      </p>
     </footer>
+
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <button type="button" class="about__close" id="about-close" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <h2 class="about__title" id="about-title">What is this?</h2>
+      <div class="about__columns">
+        <div class="about__text">
+          <p>
+            In 2011, <a href="https://xkcd.com/936/">xkcd published a comic</a> about making strong
+            passwords from a few common words instead of a jumble of characters. I’ve used that method
+            ever since.
+          </p>
+          <p>
+            Password managers have generators that do this, but they like words such as “ammonium” and
+            “womanly.” So I use
+            <a href="https://preshing.com/20110811/xkcd-password-generator/">Jeff Preshing’s generator</a>
+            instead because its words are easier to type. And I do type them, sometimes more than I’d like, on a TV or a laptop that isn’t signed in to anything.
+          </p>
+          <p>
+            Then every site has different password requirements: a capital letter, no spaces,
+            two symbols, at least one number. So I’d generate a password and fix it by hand until the
+            form stopped complaining.
+          </p>
+          <p>
+            This tool is how I’ve made passwords for the last decade. Start with four easy words, add whatever a site demands, edit when necessary.
+          </p>
+        </div>
+        <div class="about__aside">
+          <figure class="about__comic">
+            <a href="https://xkcd.com/936/">
+              <img
+                src="/labs/password-generator/img/xkcd-936-password-strength.jpg"
+                width="1184"
+                height="961"
+                loading="lazy"
+                alt="xkcd comic “Password Strength.” Tr0ub4dor&amp;3 has about 28 bits of entropy: easy for a computer to guess, hard for a person to remember. “correct horse battery staple,” four random common words, has about 44 bits: hard to guess, and you’ve already memorized it."
+              />
+            </a>
+            <figcaption>
+              <a href="https://xkcd.com/936/">xkcd #936, “Password Strength”</a> by Randall Munroe
+              (<a href="https://creativecommons.org/licenses/by-nc/2.5/">CC BY-NC 2.5</a>)
+            </figcaption>
+          </figure>
+          <p class="about__credits">
+            Words from
+            <a href="https://preshing.com/20110811/xkcd-password-generator/">Jeff Preshing’s xkcd generator</a>
+            (<a href="/labs/password-generator/LICENSE-preshing.txt">BSD</a>) and the
+            <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">EFF word list</a>
+            (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+          </p>
+        </div>
+      </div>
+    </dialog>
 
     <script src="/labs/password-generator/words.js" defer></script>
     <script src="/labs/password-generator/generator.js" defer></script>

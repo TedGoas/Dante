@@ -179,5 +179,18 @@
       });
   });
 
+  // "What is this?" window. The native dialog handles focus, Escape, and returning focus.
+  var about = byId('about');
+  byId('about-open').addEventListener('click', function () { about.showModal(); });
+  byId('about-close').addEventListener('click', function () { about.close(); });
+  about.addEventListener('click', function (event) {
+    // Backdrop clicks land on the dialog itself; close only when outside its box (not its padding).
+    if (event.target !== about) return;
+    var box = about.getBoundingClientRect();
+    var inside = event.clientX >= box.left && event.clientX <= box.right &&
+      event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) about.close();
+  });
+
   regenerate();
 })();
