@@ -1,4 +1,4 @@
-# Labs / Password Generator
+# Labs / xkcd Password Generator
 
 Four random words, a few options, and a field you can edit. For [TedGoas/Dante#266](https://github.com/TedGoas/Dante/issues/266).
 

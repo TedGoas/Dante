@@ -358,31 +358,30 @@ a {
   display: block;
 }
 
-/* Tooltip: soft fade and slight scale, above the button, right-aligned. */
+/* Tooltip: soft fade and slight scale, centered above the button. Inverted: light tint, dark text. */
 .icon-button::after {
   content: attr(data-tooltip);
   position: absolute;
-  right: 0;
+  left: 50%;
   bottom: calc(100% + 0.5rem);
   padding: 0.25rem 0.5rem;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
+  background: var(--text);
+  color: var(--canvas);
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.4;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: scale(0.96);
-  transform-origin: bottom right;
+  transform: translateX(-50%) scale(0.96);
+  transform-origin: bottom center;
   transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 .icon-button:hover::after,
 .icon-button:focus-visible::after {
   opacity: 1;
-  transform: none;
+  transform: translateX(-50%);
 }
 
 .button:active {
