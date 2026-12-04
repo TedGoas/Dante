@@ -3,7 +3,7 @@ module.exports = [
   {
     title: 'xkcd Password Generator',
     href: '/labs/password-generator/',
-    image: '/labs/password-generator/th-password.svg',
+    image: '/labs/password-generator/th-password.webp',
     image_alt: 'xkcd Password Generator: four easy-to-type words, with symbols, numbers, and a strength meter.'
   },
   {
