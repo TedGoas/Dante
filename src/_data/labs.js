@@ -1,6 +1,12 @@
 // Newest first — prepend new labs at the top of this array.
 module.exports = [
   {
+    title: 'xkcd Password Generator',
+    href: '/labs/password-generator/',
+    image: '/labs/password-generator/th-password.svg',
+    image_alt: 'xkcd Password Generator: four easy-to-type words, with symbols, numbers, and a strength meter.'
+  },
+  {
     title: 'iPod',
     href: '/labs/ipod/',
     image: '/labs/ipod/th-ipod.webp',
