@@ -9,6 +9,10 @@
  * oval fades out.
  * Touch devices and reduced motion get one still frame of the oval, as a hint of
  * the desktop effect.
+ *
+ * Speed: the faint grid is drawn once to an offscreen canvas. Each frame copies it in,
+ * then touches only the cells near the pointer plus any still fading back, so the
+ * cost depends on the oval's size, not the screen's.
  */
 (function () {
   'use strict';
@@ -44,7 +48,14 @@
 
   var width = 0;
   var height = 0;
-  var cells = [];
+  var columns = 0;
+  var rows = 0;
+  var offsetX = 0;
+  var offsetY = 0;
+  var cells = []; // Row by row; cells[row * columns + column].
+  var active = new Set(); // Indexes of cells brighter than BASE_ALPHA.
+  var base = document.createElement('canvas');
+  var baseContext = base.getContext('2d');
   var pointer = null;
   var lastMove = null;
   var frame = 0;
@@ -59,28 +70,69 @@
     return 1 - Math.pow(1 - t, 3);
   }
 
+  function setUp(target, ratio) {
+    target.canvas.width = Math.round(width * ratio);
+    target.canvas.height = Math.round(height * ratio);
+    target.setTransform(ratio, 0, 0, ratio, 0, 0);
+    target.font = '400 ' + FONT_SIZE + 'px "Hanken Grotesk", system-ui, sans-serif';
+    target.textAlign = 'center';
+    target.textBaseline = 'middle';
+  }
+
+  // Paint one cell, clearing whatever character was there before.
+  function paint(target, cell, alpha) {
+    target.clearRect(cell.x - CELL_WIDTH / 2, cell.y - CELL_HEIGHT / 2, CELL_WIDTH, CELL_HEIGHT);
+    target.fillStyle = ink(alpha);
+    target.fillText(cell.ch, cell.x, cell.y);
+  }
+
   function build() {
     var ratio = window.devicePixelRatio || 1;
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.font = '400 ' + FONT_SIZE + 'px "Hanken Grotesk", system-ui, sans-serif';
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
+    setUp(context, ratio);
+    setUp(baseContext, ratio);
 
     cells = [];
-    var columns = Math.ceil(width / CELL_WIDTH);
-    var rows = Math.ceil(height / CELL_HEIGHT);
-    var offsetX = (width - columns * CELL_WIDTH) / 2 + CELL_WIDTH / 2;
-    var offsetY = (height - rows * CELL_HEIGHT) / 2 + CELL_HEIGHT / 2;
+    active.clear();
+    columns = Math.ceil(width / CELL_WIDTH);
+    rows = Math.ceil(height / CELL_HEIGHT);
+    offsetX = (width - columns * CELL_WIDTH) / 2 + CELL_WIDTH / 2;
+    offsetY = (height - rows * CELL_HEIGHT) / 2 + CELL_HEIGHT / 2;
+    baseContext.fillStyle = ink(BASE_ALPHA);
     for (var row = 0; row < rows; row += 1) {
       for (var column = 0; column < columns; column += 1) {
-        var x = offsetX + column * CELL_WIDTH;
-        var y = offsetY + row * CELL_HEIGHT;
-        cells.push({ x: x, y: y, ch: randomChar(), glow: BASE_ALPHA });
+        var cell = {
+          x: offsetX + column * CELL_WIDTH,
+          y: offsetY + row * CELL_HEIGHT,
+          ch: randomChar(),
+          glow: BASE_ALPHA
+        };
+        cells.push(cell);
+        baseContext.fillText(cell.ch, cell.x, cell.y);
       }
+    }
+  }
+
+  // Calls back with the index of every cell in the oval's bounding box around a point.
+  function eachNear(point, callback) {
+    var firstColumn = Math.max(0, Math.floor((point.x - OVAL_RADIUS_X - offsetX) / CELL_WIDTH));
+    var lastColumn = Math.min(columns - 1, Math.ceil((point.x + OVAL_RADIUS_X - offsetX) / CELL_WIDTH));
+    var firstRow = Math.max(0, Math.floor((point.y - OVAL_RADIUS_Y - offsetY) / CELL_HEIGHT));
+    var lastRow = Math.min(rows - 1, Math.ceil((point.y + OVAL_RADIUS_Y - offsetY) / CELL_HEIGHT));
+    for (var row = firstRow; row <= lastRow; row += 1) {
+      for (var column = firstColumn; column <= lastColumn; column += 1) {
+        callback(row * columns + column);
+      }
+    }
+  }
+
+  function track(index) {
+    if (cells[index].glow > BASE_ALPHA + 0.001) {
+      active.add(index);
+    } else {
+      cells[index].glow = BASE_ALPHA;
+      active.delete(index);
     }
   }
 
@@ -110,18 +162,17 @@
 
   function draw() {
     context.clearRect(0, 0, width, height);
-    cells.forEach(function (cell) {
-      var alpha = cell.glow;
-      if (alpha < 0.002) return;
-      context.fillStyle = ink(alpha);
-      context.fillText(cell.ch, cell.x, cell.y);
+    context.drawImage(base, 0, 0, width, height);
+    active.forEach(function (index) {
+      paint(context, cells[index], cells[index].glow);
     });
   }
 
   function drawStill() {
     var patch = { x: width * STILL_PATCH.x, y: height * STILL_PATCH.y };
-    cells.forEach(function (cell) {
-      cell.glow = opacityAt(cell, patch);
+    eachNear(patch, function (index) {
+      cells[index].glow = opacityAt(cells[index], patch);
+      track(index);
     });
     draw();
   }
@@ -140,7 +191,10 @@
 
     var busy = false;
     var fall = (elapsed / SETTLE_MS) * PEAK_ALPHA;
-    cells.forEach(function (cell) {
+    var near = new Set(active);
+    if (pointer) eachNear(pointer, function (index) { near.add(index); });
+    near.forEach(function (index) {
+      var cell = cells[index];
       var target = opacityAt(cell, pointer);
       if (target > cell.glow) {
         cell.glow += (target - cell.glow) * RISE;
@@ -155,9 +209,11 @@
           var closeness = 1 - distance / SCRAMBLE_RADIUS;
           if (Math.random() < SCRAMBLE_RATE * closeness * closeness * energy) {
             cell.ch = randomChar();
+            paint(baseContext, cell, BASE_ALPHA); // Keep the faint copy in step.
           }
         }
       }
+      track(index);
     });
 
     draw();

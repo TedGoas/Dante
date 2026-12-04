@@ -18,7 +18,7 @@
   font-family: 'Geist Pixel Line';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional; /* Preloaded; if it's late, keep the fallback rather than shift the title. */
   src: url('/labs/password-generator/fonts/GeistPixel-Line.woff2') format('woff2');
 }
 
@@ -35,9 +35,7 @@
   --surface: #1b2220;
   --text: #e6f2ec;
   --muted: #8fa39a;
-  --line: rgb(230 242 236 / 12%);
-  --line-strong: rgb(230 242 236 / 22%);
-  --focus-line: rgb(230 242 236 / 24%); /* Focus edges for the password box and stepper inputs: a step up from --box-line. */
+  --focus-line: rgb(230 242 236 / 40%); /* Focus outlines and edges: about 3.5:1 on every surface. */
   --box: #161b19;
   --box-bar: #121715;
   --box-line: rgb(230 242 236 / 9%);
@@ -46,6 +44,9 @@
   --symbol: #e8b65c;
   --weak: #e8b65c;
   --good: #3ecf8e;
+  --selection: rgb(62 207 142 / 25%);
+  --shadow: 0 16px 48px -16px rgb(0 0 0 / 60%);
+  --scrim: rgb(0 0 0 / 60%);
   --password-size: clamp(1.25rem, 0.8rem + 1.8vw, 2.25rem);
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif;
@@ -109,9 +110,6 @@ a {
 /* Top bar */
 
 .topbar {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
   padding: 1.25rem 1rem;
   font-size: 0.875rem;
 }
@@ -158,7 +156,7 @@ a {
   border: 1px solid var(--box-line);
   border-radius: 0;
   background: var(--box);
-  box-shadow: 0 16px 48px -16px rgb(0 0 0 / 60%);
+  box-shadow: var(--shadow);
   transition: border-color 150ms var(--ease-out);
 }
 
@@ -219,7 +217,7 @@ a {
 }
 
 .password__input::selection {
-  background: rgb(62 207 142 / 25%);
+  background: var(--selection);
   color: transparent;
 }
 
@@ -232,10 +230,6 @@ a {
 }
 
 /* Strength: the track doubles as the divider between the password and the options. */
-
-.strength {
-  margin: 0;
-}
 
 .strength__track {
   height: 2px;
@@ -265,52 +259,36 @@ a {
 
 /* Buttons */
 
-/* The action fills its cell edge to edge, so the hover covers the whole block. */
+/* "Generate another" fills its cell edge to edge, so the hover covers the whole block. */
 .actions {
   display: flex;
   align-items: stretch;
   border-left: 1px solid var(--box-line);
 }
 
-.actions .button {
+/* No fill until hover. Same size, weight and color as the option labels. */
+.button {
   min-height: 100%;
   padding: 0 1.25rem;
   border: 0;
-}
-
-.actions .button:focus-visible {
-  outline-offset: -1px;
-}
-
-/* No border or fill until hover; the transparent border keeps the size steady. */
-.button {
-  min-height: 2.5rem;
-  padding: 0 1.125rem;
-  border: 1px solid transparent;
   border-radius: 0;
   background: transparent;
-  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out),
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out),
     transform 120ms var(--ease-out);
 }
 
 .button:hover {
   background: var(--surface);
-}
-
-/* Same size, weight and color as the option labels. */
-.button--quiet {
-  min-height: 2rem;
-  padding: 0 0.75rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
-.button--quiet:hover {
   color: var(--text);
+}
+
+.button:focus-visible {
+  outline-offset: -1px;
 }
 
 /* Copy: icon button at the end of the password row. The check shows for COPY_RESET_MS. */
@@ -336,13 +314,12 @@ a {
   /* Center on the first line of the password. */
   margin-top: calc(0.25rem + (var(--password-size) * 1.15 - var(--copy-size)) / 2);
   padding: 0;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out),
-    color 150ms var(--ease-out);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
 .icon-button:hover {
@@ -457,19 +434,20 @@ label.option {
   width: 1.75rem;
   height: 1.75rem;
   padding: 0;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 0;
   background: transparent;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+  transition: background-color 150ms var(--ease-out);
 }
 
-.stepper__button:hover:not(:disabled) {
+.stepper__button:hover:not([aria-disabled='true']) {
   background: var(--surface);
 }
 
-.stepper__button:disabled {
+/* At 0 or 5. aria-disabled (not disabled) keeps keyboard focus on the button. */
+.stepper__button[aria-disabled='true'] {
   opacity: 0.4;
   cursor: default;
 }
@@ -545,7 +523,7 @@ label.option {
   border-radius: 0;
   background: var(--box);
   color: var(--text);
-  box-shadow: 0 16px 48px -16px rgb(0 0 0 / 60%);
+  box-shadow: var(--shadow);
   font-size: 1rem;
   line-height: 1.6;
   opacity: 0;
@@ -567,18 +545,18 @@ label.option {
 }
 
 .about::backdrop {
-  background: rgb(0 0 0 / 0%);
+  background: transparent;
   transition: background-color 160ms var(--ease-out), overlay 160ms allow-discrete,
     display 160ms allow-discrete;
 }
 
 .about[open]::backdrop {
-  background: rgb(0 0 0 / 60%);
+  background: var(--scrim);
 }
 
 @starting-style {
   .about[open]::backdrop {
-    background: rgb(0 0 0 / 0%);
+    background: transparent;
   }
 }
 
@@ -635,6 +613,11 @@ label.option {
   line-height: 1.3;
 }
 
+/* Takes focus when the window opens so reading starts here; it isn't a control, so no outline. */
+.about__title:focus {
+  outline: none;
+}
+
 .about__close {
   position: absolute;
   top: 1rem;
@@ -673,6 +656,34 @@ label.option {
   color: inherit;
 }
 
+/* Tablets and narrow windows: the four options keep one row, and the action
+   drops to a full-width row underneath. Below about 52rem they no longer fit
+   beside it. */
+@media (max-width: 54rem) {
+  .composer__bar {
+    flex-direction: column;
+  }
+
+  .option {
+    flex: 1 1 auto;
+    padding-right: 0.75rem;
+  }
+
+  .option + .option {
+    padding-left: 0.75rem;
+  }
+
+  .actions {
+    border-top: 1px solid var(--box-line);
+    border-left: 0;
+  }
+
+  .button {
+    flex: 1;
+    min-height: 3rem;
+  }
+}
+
 @media (max-width: 40rem) {
   .composer__main {
     padding: 1.5rem 1.25rem 1rem;
@@ -682,17 +693,14 @@ label.option {
     padding: 0 1.25rem;
   }
 
-  /* Phones: options in a 2 × 2 grid of cells (children 2–5; child 1 is the legend), then the action row. */
-  .composer__bar {
-    flex-direction: column;
-  }
-
+  /* Phones: options in a 2 × 2 grid of cells (children 2–5; child 1 is the legend). */
   .options {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .option,
+  .option + .option,
   .option:nth-child(2) {
     padding: 0.75rem 0.875rem 0.75rem 1.25rem;
   }
@@ -712,17 +720,6 @@ label.option {
 
   .option:nth-child(n + 4) {
     border-top: 1px solid var(--box-line);
-  }
-
-  .actions {
-    width: 100%;
-    border-top: 1px solid var(--box-line);
-    border-left: 0;
-  }
-
-  .actions .button {
-    flex: 1;
-    min-height: 3rem;
   }
 }
 

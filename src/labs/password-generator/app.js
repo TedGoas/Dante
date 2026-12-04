@@ -19,17 +19,20 @@
   var caps = byId('caps');
   var steppers = { symbol: byId('symbols'), number: byId('numbers') };
 
-  var chars = [];
-
-  function stepButtons(kind) {
-    return Array.prototype.slice.call(
+  var stepButtons = {};
+  Object.keys(steppers).forEach(function (kind) {
+    stepButtons[kind] = Array.prototype.slice.call(
       document.querySelectorAll('[data-stepper="' + steppers[kind].id + '"]')
     );
-  }
+  });
+  var labels = { symbol: 'Symbols', number: 'Numbers' };
+
+  var chars = [];
+  var handEdited = false; // Any typing since the last "Generate another".
   var statusTimer;
   var COPY_RESET_MS = 2000; // How long the check stays before the copy icon returns.
   var copyButton = byId('copy');
-  var copyLive = byId('copy-live');
+  var live = byId('live'); // Hidden polite region for screen reader announcements.
   var copyTimer;
 
   function charClass(ch) {
@@ -53,7 +56,7 @@
       run.textContent += ch;
     });
     // Holds the line open when the field is empty.
-    fragment.appendChild(document.createTextNode('​'));
+    fragment.appendChild(document.createTextNode('\u200B'));
     mirror.replaceChildren(fragment);
   }
 
@@ -65,9 +68,11 @@
     Object.keys(steppers).forEach(function (kind) {
       var value = model.count(chars, kind);
       steppers[kind].value = value;
-      stepButtons(kind).forEach(function (button) {
+      stepButtons[kind].forEach(function (button) {
         var step = Number(button.dataset.step);
-        button.disabled = step < 0 ? value <= 0 : value >= model.MAX_EXTRAS;
+        // aria-disabled, not disabled, so a button at its limit keeps keyboard focus.
+        var atLimit = step < 0 ? value <= 0 : value >= model.MAX_EXTRAS;
+        button.setAttribute('aria-disabled', String(atLimit));
       });
     });
 
@@ -75,8 +80,18 @@
     strength.dataset.level = result.label.toLowerCase().replace(' ', '-');
     strengthFill.style.width = Math.min(100, (result.bits / FULL_BAR_BITS) * 100) + '%';
     strengthText.textContent = chars.length
-      ? 'Strength: ' + result.label + (result.edited ? ' (edited)' : '')
+      ? 'Strength: ' + result.label + (handEdited ? ' (edited)' : '')
       : 'No password yet';
+  }
+
+  // Announce after buttons and options, never while typing. The password itself isn't spoken.
+  function say(message) {
+    live.textContent = '';
+    live.textContent = message;
+  }
+
+  function sayStrength(prefix) {
+    say((prefix ? prefix + '. ' : '') + strengthText.textContent + '.');
   }
 
   function announce(message) {
@@ -97,6 +112,7 @@
   }
 
   function regenerate() {
+    handEdited = false;
     update(model.generate(words, {
       spaces: spaces.checked,
       caps: caps.checked,
@@ -120,15 +136,18 @@
       input.value = text;
       input.setSelectionRange(caret, caret);
     }
+    handEdited = true;
     update(model.applyEdit(chars, text, caret));
   });
 
   spaces.addEventListener('change', function () {
     update(model.setSpaces(chars, spaces.checked));
+    sayStrength();
   });
 
   caps.addEventListener('change', function () {
     update(model.setCaps(chars, caps.checked));
+    sayStrength();
   });
 
   Object.keys(steppers).forEach(function (kind) {
@@ -137,16 +156,25 @@
       // Blank means mid-edit; wait for a number.
       if (stepper.value !== '') update(model.setCount(chars, kind, readStepper(stepper)));
     });
+    // Announce once the number is settled, not on every keystroke.
+    stepper.addEventListener('change', function () {
+      sayStrength(labels[kind] + ' ' + model.count(chars, kind));
+    });
     stepper.addEventListener('blur', render);
-    stepButtons(kind).forEach(function (button) {
+    stepButtons[kind].forEach(function (button) {
       button.addEventListener('click', function () {
+        if (button.getAttribute('aria-disabled') === 'true') return;
         var target = model.count(chars, kind) + Number(button.dataset.step);
         update(model.setCount(chars, kind, Math.min(model.MAX_EXTRAS, Math.max(0, target))));
+        sayStrength(labels[kind] + ' ' + model.count(chars, kind));
       });
     });
   });
 
-  byId('regenerate').addEventListener('click', regenerate);
+  byId('regenerate').addEventListener('click', function () {
+    regenerate();
+    sayStrength('New password');
+  });
 
   function setCopied(copied) {
     var label = copied ? 'Copied' : 'Copy to clipboard';
@@ -164,12 +192,11 @@
       .then(function () { return navigator.clipboard.writeText(input.value); })
       .then(function () {
         setCopied(true);
-        copyLive.textContent = '';
-        copyLive.textContent = 'Copied';
+        say('Copied');
         clearTimeout(copyTimer);
         copyTimer = setTimeout(function () {
           setCopied(false);
-          copyLive.textContent = '';
+          if (live.textContent === 'Copied') live.textContent = '';
         }, COPY_RESET_MS);
       })
       .catch(function () {
@@ -179,17 +206,28 @@
       });
   });
 
-  // "What is this?" window. The native dialog handles focus, Escape, and returning focus.
+  // "What is this?" window. The native dialog handles Escape and returning focus.
   var about = byId('about');
-  byId('about-open').addEventListener('click', function () { about.showModal(); });
+  var pressedOutside = false;
+  byId('about-open').addEventListener('click', function () {
+    about.showModal();
+    byId('about-title').focus(); // Start reading at the heading, not the close button.
+  });
   byId('about-close').addEventListener('click', function () { about.close(); });
-  about.addEventListener('click', function (event) {
-    // Backdrop clicks land on the dialog itself; close only when outside its box (not its padding).
-    if (event.target !== about) return;
+
+  // Backdrop clicks land on the dialog itself; its padding does too, so check the box.
+  function outsideBox(event) {
+    if (event.target !== about) return false;
     var box = about.getBoundingClientRect();
-    var inside = event.clientX >= box.left && event.clientX <= box.right &&
-      event.clientY >= box.top && event.clientY <= box.bottom;
-    if (!inside) about.close();
+    return event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom;
+  }
+  // Close only when the press and the click both land outside, so dragging a text
+  // selection out of the window doesn't close it.
+  about.addEventListener('pointerdown', function (event) { pressedOutside = outsideBox(event); });
+  about.addEventListener('click', function (event) {
+    if (pressedOutside && outsideBox(event)) about.close();
+    pressedOutside = false;
   });
 
   regenerate();

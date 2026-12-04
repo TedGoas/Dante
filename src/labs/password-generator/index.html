@@ -25,6 +25,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/labs/password-generator/styles.css" />
+    <noscript><style>.composer { display: none; }</style></noscript>
   </head>
   <body>
     <canvas class="backdrop" id="backdrop" aria-hidden="true"></canvas>
@@ -34,7 +35,7 @@
     </header>
 
     <main class="generator">
-      <noscript><p class="generator__noscript">This one needs JavaScript to make a password.</p></noscript>
+      <noscript><p>This one needs JavaScript to make a password.</p></noscript>
 
       <h1 class="title">xkcd Password Generator</h1>
 
@@ -109,13 +110,13 @@
           </fieldset>
 
           <div class="actions">
-            <button type="button" class="button button--quiet" id="regenerate">Generate another</button>
+            <button type="button" class="button" id="regenerate">Generate another</button>
           </div>
         </div>
       </section>
 
       <p class="status" id="status" role="status"></p>
-      <p class="visually-hidden" id="copy-live" role="status"></p>
+      <p class="visually-hidden" id="live" role="status"></p>
     </main>
 
     <footer class="note">
@@ -134,7 +135,7 @@
           <path d="m6 6 12 12" />
         </svg>
       </button>
-      <h2 class="about__title" id="about-title">What is this?</h2>
+      <h2 class="about__title" id="about-title" tabindex="-1">What is this?</h2>
       <div class="about__columns">
         <div class="about__text">
           <p>
@@ -179,6 +180,8 @@
             (<a href="/labs/password-generator/LICENSE-preshing.txt">BSD</a>) and the
             <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">EFF word list</a>
             (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+            I trimmed both lists, cutting words under three letters, old ones like “thou,” and
+            anything likely to start an argument.
           </p>
         </div>
       </div>

@@ -4,9 +4,11 @@
  * A password is an array of characters that remember where they came from:
  *   { ch, kind: 'word', word, src, len }   generated letter (src/len identify the original word)
  *   { ch, kind: 'word', word, typed }      typed by hand, attached to a word
- *   { ch, kind: 'space' }
+ *   { ch, kind: 'space', typed }           typed is set when a person typed the space
  *   { ch, kind: 'symbol' | 'number' }      added by a stepper
- * That lets each option change only its own characters and leave manual edits alone.
+ * A word's first character can carry joined: true, meaning a person deleted the space
+ * before it. That lets each option change only generated characters and leave anything
+ * typed by hand alone: letters, capitals, and spaces added or deleted.
  */
 (function (root) {
   'use strict';
@@ -114,14 +116,15 @@
   }
 
   function setSpaces(chars, on) {
-    if (!on) return chars.filter(function (char) { return char.kind !== 'space'; });
+    // Typed spaces stay; a hand-deleted space (joined) isn't put back.
+    if (!on) return chars.filter(function (char) { return char.kind !== 'space' || char.typed; });
 
     var result = [];
     var lastWord = null;
     var spaced = false;
     var lastWordEnd = 0;
     chars.forEach(function (char) {
-      if (isWord(char) && lastWord !== null && char.word !== lastWord && !spaced) {
+      if (isWord(char) && lastWord !== null && char.word !== lastWord && !spaced && !char.joined) {
         result.splice(lastWordEnd, 0, { ch: ' ', kind: 'space' });
       }
       result.push(char);
@@ -140,6 +143,7 @@
     return chars.map(function (char) {
       if (!isWord(char) || done[char.word] || !/\p{L}/u.test(char.ch)) return char;
       done[char.word] = true;
+      if (char.typed) return char; // A capital (or lowercase) typed by hand stays as typed.
       var ch = on ? char.ch.toUpperCase() : char.ch.toLowerCase();
       return ch.length === 1 ? Object.assign({}, char, { ch: ch }) : char;
     });
@@ -147,8 +151,13 @@
 
   function generate(list, options) {
     var chars = [];
+    var picked = {};
     for (var i = 0; i < WORD_COUNT; i += 1) {
-      var word = list[randomInt(list.length)];
+      var word;
+      do {
+        word = list[randomInt(list.length)];
+      } while (picked[word]); // No word twice in one password.
+      picked[word] = true;
       var src = nextId++;
       if (i > 0 && options.spaces) chars.push({ ch: ' ', kind: 'space' });
       for (var j = 0; j < word.length; j += 1) {
@@ -191,7 +200,7 @@
         tagged.push({ ch: ch, kind: 'word', word: word, typed: true });
       });
       offset += piece.length;
-      if (!last) tagged.push({ ch: text[offset], kind: 'space' });
+      if (!last) tagged.push({ ch: text[offset], kind: 'space', typed: true });
       offset += 1;
     });
     return tagged;
@@ -232,13 +241,25 @@
     }
 
     var inserted = text.slice(prefix, text.length - suffix);
+
+    // Deleting the space before a word keeps it deleted when Spaces is toggled.
+    var deletedSpace = removed.some(function (char) { return char.kind === 'space'; });
+    if (deletedSpace && !/\s/.test(inserted)) {
+      var next = after.findIndex(function (char) { return isWord(char) || char.kind === 'space'; });
+      if (next !== -1 && isWord(after[next])) {
+        after = after.slice();
+        after[next] = Object.assign({}, after[next], { joined: true });
+      }
+    }
+
     var typed = inserted ? tagTyped(inserted, before, after) : [];
     return renumber(before.concat(typed, after));
   }
 
   // Hand-typed or edited text. Letters split into parts at symbols, numbers and
-  // capitals ("enjoyPizza" is two parts). Each part earns a little per letter, up to
-  // one generated word, and a repeated part counts once. Typed symbols and numbers
+  // capitals ("enjoyPizza" is two parts). Each part earns a little per unique letter
+  // (so "aaaaaaaa" earns almost nothing), up to one generated word, and a repeated
+  // part counts once. Typed symbols and numbers
   // earn the same as generated ones.
   function typedBits(word, wordBits, seen) {
     var bits = 0;
@@ -247,7 +268,7 @@
       var key = part.toLowerCase();
       if (part && !seen[key]) {
         seen[key] = true;
-        bits += Math.min(wordBits, part.length * TYPED_BITS_PER_CHAR);
+        bits += Math.min(wordBits, new Set(key).size * TYPED_BITS_PER_CHAR);
       }
       part = '';
     }
@@ -272,7 +293,6 @@
   function strength(chars, listSize) {
     var wordBits = Math.log2(listSize);
     var seen = {};
-    var edited = false;
     var bits = 0;
 
     groupWords(chars).forEach(function (word) {
@@ -283,7 +303,6 @@
         bits += wordBits;
         return;
       }
-      edited = true;
       bits += typedBits(word, wordBits, seen);
     });
     bits += count(chars, 'symbol') * Math.log2(SETS.symbol.length);
@@ -292,7 +311,7 @@
     // Four untouched words (about 46.2 bits with 3,000 words) is the baseline.
     // Anything below it is Weak.
     var label = bits >= 70 ? 'Very strong' : bits >= 56 ? 'Strong' : bits >= 46 ? 'Good' : 'Weak';
-    return { bits: bits, label: chars.length ? label : 'Empty', edited: edited };
+    return { bits: bits, label: chars.length ? label : 'Empty' };
   }
 
   var api = {
