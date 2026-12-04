@@ -2,7 +2,7 @@
  * Character-grid backdrop. Decorative only, so it uses Math.random, never the
  * password generator's randomness.
  *
- * Only an oval around the pointer is visible; the rest of the screen stays empty.
+ * The whole grid shows very faintly (BASE_ALPHA); an oval around the pointer brings it into focus.
  * Beats: the pointer moves → the oval eases in, nearby cells brighten (ease toward target) and re-roll
  * their characters, more often the closer and faster the pointer → the pointer
  * stops → cells settle over ~SETTLE_MS → the loop stops. The pointer leaves → the
@@ -16,8 +16,9 @@
   var FONT_SIZE = 14;
   var CELL_WIDTH = 16;
   var CELL_HEIGHT = 24;
-  var OVAL_RADIUS_X = 450; // Visible area around the pointer; fades to nothing at the edge.
-  var OVAL_RADIUS_Y = 300;
+  var BASE_ALPHA = 0.06; // Always-on opacity for every cell, so the grid is faintly there.
+  var OVAL_RADIUS_X = 650; // Focus area around the pointer; fades back to BASE_ALPHA at the edge.
+  var OVAL_RADIUS_Y = 400;
   var OVAL_ALPHA = 0.1; // Opacity across the oval before the close glow is added.
   var PEAK_ALPHA = 0.3; // Even right next to the cursor, characters stay light gray.
   var GLOW_RADIUS = 200; // Extra brightening close to the pointer.
@@ -78,7 +79,7 @@
       for (var column = 0; column < columns; column += 1) {
         var x = offsetX + column * CELL_WIDTH;
         var y = offsetY + row * CELL_HEIGHT;
-        cells.push({ x: x, y: y, ch: randomChar(), glow: 0 });
+        cells.push({ x: x, y: y, ch: randomChar(), glow: BASE_ALPHA });
       }
     }
   }
@@ -89,14 +90,14 @@
 
   // Target opacity for a cell: a soft oval around the point, plus a brighter close glow.
   function opacityAt(cell, point) {
-    if (!point) return 0;
+    if (!point) return BASE_ALPHA;
     var dx = (cell.x - point.x) / OVAL_RADIUS_X;
     var dy = (cell.y - point.y) / OVAL_RADIUS_Y;
     var oval = Math.sqrt(dx * dx + dy * dy);
-    if (oval >= 1) return 0;
+    if (oval >= 1) return BASE_ALPHA;
     var distance = Math.hypot(cell.x - point.x, cell.y - point.y);
     var close = distance >= GLOW_RADIUS ? 0 : easeOut(1 - distance / GLOW_RADIUS);
-    return OVAL_ALPHA * (1 - smoothstep(oval)) + (PEAK_ALPHA - OVAL_ALPHA) * close;
+    return Math.max(BASE_ALPHA, OVAL_ALPHA * (1 - smoothstep(oval)) + (PEAK_ALPHA - OVAL_ALPHA) * close);
   }
 
   function ink(alpha) {
