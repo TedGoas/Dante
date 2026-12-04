@@ -75,8 +75,8 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 1px solid var(--focus-line);
+  outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -279,7 +279,7 @@ a {
 }
 
 .actions .button:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -1px;
 }
 
 /* No border or fill until hover; the transparent border keeps the size steady. */
