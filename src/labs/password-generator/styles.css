@@ -37,6 +37,7 @@
   --muted: #8fa39a;
   --line: rgb(230 242 236 / 12%);
   --line-strong: rgb(230 242 236 / 22%);
+  --focus-line: rgb(230 242 236 / 24%); /* Focus edges for the password box and stepper inputs: a step up from --box-line. */
   --box: #161b19;
   --box-bar: #121715;
   --box-line: rgb(230 242 236 / 9%);
@@ -139,9 +140,9 @@ a {
 
 .title {
   margin: 0 0 2rem;
-  color: var(--text);
+  color: var(--muted);
   font-family: 'Geist Pixel Line', 'Hanken Grotesk', system-ui, sans-serif;
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  font-size: clamp(2rem, 1.35rem + 2.5vw, 3.125rem);
   font-weight: 400;
   line-height: 1.1;
   text-align: center;
@@ -161,21 +162,22 @@ a {
   transition: border-color 150ms var(--ease-out);
 }
 
-.composer:focus-within {
-  border-color: rgb(230 242 236 / 18%);
+/* Only typing in the password darkens the box edge; options have their own focus styles. */
+.composer:has(.password__input:focus) {
+  border-color: var(--focus-line);
 }
 
 .composer__main {
   padding: 2rem 2rem 1.25rem;
 }
 
+/* Options bar: each option is a cell, with hairline dividers that run from the
+   strength line above to the box border below. */
 .composer__bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding: 0.75rem 1rem 0.75rem 2rem;
+  padding: 0;
   background: var(--box-bar);
 }
 
@@ -263,9 +265,21 @@ a {
 
 /* Buttons */
 
+/* The action fills its cell edge to edge, so the hover covers the whole block. */
 .actions {
   display: flex;
-  gap: 0.5rem;
+  align-items: stretch;
+  border-left: 1px solid var(--box-line);
+}
+
+.actions .button {
+  min-height: 100%;
+  padding: 0 1.25rem;
+  border: 0;
+}
+
+.actions .button:focus-visible {
+  outline-offset: -2px;
 }
 
 /* No border or fill until hover; the transparent border keeps the size steady. */
@@ -316,10 +330,11 @@ a {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  --copy-size: 3.75rem;
+  width: var(--copy-size);
+  height: var(--copy-size);
   /* Center on the first line of the password. */
-  margin-top: calc(0.25rem + (var(--password-size) * 1.15 - 2.5rem) / 2);
+  margin-top: calc(0.25rem + (var(--password-size) * 1.15 - var(--copy-size)) / 2);
   padding: 0;
   border: 1px solid transparent;
   border-radius: 0;
@@ -340,8 +355,8 @@ a {
 }
 
 .icon {
-  width: 18px;
-  height: 18px;
+  width: 27px;
+  height: 27px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -392,9 +407,8 @@ a {
 
 .options {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
+  align-items: stretch;
+  gap: 0;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -408,6 +422,16 @@ a {
   align-items: center;
   gap: 0.5rem;
   min-height: 2rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.option:nth-child(2) {
+  /* First option (child 1 is the hidden legend). */
+  padding-left: 2rem; /* Lines up with the password and the strength label. */
+}
+
+.option + .option {
+  border-left: 1px solid var(--box-line);
 }
 
 label.option {
@@ -453,13 +477,18 @@ label.option {
 .stepper__input {
   width: 1.75rem;
   padding: 0;
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text);
   text-align: center;
   font-variant-numeric: tabular-nums;
   appearance: textfield;
   -moz-appearance: textfield;
+}
+
+.stepper__input:focus-visible {
+  outline: none;
+  border-color: var(--focus-line);
 }
 
 .stepper__input::-webkit-inner-spin-button,
@@ -497,16 +526,47 @@ label.option {
     padding: 0 1.25rem;
   }
 
+  /* Phones: options in a 2 × 2 grid of cells (children 2–5; child 1 is the legend), then the action row. */
   .composer__bar {
-    padding: 0.75rem 1.25rem 1rem;
+    flex-direction: column;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .option,
+  .option:nth-child(2) {
+    padding: 0.75rem 0.875rem 0.75rem 1.25rem;
+  }
+
+  .stepper__button,
+  .stepper__input {
+    width: 1.5rem;
+  }
+
+  .option + .option {
+    border-left: 0;
+  }
+
+  .option:nth-child(odd) {
+    border-left: 1px solid var(--box-line);
+  }
+
+  .option:nth-child(n + 4) {
+    border-top: 1px solid var(--box-line);
   }
 
   .actions {
     width: 100%;
+    border-top: 1px solid var(--box-line);
+    border-left: 0;
   }
 
   .actions .button {
     flex: 1;
+    min-height: 3rem;
   }
 }
 
