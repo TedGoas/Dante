@@ -35,12 +35,12 @@ description: >-
 - `src/posts/`, work entries → `content` or `feat`
 - `src/assets/css/`, themes → `style` or `perf`
 - `.eleventy.js`, `_data`, layouts, includes → `chore` or `fix`
-- `.cursor/`, `AGENTS.md`, agent skills → `chore`
+- `AGENTS.md`, `.agents/`, harness adapters (`.claude/`, `.codex/`, `.cursor/`) → `chore`
 
 ## Workflow
 
 1. **Status check first** — If the user asks “did we commit?” / “is this committed?” / similar, run `git status` (and `git log -1` if useful) and answer from that. Do **not** create a new commit unless they explicitly ask to commit.
-2. **Feature branch** — Run `git branch --show-current`. If on `main` (or the default branch), **stop before staging or committing**. Commits belong on a feature branch. Ask for a branch name (do not invent one unless the user already named it). After `git checkout -b <name>` or checkout of an existing feature branch, continue.
+2. **Feature branch** — Run `git branch --show-current`. If on `main` (or the default branch), create a descriptive feature branch before staging (`git checkout -b <name>`; use Ted's name if he gave one) and tell him its name — don't ask. Then continue. (AGENTS.md *Branch first*; the guard hook blocks commits on `main`.)
 3. **Review** — `git status`; `git diff` (staged and unstaged) so the message matches what will be committed.
 4. **Dirty tree** — List every modified/untracked path. Separate **this task** from leftovers (other agents, WIP, unrelated experiments).
 5. **Stage selectively** — `git add <paths>` or `git add -p` for **only** the task paths. Never `git add -A` / `git add .` when unrelated changes exist.
@@ -52,7 +52,7 @@ Do **not** run `git push` here. If the user wants to publish, use the **push** s
 ## Safety
 
 - Commit only when the user asked to commit (see project `AGENTS.md`).
-- Never commit on `main` (or the default branch) unless the user explicitly overrides for that turn; default is refuse and move to a feature branch first.
+- Never commit on `main` (or the default branch). Branch first; if Ted wants a commit on `main`, he runs it himself.
 - Do not commit secrets, `.env`, or accidental unrelated changes.
 - Do not commit `.impeccable/live/` or `.impeccable/critique/` (gitignored ephemeral output).
 - After commit, run `git status` and confirm leftovers (if any) remain unstaged as expected.
@@ -63,4 +63,4 @@ Do **not** run `git push` here. If the user wants to publish, use the **push** s
 - `content(blog): publish post on interviewing designers`
 - `style(css): tighten focus ring on skip link`
 - `chore(11ty): add passthrough copy for assets`
-- `chore(agents): add prototype-embed skill`
+- `chore(agents): add labs skill`

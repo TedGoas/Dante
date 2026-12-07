@@ -12,10 +12,9 @@ description: >-
 Case studies use a `<section class="work-gallery">` of `<figure class="work-gallery__item">` blocks. Caption + description stay in the figure; build transforms wrap them in `.work-gallery__intro` and keep media outside. Optional follow-up paragraphs and captioned thumbnail grids sit **after** the hero.
 
 **Canonical reference:** [reference.md](reference.md) (copy-paste HTML templates).  
-**Repo rules:** [AGENTS.md](../../../AGENTS.md) (*Work gallery* sections).  
 **Styles:** [`src/assets/css/styles.css`](../../../src/assets/css/styles.css) (search `Reusable figure pattern` / `captioned thumbnail`).  
-**Video figures:** use the `clickToPlayVideo` shortcode — see AGENTS.md, not this skill.  
-**Interactive prototypes:** use **[`.agents/skills/prototype-embed/SKILL.md`](../prototype-embed/SKILL.md)**.
+**Video figures:** [click-to-play](../click-to-play/SKILL.md). **Live demos:** [prototype-embed](../prototype-embed/SKILL.md) (hero), [html-embed](../html-embed/SKILL.md) (large mock), [thumb-prototype](../thumb-prototype/SKILL.md) (thumb).  
+**Card fan tap toggle:** `data-card-fan` + [`src/assets/js/work-card-fan.js`](../../../src/assets/js/work-card-fan.js).
 
 ## Quick picker
 
@@ -48,13 +47,9 @@ Case studies use a `<section class="work-gallery">` of `<figure class="work-gall
 
 Thumbnails: swap `.work-gallery__thumb-media--placeholder` for `<img loading="lazy" …>` when artwork is ready. Captions go in `figcaption.work-gallery__thumb-caption`.
 
-## Atmosphere backdrops (legacy)
+## Atmosphere backdrops (legacy — do not use)
 
-Atmosphere radial-gradient “stages” are **visually removed** in the light redesign (backdrop `display: none`; gradient palettes deleted from CSS). Foreground media sits on a plain light card surface.
-
-- The `workGalleryAtmosphere` transform may still inject `.work-gallery__backdrop` markup and `--atmosphere-*` classes for stable figure indexing — treat that as legacy plumbing.
-- **Do not** author new figures for the visual effect of atmosphere palettes. Prefer layout modifiers + border/radius exceptions above.
-- Full legacy reference (if you must touch the transform): [AGENTS.md](../../../AGENTS.md) (*Work gallery: multi-image figure backdrops*).
+Visually removed (`display: none`; palettes deleted). [`lib/transforms/workGalleryAtmosphere.js`](../../../lib/transforms/workGalleryAtmosphere.js) still injects `.work-gallery__backdrop` + `--atmosphere-*` classes after `workGalleryDivider` and hashes slug + figure index for stable output — leave it alone unless removing it entirely. Don't add atmosphere classes to new figures.
 
 **Padding:** Multi-image frames use top/left/right padding tokens. `hero-secondary` uses **flush bottom** — images align to the frame’s bottom edge (`align-items: end` + zero bottom padding).
 
