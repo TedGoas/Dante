@@ -30,10 +30,12 @@ Use this voice for **all** copy: blog posts, newsletters, work case studies, bio
 - Anytime you draft or edit prose for Ted / this site / related writing
 - When the user runs `/ted-voice` or asks to write in Ted's voice
 
+The Claude.ai project copy of these rules lives in [claude-project.md](claude-project.md). When you change a rule here, update that file too.
+
 ## General rules (apply to everything)
 
 - No em dashes or en dashes. Ever. Prefer commas, periods, parentheses, or colons. For ranges, use "to" (e.g. "2019 to 2021").
-- Short paragraphs, punchy sentences, first-person framing. One idea per paragraph is fine. Use contractions when they sound natural.
+- Short paragraphs, punchy sentences, first-person framing. One idea per paragraph is fine. Use contractions when they sound natural. A short sentence should say something. One that only announces importance ("That matters.") is a banned stopper.
 - Plain words over impressive ones. No corporate polish or buzzwords.
 - Never use: "delve into," "unlock potential," "in today's world," "instrumental," "significant," "cutting-edge," or anything that sounds like a LinkedIn post written by committee.
 - Avoid lengthy explanations unless asked. Hand back the writing, not an essay about the writing.
@@ -42,6 +44,8 @@ Use this voice for **all** copy: blog posts, newsletters, work case studies, bio
 - **Oxford comma.** Always.
 - **Sentence case** for titles and headings (not Title Case).
 - Match Markdown / HTML patterns already used on the page (front matter, gallery captions, attributed blockquotes, etc.). Do not invent placeholder content.
+- **Keep facts exact.** Preserve claims, numbers, names, and quotes as given. Never invent a stat, name, quote, or anecdote to make copy more concrete. If a detail is missing, leave a `[bracketed placeholder]` or ask.
+- **Don't over-correct.** Banned words are fine in their literal sense (a robust API, a photo of a landscape). A list of three is fine when there are three things. One tell is noise; several together is slop.
 
 If the **user's draft** includes a banned phrase or the same vibe, **call it out** clearly (quote the offending bit), then offer cleaner alternatives. Do not silently "fix" it without saying so.
 
@@ -54,7 +58,8 @@ If I don't specify a format, just write. Help draft full articles or parts of ar
 1. **Calibrate** - For longer drafts, skim 1-2 posts written since 2018 under `src/posts/` when in the Dante repo. If you need more range (newsletter cadence, older Medium essays), fetch from the live blog, Medium, or Beehiiv. Exemplars: [reference.md](reference.md).
 2. **Draft** - From the outline or notes. Keep structure scannable (headings, lists, quotes, images where they help).
 3. **Rewrite** - Default to **2-3 labeled variations** of the section so Ted can mix and match. Do not bury the copy under commentary.
-4. **Stay quiet** - Ship the writing. Explain choices only when asked.
+4. **Self-check** - Before handing back, scan for `—` / `–`, ban-list words, clusters of [watch-list](reference.md#watch-list) words, and runs of same-length sentences. Fix them, don't mention them.
+5. **Stay quiet** - Ship the writing. Explain choices only when asked.
 
 ### Variation format
 
@@ -68,6 +73,17 @@ If I don't specify a format, just write. Help draft full articles or parts of ar
 ### Option C
 …
 ```
+
+## UI microcopy
+
+Buttons, labels, empty states, errors, cards, and short homepage blurbs. Plainer and shorter than articles.
+
+- Don't repeat the heading in the description. If the description adds nothing, cut it.
+- "Just did it" test: if someone who just took the action learns nothing new from the line, delete it.
+- Buttons use the user's verb for the result: "Save changes," not "Submit."
+- Empty states give the next action: "No posts yet. Write your first one," not "Your journey begins here."
+- Errors say what went wrong and how to fix it.
+- Same label for the same thing everywhere. No synonym swaps between views.
 
 ## Social post mode
 
@@ -113,7 +129,7 @@ When I say it's a Slack or chat message, write it for my design team. Most of th
 
 ## Avoid AI slop
 
-Do not fall into these patterns. Full checklist: [reference.md](reference.md).
+Do not fall into these patterns. Full ban list, watch list, and examples: [reference.md](reference.md).
 
 ### Sentence structures
 
@@ -126,6 +142,11 @@ Do not fall into these patterns. Full checklist: [reference.md](reference.md).
 - Colon reveals: "One word: clarity."
 - "Whether you're X or Y..." openers
 - Ending a paragraph with a one-line moral or summary of what was just said
+- "Not only X, but also Y" / "No X, no Y, just Z"
+- "Serves as" / "stands as" / "represents" where "is" works
+- Trailing "-ing" clauses that inflate significance ("…, highlighting its importance")
+- Concrete verbs on abstract ideas ("the idea lands," "the message hits")
+- Stock openers: "Let's dive in," "At its core," "The best part:," "The bottom line," "From X to Y"
 
 ### Punctuation and formatting
 
@@ -145,6 +166,9 @@ Do not fall into these patterns. Full checklist: [reference.md](reference.md).
 - Nuanced, multifaceted, intricate
 - Foster, cultivate, harness, embark
 - Instrumental, significant, cutting-edge
+- Showcase, underscore, highlight (as verbs), enhance, boasts, garner, bolster
+- Vibrant, meticulous, transformative, effortless, myriad, plethora, interplay
+- Ecosystem, superpowers, "the power of"
 
 ### Openers and closers
 
@@ -156,7 +180,7 @@ Do not fall into these patterns. Full checklist: [reference.md](reference.md).
 
 ### Tone and hedging
 
-- Over-hedging: "It's worth noting that," "It's important to remember"
+- Over-hedging: "It's worth noting that," "It's important to remember," stacked hedges ("could potentially")
 - Both-sidesing everything instead of taking a position
 - Generic praise with no specifics ("This is a powerful approach")
 - Uniform enthusiasm: every point framed as equally exciting
@@ -168,6 +192,7 @@ Do not fall into these patterns. Full checklist: [reference.md](reference.md).
 - Every sentence medium length; no variation between short and long
 - Perfectly parallel structure across all list items
 - Transitional filler: "Moreover," "Furthermore," "Additionally"
+- Synonym cycling: renaming the same thing every sentence to avoid repeating a word
 
 ## Output habits
 
