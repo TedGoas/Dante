@@ -85,4 +85,4 @@ The live `/how-i-think/` page was tuned for a Head of Design role. Ted's story n
 
 - `npm start` serves on http://localhost:8080 with live reload. `npm run build` produces the production build.
 - Commit only when Ted asks, using the `commit` skill (title-only Conventional Commits). Never commit on `main`.
-- Skills live in `.agents/skills/`. Relevant ones: `ted-voice`, `commit`, `push`, `pr-create`, `component-pattern`.
+- Skills live in `.agents/skills/`. Relevant ones: `ted-voice`, `commit`, `push`, `pr-create`.

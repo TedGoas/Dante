@@ -11,7 +11,6 @@ description: >-
 
 Use when a work case study figure should show a **live interactive prototype** (iframe) instead of a click-to-play video. Bundles stay in-repo under [`src/work/img/{case}/prototypes/{slug}/`](../../../src/work/img/) so prototype CSS/JS never collides with the main site and Netlify does not depend on remote github.io iframes.
 
-**Canonical detail:** [AGENTS.md](../../../AGENTS.md) (*Work gallery: interactive prototypes*).  
 **Host page script:** work layout only — [`src/_includes/layouts/work.njk`](../../../src/_includes/layouts/work.njk) `footerScripts`.
 
 ## Valid slugs
@@ -60,7 +59,18 @@ Wrap the figure with `work-gallery__item--media-native` when the embed should si
 | Host scroll | In-iframe focus / validation / `scrollIntoView` must **not** scroll the parent case-study page |
 | Mobile | Large fixed artboards letterbox/scale within page content margins; ask before a different strategy |
 
-Implementation map: shortcode, Nunjucks partial, markdown preprocessor, [`src/assets/js/prototype-embed.js`](../../../src/assets/js/prototype-embed.js), styles under `.prototype-embed` in `styles.css` — see AGENTS.md table.
+## Implementation map
+
+| Piece | Location |
+|-------|----------|
+| Bundles (committed) | `src/work/img/{case}/prototypes/{slug}/` — `index.html` + hashed JS/CSS |
+| Shortcode | [`lib/shortcodes/prototypeEmbed.js`](../../../lib/shortcodes/prototypeEmbed.js) |
+| Partial | [`src/_includes/components/prototype-embed.njk`](../../../src/_includes/components/prototype-embed.njk) |
+| Expansion before Markdown | [`lib/preprocessors/expandPrototypeEmbed.js`](../../../lib/preprocessors/expandPrototypeEmbed.js) (wired in `.eleventy.js`) |
+| Scroll-gate script | [`src/assets/js/prototype-embed.js`](../../../src/assets/js/prototype-embed.js) via [`src/misc/prototype-embed.js.njk`](../../../src/misc/prototype-embed.js.njk) |
+| Styles | `styles.css` — `.prototype-embed` |
+| Deploy output | `dist/assets/img/{case}/prototypes/{slug}/index.html` (passthrough from `src/work/img/`) |
+| Template ignore | `config.ignores` in `.eleventy.js` — `src/work/img/**` is passthrough-only (keeps `work.11tydata.js` from rewriting permalinks). Not `.eleventyignore`, so `--serve` still live-reloads. |
 
 ## In-bundle demo conventions
 
