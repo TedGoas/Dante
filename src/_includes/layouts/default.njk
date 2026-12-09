@@ -11,9 +11,12 @@
 
   <link rel="preload" href="/assets/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site-fonts.css">
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <script src="/assets/js/js-class.js"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/site-fonts.css' | assetUrl }}">
+  {# Theme tokens linked directly (not @import from styles.css) so they download in parallel. #}
+  <link rel="stylesheet" href="{{ '/themes/tokens-base.css' | assetUrl }}">
+  <link rel="stylesheet" href="{{ '/themes/theme.css' | assetUrl }}">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | assetUrl }}">
+  <script src="{{ '/assets/js/js-class.js' | assetUrl }}"></script>
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -91,8 +94,8 @@
   </main>
 
   {% include "components/site-footer.njk" %}
-  <script src="/assets/js/site-nav.js" defer></script>
-  <script src="/assets/js/text-annotate.js" defer></script>
+  <script src="{{ '/assets/js/site-nav.js' | assetUrl }}" defer></script>
+  <script src="{{ '/assets/js/text-annotate.js' | assetUrl }}" defer></script>
   {% block footerScripts %}{% endblock %}
   <script async defer src="https://scripts.withcabin.com/hello.js"></script>
 </body>

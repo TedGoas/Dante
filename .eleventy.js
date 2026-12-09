@@ -65,6 +65,10 @@ module.exports = (config) => {
   config.addFilter('minifyJs', require('./lib/filters/minifyJs'));
   config.addFilter('isCurrentNav', require('./lib/filters/isCurrentNav'));
 
+  const assetUrl = require('./lib/filters/assetUrl');
+  config.addFilter('assetUrl', assetUrl);
+  config.on('eleventy.before', assetUrl.clearCache);
+
   config.addShortcode('annotate', require('./lib/shortcodes/textAnnotate'));
   config.addShortcode('clickToPlayVideo', require('./lib/shortcodes/clickToPlayVideo'));
   config.addShortcode('prototypeEmbed', require('./lib/shortcodes/prototypeEmbed'));

@@ -62,3 +62,44 @@
   for = "/loancrate/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Browser caching (#268). Netlify's default is max-age=0 + revalidate on every file,
+# which costs a round trip per asset on every repeat view. HTML keeps that default
+# so deploys show up instantly.
+# CSS/JS/themes: every <link>/<script> goes through the `assetUrl` filter, which adds
+# ?v=<content hash>, so these can be cached forever. Unversioned references will go stale.
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/themes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Fonts are requested by bare URL (preloads must match site-fonts.css), so a changed
+# font needs a new filename.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Images and files keep their names when re-optimized, so no immutable. Visitors see
+# a change within a day; stale-while-revalidate refreshes in the background after that.
+# This also covers prototype bundles under /assets/img/**/prototypes/ (their CSS/JS
+# included): after editing one, hard-reload to see it.
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/files/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

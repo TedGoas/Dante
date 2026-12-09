@@ -60,6 +60,12 @@ Hand-drawn highlights and double underlines on single words (`{% annotate %}`, h
 
 **Images:** ship compressed final assets (slim SVG; resized raster/WebP). Don't wrap SVG thumbs in `<picture>`. After adding or changing assets, run the [optimize-images skill](.agents/skills/optimize-images/SKILL.md). Build-time `srcset` is only a proposal ([`docs/responsive-image-shortcode-proposal.md`](docs/responsive-image-shortcode-proposal.md)) and needs approval.
 
+**Performance budget** (homepage, throttled phone: Fast 4G + 4× CPU, cold load): LCP < 2.5 s, CLS < 0.1, INP < 200 ms, transfer < 1 MB, first-party JS < 50 KB.
+- Every first-party `<link>`/`<script>` for `/assets/css/`, `/assets/js/`, `/themes/` goes through `| assetUrl` (adds `?v=` hash). `netlify.toml` caches those paths `immutable`, so a bare URL ships stale code. Fonts stay bare (preloads must match `site-fonts.css`); a changed font needs a new filename.
+- Internal links end in `/` (Netlify 301s the slashless form).
+- Raster images: ~4× display size at q85. The audience is mostly Retina, so sharpness beats bytes. Never 10×.
+- Images cache for a day (`stale-while-revalidate` a week). After editing a prototype bundle, hard-reload.
+
 **Production HTML minify:** [`lib/transforms/minifyHtml.js`](lib/transforms/minifyHtml.js) runs only with `NODE_ENV=production`, so inline whitespace can differ on Netlify. Keep `conservativeCollapse: true`; don't patch with `&nbsp;`.
 
 ## Labs

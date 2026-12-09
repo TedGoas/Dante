@@ -1,4 +1,4 @@
-@import url("../../themes/tokens.css");
+/* Theme tokens (themes/tokens-base.css, themes/theme.css) are linked before this file in layouts/default.njk. */
 
 /* --- Reset / base --- */
 *,
