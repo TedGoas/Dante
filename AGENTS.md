@@ -36,12 +36,7 @@ Read before any visual or UX work: [`PRODUCT.md`](PRODUCT.md) (register, users, 
 
 ### Text annotations
 
-Hand-drawn amber highlights and red double underlines on single words. Authoring: `{% annotate "word", "highlight" %}` or `{% annotate "word", "underline-double" %}`. Unknown variants throw at build time.
-
-- Color is fixed per variant (highlight = `--color-text-marker`, underline = `--color-swiss-accent`), not per call site.
-- Wrapper is `nowrap`, so annotate **single words**. Marks are `aria-hidden`.
-- Stroke scales with the word; check new large-type uses in a browser.
-- Used on the homepage only ([`src/index.njk`](src/index.njk)). Code: [`lib/shortcodes/textAnnotate.js`](lib/shortcodes/textAnnotate.js), partials `src/_includes/components/text-annotate*.njk` (filter defs included once in `layouts/default.njk`), `.text-annotate` in `styles.css`, paint-in script [`src/assets/js/text-annotate.js`](src/assets/js/text-annotate.js) (sitewide; no-ops without marks). Without JS or under reduced motion, marks render fully drawn.
+Hand-drawn highlights and double underlines on single words (`{% annotate %}`, homepage only): [text-annotate skill](.agents/skills/text-annotate/SKILL.md).
 
 ## Code conventions
 
