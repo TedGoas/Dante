@@ -17,7 +17,7 @@ description: >-
 ## Workflow
 
 1. **Preflight** — Run `git status` and `git branch --show-current`.
-   - **On `main` (or the default branch)** — **Hard stop.** Do **not** push and do **not** create a PR from `main`. Ask the user for a feature branch name (do not invent one unless they already named it). After `git checkout -b <name>` or checkout of an existing feature branch (with the commits), resume this skill.
+   - **On `main` (or the default branch)** — **Hard stop.** Do **not** push and do **not** create a PR from `main`. If the commits are on `main` locally, create a descriptive feature branch from here (`git checkout -b <name>`; use Ted's name if he gave one), tell him its name, then resume this skill.
    - **Dirty tree** — List unstaged, staged, and untracked paths that look like real work.
      - If this branch has **no commits** vs `origin/main` yet (work is still only in the working tree), **stop** and ask the user to commit first (via `/commit` / the commit skill). Do **not** commit or scoop files in this skill.
      - If commits for this task already exist and leftovers look unrelated, leave them unstaged, note they stay local, and continue (same spirit as the commit skill).
@@ -65,7 +65,7 @@ description: >-
 
 ```markdown
 ## What we did
-- Added `.cursor/skills/pr-create/SKILL.md` for push + open PR
+- Added `.agents/skills/pr-create/SKILL.md` for push + open PR
 - Linked commit and push skills to pr-create
 
 ## Goal

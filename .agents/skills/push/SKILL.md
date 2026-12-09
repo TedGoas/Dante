@@ -14,7 +14,7 @@ description: >-
 
 2. **Preflight** — Run before **every** `git push`, including after refusing `main` and switching to a feature branch. Do not skip ahead to push.
    1. **Branch** — `git branch --show-current`.
-      - If on `main` (or the default branch), **refuse** unless the user explicitly asked to push `main` this turn. Ask for a feature branch name (do not invent one unless they already named it). After `git checkout -b <name>` or checkout of an existing feature branch, **re-run this entire preflight** from the top before pushing. Never `git push origin main` by default.
+      - If on `main` (or the default branch), **refuse** to push it. If there are local commits on `main` to publish, create a descriptive feature branch (`git checkout -b <name>`; use Ted's name if he gave one), tell him its name, then **re-run this entire preflight** from the top before pushing.
    2. **Unique commits** — Compare to the upstream tracking branch if set, otherwise to `origin/main`.
       - If this branch has **no commits unique** to publish: **do not push**. Say there is nothing to publish. Do **not** create an empty remote branch that only matches `main`. Treat this as a skipped push (success for callers such as pr-create), not a failure that aborts the rest of their workflow.
       - If there **are** unique commits, continue.
@@ -30,7 +30,7 @@ If the remote rejects (e.g. behind `origin`), explain briefly, then suggest `git
 
 ## Safety
 
-- Never push `main` / never `git push origin main` unless the user explicitly asked to push `main`.
+- Never push `main` (the guard hook blocks it; Ted pushes `main` himself if he ever needs to).
 - Never skip unique-commit checks after a `main` refusal or branch switch.
 - Never hard-stop a valid push solely because unrelated leftovers are unstaged.
 - Never `git push --force` or `--force-with-lease` unless the user explicitly requests it and understands the risk.

@@ -14,7 +14,6 @@ Use when a work case study **captioned thumbnail** should show a **live interact
 
 **Not for hero figures** — those use [`prototype-embed`](../prototype-embed/SKILL.md) (scroll gate, autostart, Replay). Thumb prototypes never scroll-autostart.
 
-**Canonical detail:** [AGENTS.md](../../../AGENTS.md) (*Work gallery: thumbnail prototypes*).  
 **Host page script:** work layout only — [`src/_includes/layouts/work.njk`](../../../src/_includes/layouts/work.njk) `footerScripts`.
 
 ## When to run
@@ -72,7 +71,16 @@ Place inside a captioned thumb figure under `div.work-gallery__thumbs` (see [`wo
 | Reduced motion | Preload only; skip play/reset; show open-in-new-tab fallback link |
 | Chrome | `pointer-events: none` on iframe; host `tabindex="0"`; overflow visible so the cue can hang |
 
-Implementation map: shortcode, Nunjucks partial, markdown preprocessor, [`src/assets/js/thumb-prototype.js`](../../../src/assets/js/thumb-prototype.js), styles under `.thumb-prototype` in [`styles.css`](../../../src/assets/css/styles.css) — see AGENTS.md table.
+## Implementation map
+
+| Piece | Location |
+|-------|----------|
+| Bundle | [`src/work/img/dialpad/prototypes/quick-reply/`](../../../src/work/img/dialpad/prototypes/quick-reply/) |
+| Shortcode | [`lib/shortcodes/thumbPrototype.js`](../../../lib/shortcodes/thumbPrototype.js) |
+| Partial (includes cue) | [`src/_includes/components/thumb-prototype.njk`](../../../src/_includes/components/thumb-prototype.njk) |
+| Expansion before Markdown | [`lib/preprocessors/expandThumbPrototype.js`](../../../lib/preprocessors/expandThumbPrototype.js) |
+| Host script | [`src/assets/js/thumb-prototype.js`](../../../src/assets/js/thumb-prototype.js) via [`src/misc/thumb-prototype.js.njk`](../../../src/misc/thumb-prototype.js.njk), work layout `footerScripts` |
+| Styles | [`styles.css`](../../../src/assets/css/styles.css) — `.thumb-prototype` |
 
 ## In-bundle demo conventions
 

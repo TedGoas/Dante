@@ -6,7 +6,7 @@ image_caption: Best of 2018.
 description:  A small collection of articles that stuck out in my mind this year.
 ---
 
-A small collection of design articles that stuck out in my mind this year. <a href="/blog/best-design-articles-2017">I did this last year too</a>.
+A small collection of design articles that stuck out in my mind this year. <a href="/blog/best-design-articles-2017/">I did this last year too</a>.
 
 <figure>
     <img src="/assets/img/best-of-2018/tables.png" alt="Preview of HTML Table." width="700" height="400">

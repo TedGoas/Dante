@@ -28,6 +28,7 @@ module.exports = (config) => {
   config.ignores.add('src/work/img/**');
   config.ignores.add('src/labs/hobby-comparison/**');
   config.ignores.add('src/labs/ipod/**');
+  config.ignores.add('src/labs/password-generator/**');
 
   config.addPassthroughCopy('src/assets/img/');
   config.addPassthroughCopy('src/assets/css/');
@@ -38,6 +39,7 @@ module.exports = (config) => {
   config.addPassthroughCopy({ 'src/work/img/': 'assets/img/' });
   config.addPassthroughCopy({ 'src/labs/hobby-comparison': 'labs/hobby-comparison' });
   config.addPassthroughCopy({ 'src/labs/ipod': 'labs/ipod' });
+  config.addPassthroughCopy({ 'src/labs/password-generator': 'labs/password-generator' });
   config.addPassthroughCopy('src/assets/files/');
   config.addPassthroughCopy('humans.txt');
   config.addPassthroughCopy({ 'src/favicon.ico': 'favicon.ico' });
@@ -49,6 +51,7 @@ module.exports = (config) => {
   config.addWatchTarget('src/posts/img/');
   config.addWatchTarget('src/labs/hobby-comparison/');
   config.addWatchTarget('src/labs/ipod/');
+  config.addWatchTarget('src/labs/password-generator/');
 
   config.addLayoutAlias('default', 'layouts/default.njk');
   config.addLayoutAlias('post', 'layouts/post.njk');
@@ -61,6 +64,10 @@ module.exports = (config) => {
   config.addFilter('workLead', require('./lib/filters/workLead'));
   config.addFilter('minifyJs', require('./lib/filters/minifyJs'));
   config.addFilter('isCurrentNav', require('./lib/filters/isCurrentNav'));
+
+  const assetUrl = require('./lib/filters/assetUrl');
+  config.addFilter('assetUrl', assetUrl);
+  config.on('eleventy.before', assetUrl.clearCache);
 
   config.addShortcode('annotate', require('./lib/shortcodes/textAnnotate'));
   config.addShortcode('clickToPlayVideo', require('./lib/shortcodes/clickToPlayVideo'));

@@ -17,7 +17,7 @@ When it comes to data, we can’t make mistakes. Period. Data privacy and securi
 
 Unfortunately, this rules out most third party tools that require us to put information on someone else's server. DropBox, GitHub, Basecamp, Google Drive, Invision... just to name a few, are all off limits. Bummer. Instead we rely on self-hosted email and a few homegrown systems for things like file sharing and bug tracking.
 
-Privacy guidelines also make it hard to share my work outside the company. I design with real data (so awesome!), but have to sanitize it before posting anything [dribbble](http://www.dribbble.com/tedgoas) or [my portfolio](/work). I can't _promote_ a product or even specify what it does because Canfield could be held accountable for my words. Because there are so many obstacles, I don't share my work publicly very much. Bummer numero dos.
+Privacy guidelines also make it hard to share my work outside the company. I design with real data (so awesome!), but have to sanitize it before posting anything [dribbble](http://www.dribbble.com/tedgoas) or [my portfolio](/work/). I can't _promote_ a product or even specify what it does because Canfield could be held accountable for my words. Because there are so many obstacles, I don't share my work publicly very much. Bummer numero dos.
 
 ## We Design for Clarity
 The industry also impacts how we prioritize things when thinking about design. Most of our apps allow people to organize and examine medical data in various ways. Data can be images, videos, text, or (usually) a combination of the three. Regardless of what form the data takes, clarity and accuracy are more important than cleverness and brevity.

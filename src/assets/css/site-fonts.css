@@ -6,6 +6,9 @@
  *
  * Redaction uses a metric-adjusted Georgia fallback (Capsize) during
  * font-display: swap. Geist falls back to the system sans stack in tokens.
+ *
+ * Architects Daughter (OFL) is diagrams-only on How I Think — an explicit
+ * exception to the two-font lock (figure captions stay mono).
  */
 
 /* redaction-latin-400-normal */
@@ -87,4 +90,13 @@
   font-display: swap;
   font-weight: 700;
   src: url("/assets/fonts/geist-latin-700-normal.woff2") format("woff2");
+}
+
+/* architects-daughter-latin — How I Think diagram body type only */
+@font-face {
+  font-family: "Architects Daughter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/assets/fonts/architects-daughter-latin-400-normal.woff2") format("woff2");
 }

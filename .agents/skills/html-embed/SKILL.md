@@ -12,7 +12,6 @@ description: >-
 
 Use when a work case study **hero figure** should be a **live HTML/CSS/JS mock**. Bundles stay in-repo under [`src/work/img/{case}/prototypes/{slug}/`](../../../src/work/img/) so product styles never collide with the main site. Prefer a **fluid responsive layout inside the iframe** (components shrink/reflow) over CSS-scaling a fixed artboard.
 
-**Canonical detail:** [AGENTS.md](../../../AGENTS.md) (*Work gallery: HTML embed prototypes*).  
 **Reference implementation:** Stack Overflow dashboard — [`src/work/img/stackoverflow/prototypes/dashboard/`](../../../src/work/img/stackoverflow/prototypes/dashboard/) on [`src/work/2020-01-01-stack-overflow.md`](../../../src/work/2020-01-01-stack-overflow.md).
 
 ## When to run
@@ -93,7 +92,12 @@ Do **not** reuse Dialpad prototype message types (`dante-prototype-*`, `dante-th
 
 ## Future `frame-sizing` (do not enable host CSS yet)
 
-Chrome’s `frame-sizing: content-height` + `height: auto` **collapsed** the Stack Overflow dashboard when we also skipped the host `postMessage` listener — even though `CSS.supports('frame-sizing', 'content-height')` was true. Bundle meta + `requestResize()` are already in the reference dashboard as prep. Before adding host `@supports (frame-sizing: content-height) { height: auto; frame-sizing: content-height; }`, follow the enablement gate in [AGENTS.md](../../../AGENTS.md) (*Work gallery: HTML embed prototypes*): keep `postMessage` on, smoke-test full height on `/work/stack-overflow/`, prove measured height matches content before relying on native sizing alone.
+Chrome’s `frame-sizing: content-height` + `height: auto` **collapsed** the Stack Overflow dashboard when we also skipped the host `postMessage` listener — even though `CSS.supports('frame-sizing', 'content-height')` was true. Bundle meta + `requestResize()` are already in the reference dashboard as prep. **Enablement gate** — before adding host `@supports (frame-sizing: content-height) { height: auto; frame-sizing: content-height; }`:
+
+1. Leave `postMessage` height writes on (do not early-return out of `work-html-embed.js`).
+2. Smoke-test `/work/stack-overflow/`: the iframe must stay roughly full dashboard height (≈1500px+, not a stub header).
+3. Only then consider clearing inline height / relying on native sizing — and only after measuring `iframe.offsetHeight ≈` reported content height (± a few px) with `postMessage` temporarily disabled in a local experiment.
+4. Keep the CSS fallback `height: 1640px` until native sizing is proven.
 
 ## Checklist (new html-embed figure)
 
@@ -108,4 +112,4 @@ Chrome’s `frame-sizing: content-height` + `height: auto` **collapsed** the Sta
 - Put the “Click around” cue inside the iframe (host Swiss red + Geist only).
 - Use `prototypeEmbed` scroll-gating for these full-page mocks unless explicitly redesigning the pattern.
 - Add npm dependencies to the bundle without approval.
-- Enable host `frame-sizing: content-height` with `height: auto`, or skip the `postMessage` height listener, without passing the AGENTS enablement gate.
+- Enable host `frame-sizing: content-height` with `height: auto`, or skip the `postMessage` height listener, without passing the enablement gate above.

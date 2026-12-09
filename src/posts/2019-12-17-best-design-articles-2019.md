@@ -6,7 +6,7 @@ image_caption: Best of 2019.
 description:  A small collection of articles that stuck out in my mind this year.
 ---
 
-A small collection of design articles that stuck out in my mind this year. I did this in <a href="/blog/best-design-articles-2018">2018</a> and <a href="/blog/best-design-articles-2017">2017</a> too.
+A small collection of design articles that stuck out in my mind this year. I did this in <a href="/blog/best-design-articles-2018/">2018</a> and <a href="/blog/best-design-articles-2017/">2017</a> too.
 
 <hr role="presentation">
 

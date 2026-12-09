@@ -6,7 +6,7 @@ image_caption: The Email Design Conference 2015 artwork.
 description:  Notes on my experience attending Litmus's Email Design Conference 2015.
 ---
 
-Last weekend I had the pleasure of attending Litmus's Email Design Conference for the second time. [TEDC14](/blog/litmus-email-design-conference-2014) was my first time attending a proper industry conference, and this year was my first time attending one where I had a speaking role.
+Last weekend I had the pleasure of attending Litmus's Email Design Conference for the second time. [TEDC14](/blog/litmus-email-design-conference-2014/) was my first time attending a proper industry conference, and this year was my first time attending one where I had a speaking role.
 
 So, once again, I was terrified heading into it. But once again, it was a great experience and tons of fun hanging out with a smart, welcoming group of folks who care deeply about email.
 
