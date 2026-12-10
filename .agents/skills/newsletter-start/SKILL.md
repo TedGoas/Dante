@@ -24,9 +24,9 @@ description: ""
 date: {today}
 draft: true
 ---
-{# Issue body: hand-written HTML with inline styles. Tables for layout. #}
-{# Reusable blocks can live in src/_includes/newsletter/ later. #}
 ```
+
+   Below the front matter, add the body section skeleton: copy the section bands (Intro, Hyperlinks, Nice site, Quote, Sign-off) from the most recent issue folder, keeping every tag and inline style but emptying the text, links, and image `src`/`alt`. See [reference.md](reference.md) for the section patterns. Do not write any copy.
 
 3. Leave `title` (subject line) and `description` (preview text / meta description) empty for Ted to fill in.
 
@@ -40,5 +40,5 @@ draft: true
 ## Do not
 
 - Set `permalink` by hand (derived from `issue` in `src/newsletter/newsletter.11tydata.js`).
-- Add site design tokens, site fonts, or site components to the issue.
+- Add site CSS variables, site fonts, or site components to the issue. Use the literal hex values and font stacks in [reference.md](reference.md).
 - Commit. Ted handles commits.

@@ -74,12 +74,18 @@ Hand-drawn highlights and double underlines on single words (`{% annotate %}`, h
 
 ## Newsletter
 
-New issues are hand-written HTML emails with inline styles (no site tokens, fonts, or components; no CSS inliner). Each issue at `src/newsletter/{issue}/index.njk` produces a web page at `/newsletter/{issue}/` and a gitignored `newsletter-email/{issue}.html` pasted by hand into Email Octopus "Code your own" (no API sending).
+Each issue is one raw-HTML file, `src/newsletter/{issue}/index.njk` (full-width section bands with inline styles), rendered inside a shared [Cerberus Fluid](https://github.com/emailmonday/Cerberus) shell twice:
+- as a standalone web page at `/newsletter/{issue}/` (no site chrome, just a slim dark banner back to the site)
+- as a gitignored `newsletter-email/{issue}.html` pasted by hand into Email Octopus "Code your own" (no API sending)
 
-- Use `.njk`, not `.html` (`.html` renders as Liquid here). Permalink comes from `issue` in `newsletter.11tydata.js`; never set it by hand.
+- Use `.njk`, not `.html` (`.html` renders as Liquid here). The permalink comes from `issue`; never set it by hand.
 - `draft: true` renders in dev only: no listing, sitemap, or production build.
-- The web page never contains merge tags, the unsubscribe link, sender info, or view-in-browser. Newsletter styles stay scoped to newsletter pages, never global CSS. Issues aren't in RSS.
-- Workflow: [newsletter-start](.agents/skills/newsletter-start/SKILL.md) → [newsletter-build](.agents/skills/newsletter-build/SKILL.md) (`npm run newsletter:email -- {issue}`) → [newsletter-review](.agents/skills/newsletter-review/SKILL.md). File map and merge-tag rules: [reference](.agents/skills/newsletter-start/reference.md).
+- The design mirrors the site with web-safe fonts:
+  - Georgia for display text, always with `class="serif"` so Outlook keeps it
+  - the system sans stack for everything else
+  - site colors as literal hex values
+- The web page never contains merge tags, the unsubscribe link, sender info, or view-in-browser. Issues aren't in RSS.
+- Workflow: [newsletter-start](.agents/skills/newsletter-start/SKILL.md) → [newsletter-build](.agents/skills/newsletter-build/SKILL.md) (`npm run newsletter:email -- {issue}`) → [newsletter-review](.agents/skills/newsletter-review/SKILL.md). Section patterns, tokens, file map, merge-tag rules: [reference](.agents/skills/newsletter-start/reference.md).
 
 ## Work case study galleries
 
