@@ -1,0 +1,49 @@
+{#
+  Web page for a newsletter issue: a standalone document (no site
+  header, nav, or footer). Same Cerberus shell as the email file,
+  plus a slim dark banner linking back to the site. Never contains
+  merge tags, unsubscribe, sender info, or view-in-browser.
+#}
+{% from "newsletter/shell.njk" import shell -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include "newsletter/head.njk" %}
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+</head>
+{% set top %}
+    <!-- Web-only banner: back to the site -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #141414;">
+      <tr>
+        <td>
+          <div style="max-width: 700px; margin: 0 auto;">
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+              <tr>
+                <td class="pad" style="padding: 12px 24px; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.4;">
+                  <a href="/" style="color: #f5f5f5; text-decoration: none;">&larr;&nbsp;tedgoas.com</a>
+                </td>
+                <td class="pad" style="padding: 12px 24px; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.4;">
+                  <a href="/newsletter/" style="color: #f5f5f5; text-decoration: underline;">Subscribe</a>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+{% endset %}
+{{ shell(content, { issue: issue, date: page.date, title: title, top: top }) }}
+</html>

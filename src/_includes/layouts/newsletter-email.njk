@@ -1,0 +1,52 @@
+{#
+  Standalone email layout: rendered only by the local email build
+  (NEWSLETTER_EMAIL=1, see scripts/build-newsletter-email.js). Never
+  used by the web build, never deployed.
+
+  Same Cerberus shell as the web page, plus the hidden preheader,
+  View in browser, and the required Email Octopus merge-tag footer.
+
+  Merge tags MUST survive Nunjucks as literal text: keep them inside
+  {% raw %} blocks exactly as written (case-sensitive). Unsubscribe must
+  be a text link; the sender line is the physical address; the rewards
+  link is required on the free plan.
+#}
+{% from "newsletter/shell.njk" import shell -%}
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+{% include "newsletter/head.njk" %}
+</head>
+{% set top %}
+    <!-- Preheader: preview text from front matter, padded so clients do
+         not pull body copy into the preview. -->
+    <div style="max-height: 0; overflow: hidden; mso-hide: all;" aria-hidden="true">{{ description }}</div>
+    <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all; font-family: sans-serif;">&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
+
+    <!-- View in browser -->
+    <div style="max-width: 700px; margin: 0 auto;">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+          <td class="pad" style="padding: 16px 24px 0; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.4; color: #6b6b6b;">
+            <a href="{{ site.url }}/newsletter/{{ issue }}/" style="color: #6b6b6b; text-decoration: underline;">View in browser</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+{% endset %}
+{% set bottom %}
+    <!-- Email Octopus footer (required merge tags) -->
+    <div style="max-width: 700px; margin: 0 auto;">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+          <td class="pad" style="padding: 0 24px 48px; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.6; color: #6b6b6b;">
+            {% raw %}{{SenderInfoLine}}{% endraw %}<br>
+            <a href="{% raw %}{{UnsubscribeURL}}{% endraw %}" style="color: #6b6b6b; text-decoration: underline;">Unsubscribe</a>&nbsp;&middot;
+            <a href="{% raw %}{{RewardsURL}}{% endraw %}" style="color: #6b6b6b; text-decoration: underline;">Sent with EmailOctopus</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+{% endset %}
+{{ shell(content, { issue: issue, date: page.date, title: title, top: top, bottom: bottom }) }}
+</html>
