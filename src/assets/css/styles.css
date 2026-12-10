@@ -1,4 +1,4 @@
-@import url("../../themes/tokens.css");
+/* Theme tokens (themes/tokens-base.css, themes/theme.css) are linked before this file in layouts/default.njk. */
 
 /* --- Reset / base --- */
 *,
@@ -61,7 +61,6 @@ select {
   --type-h3-size: clamp(1.25rem, 2vw, 1.55rem);
   --space-prose-flow: max(1.25rem, calc(var(--type-body-size) * 1.1));
   --space-prose-section: clamp(2.25rem, 5vw, 3.5rem);
-  --work-list-gap: 0.65rem;
   --work-gallery-top-margin: clamp(2.5rem, 7vw, 5rem);
   --work-gallery-gap: clamp(5.25rem, 14vw, 10.5rem);
   --work-gallery-item-gap: 0.85rem;
@@ -81,7 +80,6 @@ select {
   --work-gallery-experiment-tone-max-width: 791px;
   --work-gallery-experiment-sidebar-column-width: 300px;
   --work-gallery-atmosphere-frame-padding: clamp(2.5rem, 5vw, 4rem);
-  --work-gallery-backdrop-wash-opacity: 0.82;
   --work-gallery-email-main-column: minmax(0, 1.9fr);
   --work-gallery-email-secondary-column: minmax(0, 1fr);
   --home-hero-max-width: 57rem;
@@ -94,9 +92,6 @@ select {
   --home-hero-headline-gap: clamp(3.25rem, 5vw, 4.25rem);
   --home-hero-intro-padding-bottom: clamp(3.25rem, 7vw, 5.5rem);
   --home-hero-intro-border-width: 1px;
-  --home-hero-cta-font-size: 0.875rem;
-  --home-hero-cta-letter-spacing: 0.06em;
-  --home-hero-cta-border-width: 1px;
   --home-work-grid-gap: 0.75rem;
   --home-work-grid-row-min: 4.5rem;
   --home-work-grid-max-width: 72rem;
@@ -384,7 +379,7 @@ hr {
   max-width: var(--measure-lead);
 }
 
-.content-flow :where(ul, ol):not(.article-list):not(.bio-timeline):not(.home-work-grid):not(.site-nav-list):not(.site-footer__nav):not(.post-nav-list):not(.work-index__list):not(.labs-index__list):not(.home-testimonials__row) {
+.content-flow :where(ul, ol):not(:is(.article-list, .bio-timeline, .home-work-grid, .site-nav-list, .site-footer__nav, .post-nav-list, .work-index__list, .labs-index__list, .home-testimonials__row)) {
   max-width: var(--measure-lead);
 }
 
@@ -473,15 +468,15 @@ hr {
   line-height: inherit;
 }
 
-.content-flow :where(ul, ol):not(.article-list):not(.bio-timeline):not(.home-work-grid):not(.site-nav-list):not(.site-footer__nav):not(.post-nav-list):not(.labs-index__list):not(.home-testimonials__row) li::marker {
+.content-flow :where(ul, ol):not(:is(.article-list, .bio-timeline, .home-work-grid, .site-nav-list, .site-footer__nav, .post-nav-list, .work-index__list, .labs-index__list, .home-testimonials__row)) li::marker {
   color: var(--color-highlight);
 }
 
-.content-flow :where(ul, ol):not(.article-list):not(.bio-timeline):not(.home-work-grid):not(.site-nav-list):not(.site-footer__nav):not(.post-nav-list):not(.labs-index__list):not(.home-testimonials__row) > li {
+.content-flow :where(ul, ol):not(:is(.article-list, .bio-timeline, .home-work-grid, .site-nav-list, .site-footer__nav, .post-nav-list, .work-index__list, .labs-index__list, .home-testimonials__row)) > li {
   margin-bottom: 0.5rem;
 }
 
-.content-flow :where(ul, ol):not(.article-list):not(.bio-timeline):not(.home-work-grid):not(.site-nav-list):not(.site-footer__nav):not(.post-nav-list):not(.labs-index__list):not(.home-testimonials__row) > li:last-child {
+.content-flow :where(ul, ol):not(:is(.article-list, .bio-timeline, .home-work-grid, .site-nav-list, .site-footer__nav, .post-nav-list, .work-index__list, .labs-index__list, .home-testimonials__row)) > li:last-child {
   margin-bottom: 0;
 }
 
@@ -3603,6 +3598,342 @@ hr {
   margin-bottom: 2rem;
 }
 
+/*
+ * How I Think diagrams (think-process, think-spectrum, think-doors partials).
+ * Schematic notebook: tinted panel, monochrome. Box frames, axis arrows, and
+ * dashed rules are single thin SVG strokes with slightly imperfect paths
+ * (marker/pencil, no turbulence filter) — static, no animation.
+ * Body type: Architects Daughter (diagrams-only exception). Figure title +
+ * summary stay system mono. --wide figures break out to the right of the
+ * left-aligned reading column.
+ */
+.think-figure {
+  --think-font: "Architects Daughter", cursive;
+  --think-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --think-gap: 0.75rem;
+  --think-panel: color-mix(in srgb, var(--color-site-fg) 4%, var(--color-site-bg));
+  --think-line: color-mix(in srgb, var(--color-site-fg) 26%, var(--color-site-bg));
+  --think-dash: color-mix(in srgb, var(--color-site-fg) 18%, var(--color-site-bg));
+  --think-faint: color-mix(in srgb, var(--color-site-fg) 14%, var(--color-site-bg));
+  --think-ink: var(--color-site-fg);
+  --think-muted: color-mix(in srgb, var(--color-site-fg) 62%, var(--color-site-bg));
+  --think-quiet: color-mix(in srgb, var(--color-site-fg) 62%, var(--color-site-bg)); /* match --color-site-fg-muted AA floor */
+  margin: 2.5rem 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--think-panel);
+  font-family: var(--think-font);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--think-muted);
+  overflow: visible;
+}
+
+/* Wide figures span the full layout width (right edge lines up with the nav). */
+.content-flow:has(.think-figure--wide) {
+  container-type: inline-size;
+}
+
+.think-figure--wide {
+  width: 100cqi;
+  max-width: none;
+}
+
+/* !important: the site-wide .content-flow list rule chains ten :not() classes (0,11,0) */
+.content-flow .think-figure :is(ul, ol) {
+  max-width: none !important;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-flow .think-figure li {
+  margin: 0 !important;
+}
+
+.content-flow .think-figure p {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+}
+
+.think-figure__kicker,
+.think-figure__axis,
+.think-process__lane {
+  font-size: 0.9375rem; /* 15px */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--think-quiet);
+}
+
+.think-figure__title {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 400;
+  color: var(--think-ink);
+}
+
+/* Title + summary at the top of the panel — mono, not handwriting */
+.think-figure__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 43rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--think-font-mono);
+  font-size: 0.8125rem; /* 13px — original diagram mono size */
+  line-height: 1.45;
+}
+
+.think-figure__heading {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+  color: var(--think-ink);
+}
+
+.think-figure__axis {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.think-figure__axis > span:not(.think-figure__arrow) {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Hand-ink axis arrow: flex line + fixed head (avoids stretching the tip) */
+.think-figure__arrow {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 2rem;
+  gap: 0.125rem;
+  height: 0.75rem;
+  color: var(--think-line);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.think-figure__arrow-line {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 0.5rem;
+  overflow: visible;
+}
+
+.think-figure__arrow-head {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  overflow: visible;
+}
+
+/* Hand-ink box frame (think-frame.njk) — single thin marker stroke */
+.think-figure__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--think-line);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Shared box — frame SVG draws the border; padding keeps type clear of the stroke */
+.think-process__step,
+.think-spectrum__column,
+.think-doors__door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.125rem 1.25rem;
+  overflow: visible;
+}
+
+/* --- Process: two swim lanes, six steps --- */
+.think-process__grid {
+  display: grid;
+  /* 2.25rem lane: Architects Daughter at 0.9375rem needs more than 1.5rem */
+  grid-template-columns: 2.25rem repeat(6, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  column-gap: var(--think-gap);
+}
+
+.think-process__lane {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+}
+
+.think-process__lane--human {
+  grid-row: 1;
+}
+
+.think-process__lane--ai {
+  grid-row: 2;
+}
+
+/* Shared hand-ink dashed rule (think-dash-rule.njk) */
+.think-figure__dash {
+  display: block;
+  width: 100%;
+  height: 0.625rem;
+  color: var(--think-dash);
+  overflow: visible;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* Process lane: span the full figure (SVG needs an explicit width) */
+.think-process__lane .think-figure__dash {
+  position: absolute;
+  left: 2.5rem;
+  right: 0;
+  bottom: 0;
+  width: calc(100% - 2.5rem);
+  margin: 0;
+}
+
+/* Spectrum / doors: sit between title and examples */
+.think-spectrum__column > .think-figure__dash,
+.think-doors__door > .think-figure__dash {
+  margin-top: 0.625rem;
+  margin-bottom: 0.25rem;
+}
+
+.think-process__lane span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.content-flow .think-figure ol.think-process__steps {
+  grid-column: 2 / -1;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+
+.content-flow .think-figure li.think-process__step {
+  margin-block: var(--think-gap) !important;
+}
+
+.think-process__step:nth-child(1) { grid-column: 1; }
+.think-process__step:nth-child(2) { grid-column: 2; }
+.think-process__step:nth-child(3) { grid-column: 3; }
+.think-process__step:nth-child(4) { grid-column: 4; }
+.think-process__step:nth-child(5) { grid-column: 5; }
+.think-process__step:nth-child(6) { grid-column: 6; }
+
+.think-process__step--human {
+  grid-row: 1;
+}
+
+.think-process__step--ai {
+  grid-row: 2;
+}
+
+.think-process__step--shared {
+  grid-row: 1 / 3;
+  justify-content: center;
+  background: var(--think-panel); /* covers the dashed lane divider behind it */
+}
+
+.think-process__tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.think-process__fidelity {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  margin-top: 1rem !important;
+}
+
+/* Stack before six handwriting columns crush (was 56rem; overflow just above that) */
+@media (max-width: 72rem) {
+  .think-process__grid {
+    display: block;
+  }
+
+  .think-process__lane {
+    display: none;
+  }
+
+  .content-flow .think-figure ol.think-process__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .content-flow .think-figure li.think-process__step {
+    margin-block: 0 !important;
+  }
+
+  .think-process__tag {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .think-process__tag::before {
+    content: "/ ";
+  }
+}
+
+/* --- Spectrum: three columns by cost of a mistake --- */
+/* Matches process: step margin (--think-gap) + fidelity margin (1rem) */
+.think-spectrum__axis {
+  margin-top: calc(var(--think-gap) + 1rem) !important;
+}
+
+.content-flow .think-figure ol.think-spectrum__columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--think-gap);
+}
+
+.content-flow .think-figure ul.think-spectrum__examples,
+.content-flow .think-figure ul.think-doors__examples {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 48rem) {
+  .content-flow .think-figure ol.think-spectrum__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Doors: two-up --- */
+.content-flow .think-figure ul.think-doors__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--think-gap);
+}
+
+@media (max-width: 48rem) {
+  .content-flow .think-figure ul.think-doors__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
 /* --- 404 --- */
 .error-page {
   text-align: center;
@@ -4610,7 +4941,7 @@ hr {
 
 /* Default framed media: work-index hairline + 8px radius on each image / embed */
 .writing .work-gallery__item > img,
-.writing .work-gallery__item .work-gallery__media:not(.prototype-embed):not(.click-to-play):not(.work-gallery__media--email-collage) img,
+.writing .work-gallery__item .work-gallery__media:not(:is(.prototype-embed, .click-to-play, .work-gallery__media--email-collage)) img,
 .writing .work-gallery__item > .work-gallery__media.prototype-embed,
 .writing .work-gallery__item > .work-gallery__media.click-to-play {
   border: var(--border-width-hairline) solid var(--work-index-card-border);

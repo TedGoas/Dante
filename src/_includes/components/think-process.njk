@@ -1,0 +1,57 @@
+<figure class="think-figure think-figure--wide think-process">
+  <figcaption class="think-figure__caption">
+    <strong class="think-figure__heading">How I design</strong>
+    <span class="think-figure__summary">Low fidelity to figure out the problem, high fidelity to try and judge the details.</span>
+  </figcaption>
+  <div class="think-process__grid">
+    <div class="think-process__lane think-process__lane--human" aria-hidden="true">
+      <span>Me + team</span>
+      {% include "components/think-dash-rule.njk" %}
+    </div>
+    <div class="think-process__lane think-process__lane--ai" aria-hidden="true"><span>AI</span></div>
+    <ol class="think-process__steps">
+      <li class="think-process__step think-process__step--human">
+        {% include "components/think-frame.njk" %}
+        <span class="think-figure__kicker"><span aria-hidden="true">01</span> <span class="think-process__tag">Me + team</span></span>
+        <strong class="think-figure__title">Define</strong>
+        <span class="think-figure__body">Workflows, journeys, and system diagrams</span>
+      </li>
+      <li class="think-process__step think-process__step--ai">
+        {% include "components/think-frame.njk" %}
+        <span class="think-figure__kicker"><span aria-hidden="true">02</span> <span class="think-process__tag">AI</span></span>
+        <strong class="think-figure__title">Brainstorm</strong>
+        <span class="think-figure__body">Research and a few rough concepts</span>
+      </li>
+      <li class="think-process__step think-process__step--human">
+        {% include "components/think-frame.njk" %}
+        <span class="think-figure__kicker"><span aria-hidden="true">03</span> <span class="think-process__tag">Me</span></span>
+        <strong class="think-figure__title">Judge</strong>
+        <span class="think-figure__body">Pick what's good, add a few of my own</span>
+      </li>
+      <li class="think-process__step think-process__step--shared">
+        {% include "components/think-frame.njk" %}
+        <span class="think-figure__kicker"><span aria-hidden="true">04</span> <span class="think-process__tag">Me + AI</span></span>
+        <strong class="think-figure__title">Prototype</strong>
+        <span class="think-figure__body">In code in a browser with real data</span>
+      </li>
+      <li class="think-process__step think-process__step--human">
+        {% include "components/think-frame.njk" %}
+        <span class="think-figure__kicker"><span aria-hidden="true">05</span> <span class="think-process__tag">Me</span></span>
+        <strong class="think-figure__title">Refine</strong>
+        <span class="think-figure__body">Figma for UI tweaks and documentation</span>
+      </li>
+      <li class="think-process__step think-process__step--human">
+        {% include "components/think-frame.njk" %}
+        <span class="think-figure__kicker"><span aria-hidden="true">06</span> <span class="think-process__tag">Me + team</span></span>
+        <strong class="think-figure__title">Ship</strong>
+        <span class="think-figure__body">Implementation alongside engineers and QA</span>
+      </li>
+    </ol>
+    <p class="think-figure__axis think-process__fidelity">
+      <span>Low fidelity</span>
+      {% include "components/think-arrow.njk" %}
+      <span class="visually-hidden">to</span>
+      <span>High fidelity</span>
+    </p>
+  </div>
+</figure>

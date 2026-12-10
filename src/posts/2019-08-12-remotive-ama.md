@@ -76,7 +76,7 @@ When I joined Stack Overflow, the team didn’t have a codified onboarding proce
 >
 > Without much structure, it was easy to get lost in a sea of information. I often wasn’t sure exactly what I should have been doing those first few weeks and felt like I should be accomplishing more.
 
-<a href="/blog/stack-overflow-design">I wrote about it for anyone interested</a>.
+<a href="/blog/stack-overflow-design/">I wrote about it for anyone interested</a>.
 
 We now have an onboarding process that spans a new hire’s first month, broken out by week. Everyone now knows what’s expected from a new hire after their first week, after their second, and so on. A new hire can skip ahead if they want, but expectations are clear and what should be happening at any give point.
 
@@ -91,7 +91,7 @@ In order:
 
 ## What is your current office setup? Could you share it with us?
 
-<a href="/blog/my-remote-home-office">I wrote a blog post about just that</a>. TL;DR: I usually work from my home office, which looks like this:
+<a href="/blog/my-remote-home-office/">I wrote a blog post about just that</a>. TL;DR: I usually work from my home office, which looks like this:
 
 <figure>
     <img src="/assets/img/remotive/desk.jpg" alt="My home office." width="500" height="250">

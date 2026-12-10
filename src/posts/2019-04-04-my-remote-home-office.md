@@ -29,7 +29,7 @@ My office is located right off the front door and near the kitchen. I was initia
     <figcaption>My standing desk, laptop, and monitors.</figcaption>
 </figure>
 
-I have a standing desk, chair, and upright mouse which helps with [my RSI](/blog/rsi) and health in general. I change my standing vs. sitting position every hour or two throughout the day. The rest is fairly basic: A MacBook Pro with a couple external monitors and backup hard drive.
+I have a standing desk, chair, and upright mouse which helps with [my RSI](/blog/rsi/) and health in general. I change my standing vs. sitting position every hour or two throughout the day. The rest is fairly basic: A MacBook Pro with a couple external monitors and backup hard drive.
 
 _Protip:_ When everyone’s home and streaming Netflix and whatnot, my internet speed sometimes starts to lag. Video calls are a big part of my day and Fiber isn’t available in my area, so when WiFi isn’t fast enough I plug in an ethernet cable using [this dongle](https://www.apple.com/shop/product/MD463LL/A/thunderbolt-to-gigabit-ethernet-adapter).
 

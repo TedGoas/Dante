@@ -56,7 +56,7 @@ Thoughtful PRs are welcome, but if it's your first PR here, say hi in the descri
 - Preserve performance defaults (lazy loading for below-the-fold images and no new dependencies by default).
 
 ### Interactive Figure Visuals
-- Implemented via iframe embed of pre-built prototype bundles committed under [`src/work/img/{case}/prototypes/`](src/work/img/). See [AGENTS.md](AGENTS.md) (*Work gallery: interactive prototypes*).
+- Implemented via iframe embed of pre-built prototype bundles committed under [`src/work/img/{case}/prototypes/`](src/work/img/). See the [prototype-embed skill](.agents/skills/prototype-embed/SKILL.md).
 
 ## Build Output
 The site builds to the `dist/` directory, which is configured for deployment on Netlify.

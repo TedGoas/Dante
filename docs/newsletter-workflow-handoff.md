@@ -7,7 +7,7 @@
 **Owner:** Ted Goas  
 **Status:** Plumbing and rules are done. No real newsletter design, shell design, or issue #48 content yet. Sample issue `999` was verified locally and **deleted** before the scaffolding commit.
 
-Read this file first when continuing newsletter work on another machine or in a new agent session. Also read [AGENTS.md](../AGENTS.md) (*Newsletter (HTML email workflow)*), [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md), and the three skills under [`.cursor/skills/`](../.cursor/skills/).
+Read this file first when continuing newsletter work on another machine or in a new agent session. Also read [AGENTS.md](../AGENTS.md) (*Newsletter*) and [`.agents/skills/newsletter-start/reference.md`](../.agents/skills/newsletter-start/reference.md), [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md), and the three skills under [`.agents/skills/`](../.agents/skills/).
 
 ---
 
@@ -65,10 +65,10 @@ Required merge tags (literal, case-sensitive):
 
 ### Skills and docs
 
-- `/newsletter-start` — `.cursor/skills/newsletter-start/SKILL.md` (first run: **ask Ted to confirm starting number; believed 48**)
-- `/newsletter-build` — `.cursor/skills/newsletter-build/SKILL.md`
-- `/newsletter-review` — `.cursor/skills/newsletter-review/SKILL.md`
-- Workflow section in `AGENTS.md` (*Newsletter (HTML email workflow)*)
+- `/newsletter-start` — `.agents/skills/newsletter-start/SKILL.md` (first run: **ask Ted to confirm starting number; believed 48**)
+- `/newsletter-build` — `.agents/skills/newsletter-build/SKILL.md`
+- `/newsletter-review` — `.agents/skills/newsletter-review/SKILL.md`
+- Workflow section in `AGENTS.md` (*Newsletter*) and [`.agents/skills/newsletter-start/reference.md`](../.agents/skills/newsletter-start/reference.md)
 
 ### Decisions already locked
 

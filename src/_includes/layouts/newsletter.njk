@@ -8,7 +8,7 @@
 {% from "newsletter/shell.njk" import shell %}
 
 {% block headExtras %}
-  <link rel="stylesheet" href="/assets/css/newsletter.css">
+  <link rel="stylesheet" href="{{ '/assets/css/newsletter.css' | assetUrl }}">
   {% include "newsletter/email-styles.njk" %}
 {% endblock %}
 
