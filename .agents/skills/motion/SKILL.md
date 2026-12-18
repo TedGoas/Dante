@@ -26,8 +26,11 @@ Homepage host: [`src/assets/js/home-work-thumb.js`](../../../src/assets/js/home-
 **Reference bundles (motion already at this bar):**  
 [`analyticsgpt-thumb`](../../../src/work/img/dialpad-team/prototypes/analyticsgpt-thumb/) · [`visits-chart`](../../../src/work/img/canfield/prototypes/visits-chart/) · [`overview-thumb`](../../../src/work/img/stackoverflow/prototypes/overview-thumb/)
 
-Existing thumb CSS may still use the older ease-out curve. New motion uses the
-tokens below. Retokening live CSS is a separate visual pass.
+Live curves predate this skill: thumbs use `cubic-bezier(0.33, 1, 0.68, 1)` /
+JS `easeOutCubic`; site chrome (nav, card fan) uses
+`cubic-bezier(0.22, 1, 0.36, 1)`. New motion uses the curves below. Don't mix
+an old and new curve in one composition — when extending existing chrome,
+match its curve. Retokening live CSS is a separate visual pass.
 
 ## When to use
 
@@ -39,15 +42,18 @@ tokens below. Retokening live CSS is a separate visual pass.
 
 Run these in order. If the motion fails the gate, write no animation.
 
-1. **Frequency gate**
-   - **100+/day or keyboard** (shortcuts, command-style jumps, arrow-key
-     selection): **no animation. Ever.**
-   - **Tens/day** (hover, list paths, frequent toggles): near-imperceptible
-     only — opacity or color at ~0–100ms, or nothing.
+1. **Frequency gate** — Tier by how often the viewer sees *this motion*, not
+   by input type.
+   - **100+/day or keyboard-driven navigation** (shortcuts, command-style
+     jumps, arrow-key selection): **no animation. Ever.**
+   - **Tens/day** (link/button hover states, list paths, frequent toggles):
+     near-imperceptible only — opacity or color at ~0–100ms, or nothing.
    - **Occasional** site chrome (nav, markers, tips, small UI): standard
      animation.
    - **Rare / first-time / storytelling** thumbs and demos: the delight and
-     explanation budget lives here.
+     explanation budget lives here. A thumb that plays on hover, tap, or
+     keyboard focus is still this tier — the trigger is frequent, the story
+     isn't.
 2. **Purpose first** — Name one purpose before building: **feedback**,
    **spatial consistency**, **state indication**, **preventing a jarring
    change**, **explanation**, or **delight**. Delight only at the rare tier.
@@ -61,7 +67,7 @@ Run these in order. If the motion fails the gate, write no animation.
 | Element | Duration |
 |---------|----------|
 | Press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
+| Tooltips, small popovers | 120–200ms |
 | Dropdowns, selects | 150–250ms |
 | Storytelling thumbs / demos | Can be longer |
 
@@ -69,7 +75,8 @@ Run these in order. If the motion fails the gate, write no animation.
 
 1. **Soft swaps** — Never hard-cut finished → empty in one paint. Fade/scale
    out (~140–180ms), settle, then build. Keep elements mounted through exit
-   when a transition is visible. Exit along the same path as enter. Exits can
+   when a transition is visible. Chrome and popovers exit along the same path
+   as enter (stories don't — see Choreograph 2). Exits can
    be a bit faster than enters, and they happen together — no reverse stagger.
 2. **Stage before content** — Storytelling thumbs: short chrome/card enter
    (opacity + small `translateY` / `scale`), then the chart or demo motion.
@@ -80,8 +87,10 @@ Run these in order. If the motion fails the gate, write no animation.
    Otherwise avoid layout (`width`, `height`, `top`/`left`, `margin`). Prefer
    `translateY(100%)` over hardcoded pixel travel when the element’s own size
    is the distance. Never `transition: all` — name the properties.
-4. **Curves** — Never ease-in on UI. Built-in CSS easings are often too soft.
-   Default tokens for **new** motion:
+4. **Curves** — Never ease-in on UI. Built-in CSS easings are often too soft
+   for movement. Default tokens for **new** motion (defined in
+   [`themes/tokens-base.css`](../../../themes/tokens-base.css); iframe
+   bundles don't inherit them, so copy the values into the bundle's `:root`):
 
    ```css
    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -89,14 +98,15 @@ Run these in order. If the motion fails the gate, write no animation.
    ```
 
    Enter/exit: `--ease-out`. Movement already on screen: `--ease-in-out`.
-   Hover/color: `ease`. Constant motion (progress, marquee): `linear`. Keep
-   one family per composition. In JS, sample the same cubic-bezier rather than
-   a weaker built-in ease.
+   Hover/color: plain `ease` (deliberate exception — color has no travel).
+   Constant motion (progress, marquee): `linear`. Keep one family per
+   composition. In JS, pass the same `cubic-bezier()` string to WAAPI; for RAF
+   loops use a close polynomial (`1 - (1 - t) ** 5` ≈ strong ease-out). Don't
+   ship a bezier solver in a bundle.
 5. **Enter from scale ≥ ~0.9** — Don’t animate from `scale(0)`; ~0.93–0.97
    feels natural. Press feedback on site chrome: `:active` `scale(0.97)` with
    ~160ms `--ease-out` when it fits (not required inside every product-mock
-   iframe). Asymmetric timing: slow while the person is deciding, snappy when
-   the system responds.
+   iframe).
 6. **Origin-aware** — Popovers/menus/tips scale from the trigger
    (`transform-origin` toward the opener), not default center. Modals stay
    centered.
@@ -111,15 +121,18 @@ Run these in order. If the motion fails the gate, write no animation.
 9. **Blur last resort** — `filter: blur(2px)` on a crossfade only when opacity
    alone still feels harsh. Keep animated blur under 20px. Never as default
    decoration.
-10. **Interruptible** — Rapidly toggled chrome and hover play/reset use CSS
-    transitions, not keyframes. Transitions retarget from the current value;
-    keyframes restart from zero. Prefer CSS for predetermined motion. Use
-    WAAPI (`element.animate()`) when JS needs control without a library.
+10. **Interruptible** — Toggleable state (chrome open/close, hover play/reset)
+    uses CSS transitions, not keyframes. Transitions retarget from the current
+    value; keyframes restart from zero. Looping indicators (caret blink,
+    typing dots, spinners) may use `@keyframes`. Prefer CSS for
+    predetermined motion. Use WAAPI (`element.animate()`) when JS needs
+    control without a library.
     Never make the viewer wait for motion: state changes on the action.
     Mid-flight hover-out or reset must not jump, restart, or stick.
-11. **Hover gating** — Gate hover motion with
+11. **Hover gating** — Gate CSS `:hover` motion on site chrome with
     `@media (hover: hover) and (pointer: fine)`. Touch fires false hovers on
-    tap.
+    tap. Not for thumb play triggers: hosts start on `pointerenter` /
+    `focusin` so "Tap me!" works on touch — don't gate those.
 
 ## Choreograph
 
@@ -132,8 +145,9 @@ Run these in order. If the motion fails the gate, write no animation.
    → rebuild, not reverse rewind).
 3. **Beats with a payoff** — Demos: about 3–5 beats max; cut motion that doesn’t
    clarify. Overlap related responses; stagger demo groups ~40–80ms in reading
-   order. Occasional group entrances: 30–80ms, non-uniform, never blocking
-   clicks. No stagger on high-frequency or keyboard UI.
+   order. Occasional group entrances: 30–80ms per item, capped so the last
+   item starts within ~300ms; never blocking clicks. No stagger on
+   high-frequency or keyboard UI.
 4. **Change only what changed** — Prefer updating the digits or state that
    changed; avoid full-string thrash when cheap. Reserve width for counting
    metrics so siblings don’t slide.
@@ -155,10 +169,12 @@ reduced-motion — not a full play sequence.
 2. **Reduced motion** — Thumbs and demos: `prefers-reduced-motion: reduce` →
    jump to the calm resting/final frame; kill typewriter, fades, draws, and
    new transitions in CSS `@media`. Host may skip play entirely (homepage
-   thumbs already do). Site chrome: prefer gentler opacity/color over
-   movement. Do not change the sitewide `0.01ms` kill switch in
-   [`src/assets/css/styles.css`](../../../src/assets/css/styles.css) unless
-   Ted asks.
+   thumbs already do). Iframe bundles are separate documents — they need
+   their own `@media` block. Site chrome is already handled: the sitewide
+   `0.01ms` kill switch in
+   [`src/assets/css/styles.css`](../../../src/assets/css/styles.css) flattens
+   every transition, so no gentler fallback is possible or needed. Don't
+   change it unless Ted asks.
 3. **Resting frame = final** — First paint, poster, and reset target match the
    hold state (no blank flash, no layout jump). The still must tell the story
    alone.
@@ -190,7 +206,7 @@ Do not mix message types across hosts.
 - Add npm motion libraries (`motion`, GSAP, Framer, Stageshow kit, etc.) without asking
 - Import Stageshow React/`film.mjs`/faux cursors as a default for Dante thumbs
 - Use marketing “hero loop 10–16s” as a homepage rule — play once on hover, hold
-- Animate layout properties or use `!important` to force transitions
+- Animate layout properties (except Craft 3's `clip-path` / accordion `height`) or use `!important` to force transitions
 - Use `transition: all`
 - Ease-in for enter/exit, or animate from `scale(0)`
 - Delay keyboard selection or high-frequency hover with motion
