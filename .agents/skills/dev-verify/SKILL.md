@@ -28,6 +28,20 @@ description: >-
 - With a browser tool: load the URL, check the element (computed style or screenshot) at desktop and ~390px width, and read the console for errors.
 - Without one: `curl -s http://localhost:8080/path/ | grep <expected-markup>` for markup; say you couldn't check visuals.
 
+### On a phone
+
+DevTools device mode doesn't reproduce sticky hover after a tap, the tap
+highlight flash, URL-bar effects on `vh`, iOS zoom on inputs under 16px, safe
+areas, or the software keyboard. For touch or mobile fixes:
+
+- `npm start` already listens on all interfaces. Open
+  `http://<mac-LAN-IP>:8080/path/` on the phone (`ipconfig getifaddr en0`
+  gives the IP).
+- Inspect: iOS → Safari › Develop › the device; Android → `chrome://inspect`.
+- Can't get to a phone? Say which parts you verified from code or emulation
+  and which still need Ted to check on a real device. Don't call a touch fix
+  "verified" from emulation.
+
 ## 4. "I still see…"
 
 Stop design tweaks. Rule out delivery in this order: wrong file or selector → selector overridden (specificity, later rule) → wrong page/URL → server dead or on another port → wrong branch → local vs Netlify (production minifies HTML; see AGENTS.md). Only after all of that is ruled out, suggest a hard refresh.

@@ -42,6 +42,13 @@ match its curve. Retokening live CSS is a separate visual pass.
 
 Run these in order. If the motion fails the gate, write no animation.
 
+**Subtraction pass** — when Ted says something "feels slow" or
+over-animated, run each *existing* animation through these gates and only
+remove or reduce. Don't retune curves or durations in the same pass. Before
+deleting, check what depends on the animation (`transitionend` /
+`animationend` listeners, an element that starts at `opacity: 0`, unmount
+timers), or the removal leaves something invisible or stuck.
+
 1. **Frequency gate** — Tier by how often the viewer sees *this motion*, not
    by input type.
    - **100+/day or keyboard-driven navigation** (shortcuts, command-style
@@ -133,6 +140,10 @@ Run these in order. If the motion fails the gate, write no animation.
     `@media (hover: hover) and (pointer: fine)`. Touch fires false hovers on
     tap. Not for thumb play triggers: hosts start on `pointerenter` /
     `focusin` so "Tap me!" works on touch — don't gate those.
+    Touch still needs press feedback: put it on `:active` (works for every
+    input), and use `pointerdown`, not `click`, if JS drives it. Set
+    `-webkit-tap-highlight-color: transparent` only on elements whose own
+    `:active` state replaces the browser flash.
 
 ## Choreograph
 
@@ -197,9 +208,24 @@ Do not mix message types across hosts.
 - No vertical jump or hard blank flash on play
 - Soft exit → stage → build → tips (or calm chrome-only fade)
 - Leave/reset mid-sequence: no stuck classes or dual views; interrupt from the current frame
+- Interrupt protocol (slow it in DevTools › Animations first, then full speed):
+  - Reverse at ~30% and ~70% (close while opening, open while closing): no jump to the end state first
+  - Toggle 5× in 1s: ends in the state of the last action, no restart from zero
+  - Escape mid-close: it closes, and focus returns to the trigger
+  - Click the page behind a closing overlay: the click goes through (`pointer-events: none` as soon as closing starts)
+  - Never fix a jump by disabling the trigger or queueing clicks until the animation ends
 - Tips only after ready; parked hover still tips when unlocked; tip groups instant after first
 - `prefers-reduced-motion`: final/resting frame only
 - Verify **source** files (not `dist/`); give the exact local URL
+
+### Review output
+
+When asked to review motion (not build it), report one row per finding with
+exact values, then end with **Approve** or **Block**:
+
+| Where | Before | After | Why |
+|-------|--------|-------|-----|
+| `styles.css:NN` `.site-nav` | `transition: all 400ms ease-in` | `transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out)` | Named properties; enter uses ease-out, under 300ms for chrome |
 
 ## Don't
 
