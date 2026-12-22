@@ -103,6 +103,11 @@
   --link-chrome-underline-offset: 2px;
   --link-emphasis-border-width: 4px;
   --shadow-work-gallery-stack: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.28);
+
+  /* --- Motion curves (new motion; see .agents/skills/motion) --- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
   /* Sidebar card fan: rest deck + hover/tap spread (Dialpad cutting-room-floor) */
   --work-gallery-card-fan-duration: 0.4s;
   --work-gallery-card-fan-stagger: 0.08s;
