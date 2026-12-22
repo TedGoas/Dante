@@ -1,0 +1,129 @@
+{#
+  Shared <head> internals for both newsletter outputs (web page and
+  email file). Based on Cerberus Fluid
+  (https://github.com/emailmonday/Cerberus): client resets, Outlook
+  (mso) settings, and font fallbacks. Each layout wraps this in its
+  own <head> and adds what only it needs.
+
+  Typography, two roles mirroring the site:
+  - Display (site: Redaction) → Georgia. Give Georgia elements
+    class="serif" so the Outlook fallback below keeps them serif.
+  - Everything else (site: Geist) → system sans stack.
+  Outlook on Windows ignores the system stack and falls back to Times;
+  the mso-only block forces Arial instead.
+
+  Light only (`color-scheme: light`), like the site.
+#}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{{ title }}</title>
+  <!--[if gte mso 9]>
+  <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+  </xml>
+  <![endif]-->
+  <!--[if mso]>
+  <style>
+    * { font-family: Arial, sans-serif !important; }
+    .serif { font-family: Georgia, serif !important; }
+  </style>
+  <![endif]-->
+  <style>
+    /* Cerberus resets */
+    :root {
+      color-scheme: light;
+      supported-color-schemes: light;
+    }
+    html,
+    body {
+      margin: 0 auto !important;
+      padding: 0 !important;
+      height: 100% !important;
+      width: 100% !important;
+    }
+    * {
+      -ms-text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+    div[style*="margin: 16px 0"] {
+      margin: 0 !important;
+    }
+    #MessageViewBody,
+    #MessageWebViewDiv {
+      width: 100% !important;
+    }
+    table,
+    td {
+      mso-table-lspace: 0pt !important;
+      mso-table-rspace: 0pt !important;
+    }
+    table {
+      border-spacing: 0 !important;
+      border-collapse: collapse !important;
+      table-layout: fixed !important;
+      margin: 0 auto !important;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+    }
+    a[x-apple-data-detectors],
+    .unstyle-auto-detected-links a,
+    .aBn {
+      border-bottom: 0 !important;
+      cursor: default !important;
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+    .im {
+      color: inherit !important;
+    }
+    .a6S {
+      display: none !important;
+      opacity: 0.01 !important;
+    }
+    img.g-img + div {
+      display: none !important;
+    }
+    @media only screen and (min-device-width: 320px) and (max-device-width: 374px) {
+      u ~ div .email-container {
+        min-width: 320px !important;
+      }
+    }
+    @media only screen and (min-device-width: 375px) and (max-device-width: 413px) {
+      u ~ div .email-container {
+        min-width: 375px !important;
+      }
+    }
+    @media only screen and (min-device-width: 414px) {
+      u ~ div .email-container {
+        min-width: 414px !important;
+      }
+    }
+  </style>
+  <style>
+    /* Progressive enhancements (clients that support <style>). */
+    .newsletter a:hover {
+      text-decoration-thickness: 2px !important;
+    }
+    @media screen and (max-width: 600px) {
+      .newsletter .pad {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+      .newsletter .title {
+        font-size: 28px !important;
+      }
+    }
+  </style>
