@@ -88,6 +88,9 @@
   --space-table-cell-y: 0.6rem;
   --space-table-cell-x: 0.75rem;
 
+  /* --- Prose figures --- */
+  --prose-figure-narrow-max-width: 28rem;
+
   /* --- Page titles (blog, newsletter, how I think, etc.) --- */
   --space-page-title-gap: clamp(1.5rem, 4vw, 2.5rem);
 

@@ -98,11 +98,6 @@ I assumed I’d be competing against equally talented designers, and figured dom
 
 ### Automating the search
 
-<figure class="max-w-full">
-	<img src="/assets/img/layoff-job-search/notion-interview-tracker.webp" alt="A Notion database titled Interviews listing companies and positions, with Gusto’s page open showing the hiring manager, status, and a timeline of interview rounds." width="1600" height="1088" loading="lazy">
-	<figcaption>Every company is a page in Notion, along with each round of interviews.</figcaption>
-</figure>
-
 Like many others, I automated my job search. I set up a Claude automation that ran first thing every morning and saved new roles to a Notion database. Over time I tweaked it and ended up with several agents targeting different types of roles:
 
 - Design director roles
@@ -124,11 +119,11 @@ I also applied to some jobs directly on LinkedIn. Three of them turned into inte
 
 ### Recruiters
 
-Recruiters were the biggest surprise. I connected with five or six of them, but most went dark quickly or never responded at all. That included a couple I’d worked with in the last 12 months. Between the end of the year and all the recent tech layoffs, I sensed recruiters had a lot more candidates than open roles.
+Recruiters were the biggest surprise. I reached out to five or six of them, but most went dark quickly or never responded at all. That included a couple I’d worked with in the last 12 months. Between the end of the year and all the recent tech layoffs, I sensed recruiters had a lot more candidates than open roles.
 
 Still, I was surprised how little luck I had here.
 
-Ironically, the only recruiter I successfully connected with led me to the role I ended up accepting. So that’s why I said *most, but not all* recruiters didn’t help.
+Ironically, the only recruiter I successfully connected with led me to the role I ended up accepting. So that’s the one exception.
 
 Recruiters who reached out to *me* were a different story. Four companies came to me that way, though three were hybrid roles in NYC that didn’t make it past the first interview.
 
@@ -138,14 +133,14 @@ When I found a job I liked, I used AI to tailor my application.
 
 I designed my resume and cover letter in Figma. I pay for both Claude and Figma, so I connected the two with Figma’s MCP, built a Claude skill for tailoring my resume and cover letter, and had Claude create a new artboard for each role.
 
-<figure class="max-w-full">
+<figure>
 	<img src="/assets/img/layoff-job-search/figma-resume.webp" alt="A Figma file named Resume / Cover Letter with dozens of small resume and cover letter artboards, each labeled with a company name." width="1600" height="619" loading="lazy">
 	<figcaption>One resume and cover letter per role.</figcaption>
 </figure>
 
 Claude already knows how I write: my voice, my tone, and the words I use and avoid. I’d paste in the job post, and the skill would work in a few keywords and play up the most relevant parts of my experience. After learning what kind of roles I was after, it’d even gut-check my decision to apply in the first place.
 
-<figure class="max-w-full">
+<figure>
 	<img src="/assets/img/layoff-job-search/claude-tailor-application.webp" alt="A Claude chat where I paste a job post and ask “This one worth it?” Claude replies that it’s one of the closest matches yet, then lists why it fits and what to watch." width="1600" height="974" loading="lazy">
 	<figcaption>We discussed each role before applying.</figcaption>
 </figure>
@@ -189,7 +184,7 @@ It’s important to spend enough time on this sorta thing (the audience needs to
 After a bit of trial and error, my 30-minute case study was proportioned roughly like this:
 
 - **2 min:** About me and my background
-- **2 min:** Problem space and background
+- **2 min:** Problem space and context
 - **1 min:** Preview of final designs
 - **12 min:** Early sketches, diagrams, rough prototypes
 - **8 min:** Final designs
@@ -218,11 +213,18 @@ I transcribed most interviews with [Granola](https://www.granola.ai/). After eac
 - How should I prepare for the next round?
 - How did this one compare to the interview last week?
 
+This is where keeping every company in one Claude project paid off. Claude could compare interviews across companies and spot patterns I’d miss on my own.
+
+<figure>
+	<img src="/assets/img/layoff-job-search/notion-interview-tracker.webp" alt="A Notion database titled Interviews listing companies and positions, with Gusto’s page open showing the hiring manager, status, and a timeline of interview rounds." width="1600" height="1088" loading="lazy">
+	<figcaption>Every company is a page in Notion, along with each round of interviews.</figcaption>
+</figure>
+
 I trained Claude to be critical and not tell me what I wanted to hear. Gradually, I got better. My stories got tighter, I stopped repeating the same mistakes, and I went deeper where it mattered most.
 
 For example, during my first case study presentation with Loancrate, my interviewer asked how I knew customers trusted their AI agents, but I ran out of time before properly answering. Claude flagged it in the debrief, so I made sure to cover it in the panel three days later. I ended up passing the interview.
 
-Hiring managers can also become an ally during the process. After each step in the Gusto interview loop, I got feedback from the hiring team on what went well and how to prepare for the next stage. My interviewer flagged that my first case study presentation was a little light on metrics. So I improved my results slide and passed the next round.
+Hiring managers can also become allies during the process. After each step in the Gusto interview loop, I got feedback from the hiring team on what went well and how to prepare for the next stage. My interviewer flagged that my first case study presentation was a little light on metrics. So I improved my results slide and passed the next round.
 
 ## Staying sane
 
@@ -236,8 +238,8 @@ I joined [Never Search Alone](https://www.neversearchalone.org/), a free support
 
 I also left the house a lot more, working from coffee shops and libraries. I’m a homebody and have my home office set up just the way I like it. Even though I’ve worked remotely for over 10 years, I rarely leave the house during the workday. Even for lunch. My dog was definitely confused 🤣
 
-<figure class="max-w-xl">
-	<img src="/assets/img/layoff-job-search/koko.jpg" alt="My gray and white dog, standing on the hardwood floor and staring straight at the camera." width="1600" height="1600" loading="lazy">
+<figure class="prose-figure--narrow">
+	<img src="/assets/img/layoff-job-search/koko.webp" alt="My gray and white dog, standing on the hardwood floor and staring straight at the camera." width="1600" height="1500" loading="lazy">
 	<figcaption>“Where the hell do you think you’re going?”</figcaption>
 </figure>
 
@@ -277,7 +279,7 @@ Each full interview process was anywhere from four to six stages. Most weeks wer
 
 I ended up getting good offers from three companies on the same day. After a lot of deliberation, I accepted Loancrate’s offer for a Senior Product Designer role. I’m happy to be stepping back into an individual contributor role and learning a new industry.
 
-Loancrate was one of seven companies I interviewed with in an industry I didn’t know. Two of my three offers came from industries I hadn’t worked in. But as both sides picked up on quickly, there were a lot of parallels between what I’d been working on at Dialpad and what the company was digging into. So while applying to companies in a familiar space got me interviews, my two best leads ended up coming from brand-new industries.
+Loancrate was one of seven companies I interviewed with in an industry I didn’t know. Two of my three offers came from industries I hadn’t worked in. But as both sides quickly picked up on, there were a lot of parallels between what I’d been working on at Dialpad and what the company was digging into. So while applying to companies in a familiar space got me interviews, my two best leads ended up coming from brand-new industries.
 
 ## Conclusion
 
@@ -289,7 +291,7 @@ The two weeks after my layoff were some of the worst of my adult life. I won’t
 
 I knew things would be OK long term, but that didn’t make the short term feel any better.
 
-After being in arguably the worst job market of my career, I can say the jobs are out there. I found one in seven weeks, at the end of the year (in the middle of two major US holidays), while switching industries.
+After being in arguably the worst job market of my career, I can say the jobs are out there. I found one in seven weeks, at the end of the year (between two major US holidays), while switching industries.
 
 So hang in there. And go message someone you haven’t talked to in two years. I’m sure they’d love to help.
 

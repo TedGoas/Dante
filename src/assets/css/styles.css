@@ -2814,15 +2814,15 @@ hr {
   margin-top: 0;
 }
 
-.post .post-body :where(p, ul, ol, blockquote, pre, figure) + :where(h2),
-.work-body.writing :where(p, ul, ol, blockquote, pre, figure) + :where(h2),
-.content-flow > .reading :where(p, ul, ol, blockquote, pre, figure) + :where(h2) {
+.post .post-body :where(p, ul, ol, blockquote, pre, figure, .data-table) + :where(h2),
+.work-body.writing :where(p, ul, ol, blockquote, pre, figure, .data-table) + :where(h2),
+.content-flow > .reading :where(p, ul, ol, blockquote, pre, figure, .data-table) + :where(h2) {
   margin-top: var(--post-section-gap-top);
 }
 
-.post .post-body :where(p, ul, ol, blockquote, pre, figure) + :where(h3),
-.work-body.writing :where(p, ul, ol, blockquote, pre, figure) + :where(h3),
-.content-flow > .reading :where(p, ul, ol, blockquote, pre, figure) + :where(h3) {
+.post .post-body :where(p, ul, ol, blockquote, pre, figure, .data-table) + :where(h3),
+.work-body.writing :where(p, ul, ol, blockquote, pre, figure, .data-table) + :where(h3),
+.content-flow > .reading :where(p, ul, ol, blockquote, pre, figure, .data-table) + :where(h3) {
   margin-top: 2.5rem;
 }
 
@@ -4002,6 +4002,14 @@ hr {
   margin: 1.5rem 0;
 }
 
+/* Narrow prose figure: photos and portrait-ish images that shouldn't fill the measure.
+   Element + class to outrank the prose flow rule's `max-width: none`. */
+.post-body figure.prose-figure--narrow,
+.writing figure.prose-figure--narrow,
+.reading figure.prose-figure--narrow {
+  max-width: var(--prose-figure-narrow-max-width);
+}
+
 .post-body > figure:has(> figcaption:not(.visually-hidden)),
 .writing > figure:has(> figcaption:not(.visually-hidden)):not(.work-gallery__item) {
   display: grid;
@@ -4043,7 +4051,10 @@ hr {
   outline-offset: 2px;
 }
 
-figure > .data-table {
+/* Beat the prose flow margin (.post .post-body :where(…)) so the caption sits close. */
+.post-body figure > .data-table,
+.writing figure > .data-table,
+.reading figure > .data-table {
   margin-bottom: 0;
 }
 
@@ -4084,7 +4095,7 @@ figure > .data-table {
   border-bottom: 1px solid var(--color-table-rule);
 }
 
-.data-table tbody tr:last-child td {
+.data-table :where(tbody, tfoot) tr:last-child td {
   border-bottom: 0;
 }
 

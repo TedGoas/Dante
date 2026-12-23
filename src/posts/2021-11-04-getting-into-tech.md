@@ -33,7 +33,7 @@ There are two main software tracks: Software Designer and Software Developer. De
  
 Designers and developers work closely together and there’s often overlap, so you can do a bit of both but you generally specialize in just one. Both design and development contains several specialities within them, but these two tracks can be roughly summarized:
 
-<div class="data-table" role="region" tabindex="0" aria-label="Design vs. development">
+<div class="data-table" data-table-label="Design vs. development">
 <table>
     <thead>
         <tr>
