@@ -1,18 +1,18 @@
 ---
-title: "Laid off to hired in seven weeks: what worked and what didn’t"
+title: "Laid off to hired in seven weeks"
 body_class: blog
 featured_image: ""
 image_caption:
-description: "I was unexpectedly laid off in October and accepted a new job seven weeks later. Here’s what actually helped (my network, storytelling, AI debriefs) and what didn’t."
+description: "I was unexpectedly laid off during one of the worst job markets of my career and accepted a new job shortly after. Here’s what actually helped, and what didn’t."
 ---
 
 On October 21, 2026, I was unexpectedly laid off from Dialpad.
 
 I’d started to see the writing on the wall, but I thought I had more time. And I figured even if layoffs came, I’d survive. Welp, I was wrong on both counts. Nobody is untouchable.
 
-I’m the main breadwinner for a family of four. My salary and my health insurance covered all of us. I got a little severance, but not much, and our health insurance would run out in a matter of days. Taking a few weeks off to rest and reset wasn’t an option. I needed a new job.
+I’m the main breadwinner for a family of four. My salary and health insurance covered all of us. I got a little severance, but not much, and our health insurance would run out in a matter of days. Taking a few weeks off to rest and reset wasn’t an option. I needed a new job.
 
-Seven weeks later, I accepted an offer as a product designer at [Loancrate](https://www.loancrate.com/), in an industry I’ve never worked in.
+Seven weeks later, I accepted an offer as a product designer at [Loancrate](https://www.loancrate.com/), whose industry I’ve never worked in.
 
 In summary, here’s what worked:
 
@@ -40,11 +40,11 @@ I’d also been redoing my resume and LinkedIn profile. Using Claude, I worked i
 
 ## The first few days after the layoff
 
-Some things have a short window, so I knocked them out right away.
+Some things have a short window, so I got on them straight away.
 
 ### Get what I need from Dialpad
 
-I got expenses reimbursed, downloaded my pay stubs, and got written proof of loss of health insurance (my wife needed this so she could sign up for her job’s health insurance outside of an open enrollment period). I moved on this fast because after a week or so, you’re not an employee anymore, and companies stop putting effort into you. Good luck getting a reply after that.
+I got my Dialpad expenses reimbursed, downloaded my pay stubs, and got written proof of loss of health insurance (my wife needed this so she could sign up for her job’s health insurance outside of an open enrollment period). I moved on this fast because after a week or so, you’re not an employee anymore, and companies stop putting effort into you. Good luck getting a reply after that.
 
 ### Sign up for unemployment
 
@@ -52,31 +52,31 @@ In the US, this varies by state, but I got this going as soon as I could. It add
 
 ### Sort out health insurance
 
-This was the scary one. My whole family was on my plan, and I had a couple of days to figure it out. We went with a local broker who found us a plan through [Get Covered NJ](https://www.nj.gov/getcoverednj/), New Jersey’s health insurance marketplace. That worked out a lot better than COBRA or anything else we could have gotten through my old employer. Marketplaces vary by state, so check what yours offers.
-
-## Reaching out to my network
-
-I messaged about 50 people. Coworkers I’d just said goodbye to, people from past jobs, friends from school, industry acquaintances I’d only met once or twice. Many I hadn’t talked to in years.
-
-It’s interesting to see who shows up. I thought it would be the people I was closest with, the people I worked with every day. Some of those responded, but just as many ghosted me. Then there were people I’d talked to maybe twice in the last two years who turned out to be my biggest champions.
-
-[Sherlaine Lau](https://www.linkedin.com/in/sherlainelau/) and I only worked together for a few months at Dialpad, but she really stuck her neck out for me at Genesys. Not only did she tell me about an open role at her company and refer me, she checked in every few days to see how the interview process was going and gave me any insight she could to help me succeed at each stage. Having her in my corner really helped.
-
-I tried not to overthink who to reach out to. I figured when things are rough, a lot of people would want to help, even ones I didn’t know that well. This turned out to be accurate.
-
-I contacted 49 people. Forty-three replied, and 9 of their referrals turned into interviews at 6 companies (plus 2 recruiter calls that went nowhere). And that’s not to mention all the people who just wanted to catch up and show their support (also very helpful!).
+This was the scary one. My whole family was on my plan, and I only had a couple of days to figure it out. My wife got insurance for herself through her job, but couldn’t cover my kids and I. This also varies state by state. We went with a local broker who found us a plan through [Get Covered NJ](https://www.nj.gov/getcoverednj/), New Jersey’s health insurance marketplace. That worked out a lot better than COBRA or anything else we could have gotten through my old employer.
 
 ## Figuring out what I actually wanted
 
-For the last several years at Dialpad, I was a player-coach manager. Toward the end, I realized I wasn’t as into management as I used to be. It had become emotionally draining, and I wanted to spend more time building with my own hands while still mentoring and coaching.
+For the last several years at Dialpad, I was a player-coach manager. Toward the end, I realized I wasn’t as into the management part as I used to be. It had become emotionally draining, and I wanted to spend more time building with my own hands while still mentoring and coaching.
 
 The job market was favoring “Super ICs,” aka individual contributors with a lot of experience who are comfortable tackling ambiguous problems. Since I fit this mold and had been thinking about going back to being an IC anyway, I focused my search on that.
 
-My advice: if your first instinct is to go get the exact same job at a different company, take a day or two and ask whether that’s really what you want. If you’re ever going to make a change, now’s the time. A lot of what you did at your old job can be reframed to fit something new.
+My advice: if your first instinct is to go get the same job at a different company, take a day or two and ask whether that’s really what you want. If you’re ever going to make a change, now’s the time. A lot of what you did at your old job can be reframed to fit something new.
 
-There are manager and director roles out there, and I interviewed for seven of them. But it wasn’t where my heart was, and I think that came out in my interviews. I got rejections for five of them, and I pulled out of the other two.
+There are manager and director roles out there, and I interviewed for seven of them. But it wasn’t where my heart was, and I think that came out in my interviews. I got rejections from five of them, and I pulled out of the other two.
 
-## Setting up a Claude project
+## Reaching out to my network
+
+In the days after my layoff, I messaged about 50 people. Coworkers I’d just said goodbye to, people from past jobs, friends from school, industry acquaintances I’d only met once or twice. Many I hadn’t talked to in years.
+
+It’s interesting to see who shows up. I thought it would be the people I was closest with, the people I worked with every day. Some of those responded, but just as many ghosted me. But some people I’d talked to maybe twice in the last two years turned out to be my biggest champions.
+
+[Sherlaine Lau](https://www.linkedin.com/in/sherlainelau/) and I only worked together for a few months at Dialpad, but she really stuck her neck out for me after she joined Genesys. Not only did she tell me about an open role and refer me, she checked in every few days to see how the interview process was going and gave me any insight she could to help me succeed at each stage. Having her in my corner really helped.
+
+I tried not to overthink who to reach out to. I figured when things are rough, a lot of people would want to help, even ones I didn’t know that well.
+
+I contacted 49 people. Forty-three replied, and 9 of their referrals turned into interviews at 6 companies (plus 2 recruiter calls). And that’s not to mention all the people who just wanted to catch up and show their support (also very helpful!).
+
+## Using AI
 
 I used AI at pretty much every stage: finding jobs, applying, prepping for interviews, and building case studies. I set up a project in Claude (Gemini, ChatGPT, and Grok have something similar).
 
@@ -98,16 +98,16 @@ I assumed I’d be competing against equally talented designers, and figured dom
 
 ### Automating the search
 
-Like many others, I automated my job search. I set up a Claude automation that ran first thing every morning and saved new roles to a Notion database. Over time I tweaked it and ended up with several agents targeting different types of roles:
+Like many others, I automated my job search. I set up a Claude automation that ran first thing every morning and saved new roles to a Notion database where I reviewed them. Over time I tweaked things and ended up with several agents targeting different types of roles:
 
 - Design director roles
 - Remote product design roles
 - NYC hybrid product design roles
 - On-site roles in New Jersey
 
-Sites like Indeed and LinkedIn block direct AI access, so my agent looked on company job boards and on platforms like Ashby, Greenhouse, and Breezy HR. It also checked for dead links and stale posts, and only returned jobs from the last week or so. I didn’t want to waste time applying to a job that was posted months ago or no longer existed.
+Sites like Indeed and LinkedIn block direct AI access, so my agent looked on company job boards and on platforms like Ashby, Greenhouse, and Breezy HR. It also checked for dead links and stale posts, reviewed roles against my salary requirements, and returned only jobs from the last week or so. I didn’t want to waste time applying to a job that was posted months ago or no longer existed.
 
-Here’s my [daily design job leads](https://gist.github.com/TedGoas/d03e91ba5b0664691c1561a5f781a181) prompt.
+Here’s my [daily design job leads prompt](https://gist.github.com/TedGoas/d03e91ba5b0664691c1561a5f781a181).
 
 ### Job boards
 
@@ -115,30 +115,30 @@ I also checked a few job boards the old-fashioned way. [Jack and Jill](https://w
 
 I also found a couple of jobs through [Lenny’s Jobs](https://www.lennysjobs.com/), [Welcome to the Jungle](https://www.welcometothejungle.com/), and [Wellfound](https://wellfound.com/jobs). These job boards don’t list new design jobs every week, but when new roles appeared, they were generally high quality. Still, I didn’t hear back from any applications through these sites.
 
-I also applied to some jobs directly on LinkedIn. Three of them turned into interviews, and one turned into an offer.
+I also applied to some jobs directly on LinkedIn. Three of them turned into interviews.
 
 ### Recruiters
 
-Recruiters were the biggest surprise. I reached out to five or six of them, but most went dark quickly or never responded at all. That included a couple I’d worked with in the last 12 months. Between the end of the year and all the recent tech layoffs, I sensed recruiters had a lot more candidates than open roles.
+Recruiters were the biggest surprise. I reached out to five or six of them, but most went dark quickly or never responded at all. That included a couple I’d worked with in the last 12 months.
 
-Still, I was surprised how little luck I had here.
+Between the end of the year and all the recent tech layoffs, I sensed recruiters had a lot more candidates than open roles. Still, I was surprised how little luck I had here.
 
 Ironically, the only recruiter I successfully connected with led me to the role I ended up accepting. So that’s the one exception.
 
 Recruiters who reached out to *me* were a different story. Four companies came to me that way, though three were hybrid roles in NYC that didn’t make it past the first interview.
 
-## Applying with AI and Figma
+## Applying to jobs
 
 When I found a job I liked, I used AI to tailor my application.
 
-I designed my resume and cover letter in Figma. I pay for both Claude and Figma, so I connected the two with Figma’s MCP, built a Claude skill for tailoring my resume and cover letter, and had Claude create a new artboard for each role.
+I designed my resume and cover letter in Figma. I pay for both Claude Pro and Figma, so I connected the two with Figma’s MCP, built a Claude skill for tailoring my resume and cover letter, and had Claude create a new artboard for each role.
 
 <figure>
 	<img src="/assets/img/layoff-job-search/figma-resume.webp" alt="A Figma file named Resume / Cover Letter with dozens of small resume and cover letter artboards, each labeled with a company name." width="1600" height="619" loading="lazy">
 	<figcaption>One resume and cover letter per role.</figcaption>
 </figure>
 
-Claude already knows how I write: my voice, my tone, and the words I use and avoid. I’d paste in the job post, and the skill would work in a few keywords and play up the most relevant parts of my experience. After learning what kind of roles I was after, it’d even gut-check my decision to apply in the first place.
+Claude already knows how I write: my voice, my tone, and the words I use and avoid. I’d paste a job post link, and the skill would work in a few keywords and play up the most relevant parts of my experience. After learning what kind of roles I was after, it’d even gut-check my decision to apply in the first place.
 
 <figure>
 	<img src="/assets/img/layoff-job-search/claude-tailor-application.webp" alt="A Claude chat where I paste a job post and ask “This one worth it?” Claude replies that it’s one of the closest matches yet, then lists why it fits and what to watch." width="1600" height="974" loading="lazy">
@@ -200,9 +200,9 @@ After a presentation, you know how interviewers often ask what you would have do
 
 I recorded my prototypes in [Zen](https://zen-browser.app/) (a browser with practically no UI) using [Cap](https://cap.so/) ([Screen Studio](https://screen.studio/) is another great option). I dropped these videos into Figma Slides, which was the base of my presentations.
 
-I chose to record videos instead of clicking through a live prototype so I could focus on my talk track while the video played. But I had the live prototypes queued up on another screen in case the interviewer had a follow-up question or I wanted to show something extra. I reached for a live prototype about half the time.
+I recorded videos of my prototypes in action instead of clicking through them live during interviews. I did this so I could focus on my talk track while the video played. But I had the live prototypes queued up on another screen in case the interviewer had a follow-up question or I wanted to show something extra. I reached for a live prototype about half the time.
 
-These prototypes also proved I could build things in code, which every company I spoke with wanted. Several companies mentioned they’d love someone to coach other designers on contributing code and becoming more technical. Seeing my prototypes made them confident I could be that guy.
+These prototypes also proved I could build things in code, which every company I spoke with wanted. Several companies mentioned they’d love someone to coach other designers on contributing code and becoming more technical. Seeing my prototypes showed them I could be that guy.
 
 ### Debrief after every interview
 
@@ -213,7 +213,7 @@ I transcribed most interviews with [Granola](https://www.granola.ai/). After eac
 - How should I prepare for the next round?
 - How did this one compare to the interview last week?
 
-This is where keeping every company in one Claude project paid off. Claude could compare interviews across companies and spot patterns I’d miss on my own.
+This is where keeping every company in one Claude project really helped. Claude could compare interviews across companies and spot patterns I’d miss on my own.
 
 <figure>
 	<img src="/assets/img/layoff-job-search/notion-interview-tracker.webp" alt="A Notion database titled Interviews listing companies and positions, with Gusto’s page open showing the hiring manager, status, and a timeline of interview rounds." width="1600" height="1088" loading="lazy">
@@ -222,7 +222,7 @@ This is where keeping every company in one Claude project paid off. Claude could
 
 I trained Claude to be critical and not tell me what I wanted to hear. Gradually, I got better. My stories got tighter, I stopped repeating the same mistakes, and I went deeper where it mattered most.
 
-For example, during my first case study presentation with Loancrate, my interviewer asked how I knew customers trusted their AI agents, but I ran out of time before properly answering. Claude flagged it in the debrief, so I made sure to cover it in the panel three days later. I ended up passing the interview.
+For example, during my first case study presentation with Loancrate, my interviewer asked how I knew customers trusted their AI agents but I ran out of time before properly answering. Claude flagged it in the debrief, so I made sure to cover it in the panel three days later. I ended up passing the interview.
 
 Hiring managers can also become allies during the process. After each step in the Gusto interview loop, I got feedback from the hiring team on what went well and how to prepare for the next stage. My interviewer flagged that my first case study presentation was a little light on metrics. So I improved my results slide and passed the next round.
 
@@ -230,7 +230,7 @@ Hiring managers can also become allies during the process. After each step in th
 
 This was the hardest part. I’ll repeat a paragraph from this article’s opener:
 
-> I’m the main breadwinner for a family of four. My salary and my health insurance covered all of us. I got a little severance, but not much, and our health insurance would run out in a matter of days. Taking a few weeks off to rest and reset wasn’t an option. I needed a new job.
+> I’m the main breadwinner for a family of four. My salary and health insurance covered all of us. I got a little severance, but not much, and our health insurance would run out in a matter of days. Taking a few weeks off to rest and reset wasn’t an option. I needed a new job.
 
 Every day I woke up thinking about this. I hustled hard, but realized that sometimes there was only so much I could do.
 
@@ -245,11 +245,11 @@ I also left the house a lot more, working from coffee shops and libraries. I’m
 
 Not everything I did was productive.
 
-Looking back, I wish I hadn’t kept tabs on my old company. I followed Dialpad on LinkedIn and Blind. Part of me had that cynical urge to see how bad things were now that I was gone. It was neither healthy nor a good use of my energy. Eventually I unfollowed company leadership who were always “thrilled” about some meaningless milestone and put Dialpad in my rearview. That part of my life was over. They don’t deserve to live in my head rent-free.
+Looking back, I wish I hadn’t kept tabs on my old company. I followed Dialpad on LinkedIn and Blind. Part of me had that cynical urge to see how bad things were now that I was gone. It was neither healthy nor a good use of my energy. Eventually I unfollowed company leadership who were always “thrilled” about some meaningless milestone. I put Dialpad in my rearview, that part of my life was over. They don’t deserve to live in my head rent-free.
 
 ## How it ended
 
-I received three offers, was in final stages with three companies, and was in earlier stages with four others.
+I received three offers, was in final stages with three additional companies, and was in earlier stages with four more.
 
 | Description | Count |
 | --- | --: |
@@ -267,7 +267,7 @@ I received three offers, was in final stages with three companies, and was in ea
 
 Here’s where those companies came from:
 
-| Source | Companies interviewed | Reached a case study | Offers |
+| Source | Companies | Case studies | Offers |
 | --- | --: | --: | --: |
 | Referral | 6 | 4 | 1 |
 | Recruiter | 5 | 2 | 1 |
@@ -283,15 +283,13 @@ Loancrate was one of seven companies I interviewed with in an industry I didn’
 
 ## Conclusion
 
-Looking back, the things that worked were my network, the way I told stories in interviews and presentations, and a lot of practice. AI helped throughout the process, from saving hours on applications to helping me improve between interviews.
+The things that worked were my network, the way I told stories in interviews and presentations, and a lot of practice. AI helped throughout the process, from saving hours on applications to helping me improve between interviews.
 
-If you’re doomscrolling LinkedIn and reading about all the layoffs, I get it. I was there too.
-
-The two weeks after my layoff were some of the worst of my adult life. I won’t repeat that paragraph about providing for my family a third time. I thought we’d have to cancel the holidays, and I was worried we’d lose our house. I lost 10 lbs and averaged four to five hours of sleep in those first couple of weeks.
+If you’re doomscrolling LinkedIn and reading about all the layoffs, I get it. I was there too. The two weeks after my layoff were some of the worst of my adult life. I won’t repeat that paragraph about providing for my family for a third time. I thought we’d have to cancel the holidays. I was worried we’d lose our house. I lost 15lbs and averaged four to five hours of sleep in those first few weeks.
 
 I knew things would be OK long term, but that didn’t make the short term feel any better.
 
-After being in arguably the worst job market of my career, I can say the jobs are out there. I found one in seven weeks, at the end of the year (between two major US holidays), while switching industries.
+After being unemployed in the worst job market of my career, I can say the jobs are out there. I found one in seven weeks, at the end of the year (between two major US holidays), while switching industries.
 
 So hang in there. And go message someone you haven’t talked to in two years. I’m sure they’d love to help.
 
