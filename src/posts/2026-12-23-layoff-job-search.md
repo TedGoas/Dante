@@ -52,7 +52,7 @@ In the US, this varies by state, but I got this going as soon as I could. It add
 
 ### Sort out health insurance
 
-This was the scary one. My whole family was on my plan, and I only had a couple of days to figure it out. My wife got insurance for herself through her job, but couldn’t cover my kids and I. This also varies state by state. We went with a local broker who found us a plan through [Get Covered NJ](https://www.nj.gov/getcoverednj/), New Jersey’s health insurance marketplace. That worked out a lot better than COBRA or anything else we could have gotten through my old employer.
+This was the scary one. My whole family was on my plan, and I only had a couple of days to figure it out. My wife got insurance for herself through her job, but couldn’t cover my kids and me. This also varies state by state. We went with a local broker who found us a plan through [Get Covered NJ](https://www.nj.gov/getcoverednj/), New Jersey’s health insurance marketplace. That worked out a lot better than COBRA or anything else we could have gotten through my old employer.
 
 ## Figuring out what I actually wanted
 
