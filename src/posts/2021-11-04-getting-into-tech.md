@@ -33,6 +33,7 @@ There are two main software tracks: Software Designer and Software Developer. De
  
 Designers and developers work closely together and there’s often overlap, so you can do a bit of both but you generally specialize in just one. Both design and development contains several specialities within them, but these two tracks can be roughly summarized:
 
+<div class="data-table" data-table-label="Design vs. development">
 <table>
     <thead>
         <tr>
@@ -59,6 +60,7 @@ Designers and developers work closely together and there’s often overlap, so y
         </tr>
     </tbody>
 </table>
+</div>
 
 A typical project goes something like this:
 

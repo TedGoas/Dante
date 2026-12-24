@@ -206,6 +206,15 @@ Card/tile links and `.btn` are separate components—not these patterns.
 - Light header, black logo filter (`brightness(0)`), Geist labels
 - Hover/active: Swiss red underline; focus-visible Swiss red outline
 
+### Data tables (`.data-table`)
+
+- **Look — Swiss ledger:** No fills, box, zebra, or hover. Hairline rows (`--color-table-rule`), a near-black rule under the header and above a Total row (`--color-table-rule-strong`). Header labels Geist small, weight 500, muted; tabular numerals; first/last columns flush with the text column
+- **Markdown:** Every Markdown table is wrapped automatically (`lib/markdown/markdown-it-data-table.js`). Right-align number columns with `--:`. A last row whose first cell is only `**Total**` becomes the bold Total row
+- **Hand-written HTML:** `<div class="data-table" data-table-label="…"><table>…</table></div>`; a `<tfoot>` gets the Total treatment
+- **Accessibility:** `src/assets/js/data-table.js` (loaded only on pages with a table) makes the wrapper a focusable `role="region"` only while the table overflows, labeled by its figcaption, else `data-table-label`, else a generic label. Tables that fit stay plain tables
+- **Caption (optional):** Wrap in `<figure>` with a `<figcaption>`; leave blank lines around a Markdown table inside the figure so it still parses
+- **Mobile:** The wrapper scrolls sideways; the page never does
+
 ### Homepage Work Grid (signature)
 
 - Frozen 4×4-ish grid geometry inside dark `.homepage-showcase`

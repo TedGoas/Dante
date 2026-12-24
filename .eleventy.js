@@ -1,5 +1,6 @@
 const markdownIt = require('markdown-it');
 const markdownItblockquoteAttribution = require('./lib/markdown/markdown-it-blockquote-attribution');
+const markdownItDataTable = require('./lib/markdown/markdown-it-data-table');
 const expandClickToPlayVideo = require('./lib/preprocessors/expandClickToPlayVideo');
 const expandPrototypeEmbed = require('./lib/preprocessors/expandPrototypeEmbed');
 const expandThumbPrototype = require('./lib/preprocessors/expandThumbPrototype');
@@ -14,7 +15,7 @@ function expandWorkGalleryShortcodes(data, content) {
 module.exports = (config) => {
   const mdLib = markdownIt({
     html: true
-  }).use(markdownItblockquoteAttribution);
+  }).use(markdownItblockquoteAttribution).use(markdownItDataTable);
   const renderMarkdown = mdLib.render.bind(mdLib);
 
   mdLib.render = (content) => renderMarkdown(expandWorkGalleryShortcodes(null, content));

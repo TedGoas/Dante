@@ -43,6 +43,11 @@
   --color-border-strong: rgb(20 20 20 / 0.22);
   --color-divider: rgb(20 20 20 / 0.18);
 
+  /* Data tables (Swiss ledger): hairline rows, near-black header/total rules */
+  --color-table-rule: var(--color-border-subtle);
+  --color-table-rule-strong: var(--color-site-fg);
+  --color-table-head: var(--color-site-fg-muted);
+
   /* Card / surface: steps off light canvas */
   --color-surface-raised: #ffffff;
   --color-surface-tile: #e8e8e8;

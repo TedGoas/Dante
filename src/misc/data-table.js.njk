@@ -1,0 +1,7 @@
+---
+permalink: "/assets/js/data-table.js"
+---
+{% set js %}
+{% include "../assets/js/data-table.js" %}
+{% endset %}
+{{ js | minifyJs | safe }}
