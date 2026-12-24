@@ -200,7 +200,7 @@ After a presentation, you know how interviewers often ask what you would have do
 
 I recorded my prototypes in [Zen](https://zen-browser.app/) (a browser with practically no UI) using [Cap](https://cap.so/) ([Screen Studio](https://screen.studio/) is another great option). I dropped these videos into Figma Slides, which was the base of my presentations.
 
-I recorded videos of my prototypes in action instead of clicking through them live during interviews. I did this so I could focus on my talk track while the video played. But I had the live prototypes queued up on another screen in case the interviewer had a follow-up question or I wanted to show something extra. I reached for a live prototype about half the time.
+I used videos instead of clicking through prototypes live during interviews, so I could focus on my talk track while the video played. But I had the live prototypes queued up on another screen in case the interviewer had a follow-up question or I wanted to show something extra. I reached for a live prototype about half the time.
 
 These prototypes also proved I could build things in code, which every company I spoke with wanted. Several companies mentioned they’d love someone to coach other designers on contributing code and becoming more technical. Seeing my prototypes showed them I could be that guy.
 
