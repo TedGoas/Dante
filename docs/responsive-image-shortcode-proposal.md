@@ -19,7 +19,7 @@ SVGs stay plain `<img>` — they are resolution-independent and must not go thro
 |---------|------|
 | `@11ty/eleventy-img` | Generate resized WebP/JPEG (and optional AVIF) at build; return HTML or metadata |
 
-`sharp` is pulled in transitively by `@11ty/eleventy-img`. That is a real native dependency and the main cost of this change (install size, Cloud Agent / CI Node compatibility). No other new packages should be added for this feature.
+`sharp` is pulled in transitively by `@11ty/eleventy-img`. That is a real native dependency and the main cost of this change (install size, cloud agent / CI Node compatibility). No other new packages should be added for this feature.
 
 **Do not install until Ted approves.**
 

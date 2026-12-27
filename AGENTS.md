@@ -2,7 +2,7 @@
 
 Personal site for Ted Goas (product designer, researcher, front-end developer): https://www.tedgoas.com/ · repo https://github.com/TedGoas/Dante
 
-This file is the **single source of truth** for every agent harness (Claude Code, Codex, Cursor). Workflow detail lives in skills under [`.agents/skills/`](.agents/skills/). See *Agent file layout* at the end before adding rules anywhere else.
+This file is the **single source of truth** for every agent harness (Claude Code, Codex, or any other agent that reads `AGENTS.md`). Workflow detail lives in skills under [`.agents/skills/`](.agents/skills/). See *Agent file layout* at the end before adding rules anywhere else.
 
 **Golden rule:** when unsure about implementation details, ask before changing things.
 
@@ -108,12 +108,12 @@ Rules that apply to all of them:
 
 All guidance lives in this file and `.agents/`. Harness-specific files are thin adapters with **no rules of their own**. To add a rule, put it here or in a skill; never in an adapter.
 
-| Concern | Source of truth | Claude Code | Codex | Cursor |
-|---------|-----------------|-------------|-------|--------|
-| Project rules | `AGENTS.md` | `CLAUDE.md` (`@AGENTS.md` import) | native | native; `.cursor/rules/dante-11ty.mdc` is a pointer stub |
-| Skills | `.agents/skills/{name}/SKILL.md` | `.claude/skills` → symlink | native | native |
-| Hard guards | [`.agents/hooks/guard.mjs`](.agents/hooks/guard.mjs) | `.claude/settings.json` | `.codex/hooks.json` (trust it once via `/hooks`) | `.cursor/hooks.json` |
+| Concern | Source of truth | Claude Code | Codex |
+|---------|-----------------|-------------|-------|
+| Project rules | `AGENTS.md` | `CLAUDE.md` (`@AGENTS.md` import) | native |
+| Skills | `.agents/skills/{name}/SKILL.md` | `.claude/skills` → symlink | native |
+| Hard guards | [`.agents/hooks/guard.mjs`](.agents/hooks/guard.mjs) | `.claude/settings.json` | `.codex/hooks.json` (trust it once via `/hooks`) |
 
-- **Skills:** create them in `.agents/skills/` with only `name` + `description` frontmatter (portable across all three). Write plain shell steps, not one harness's tool names. Never create a real `.claude/skills/` or `.cursor/skills/` directory.
+- **Skills:** create them in `.agents/skills/` with only `name` + `description` frontmatter (portable across harnesses). Write plain shell steps, not one harness's tool names. Never create a real `.claude/skills/` directory or another harness-specific skills folder.
 - **Guard hook** blocks edits under `dist/`, file edits on `main`, `git commit`/`git push` on `main`, and any push targeting `main`. It ignores files outside the repo. Ted can bypass by running a command himself.
 - **Keep it lean:** rules here are only for what an agent can't infer from the code. Audit periodically (issue #265; Claude Code `/doctor`).

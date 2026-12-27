@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-// Shared pre-tool guard for Claude Code, Codex, and Cursor.
+// Shared pre-tool guard for Claude Code and Codex.
 // One script, thin per-harness adapters:
 //   .claude/settings.json  (PreToolUse)
 //   .codex/hooks.json      (PreToolUse)
-//   .cursor/hooks.json     (beforeShellExecution + preToolUse)
 //
 // Blocks, inside this repo only:
 //   1. File edits under dist/ (generated output; edit src/ instead)
@@ -25,7 +24,6 @@ try {
   input = {}; // Unknown payload: fail open rather than wedge the agent.
 }
 
-const isCursor = 'cursor_version' in input;
 const toolInput = input.tool_input || {};
 const cwd = input.cwd || toolInput.working_directory || (input.workspace_roots || [])[0] || process.cwd();
 
@@ -43,10 +41,6 @@ const branch = git(['branch', '--show-current']);
 const onMain = branch === 'main' || branch === 'master';
 
 function deny(reason) {
-  if (isCursor) {
-    process.stdout.write(JSON.stringify({ permission: 'deny', user_message: reason, agent_message: reason }));
-    process.exit(0);
-  }
   process.stderr.write(`${reason}\n`);
   process.exit(2); // Claude Code + Codex: exit 2 blocks and feeds stderr to the agent.
 }
@@ -105,7 +99,5 @@ if (command && !isPatch) {
 allow();
 
 function allow() {
-  // Cursor treats empty/invalid output from a permission hook as a deny, so answer explicitly.
-  if (isCursor) process.stdout.write(JSON.stringify({ permission: 'allow' }));
   process.exit(0);
 }

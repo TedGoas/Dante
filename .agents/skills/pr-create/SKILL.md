@@ -39,7 +39,7 @@ description: >-
 
 5. **Create PR** — Base branch: `main`.
    - Open as **ready for review** by default. Create a **draft** only if the user explicitly asks for a draft.
-   - Prefer the environment’s PR tool when available (e.g. Cloud Agent `ManagePullRequest`); otherwise use `gh pr create` on the user’s machine.
+   - Prefer the environment’s PR tool when available; otherwise use `gh pr create` on the user’s machine.
    - If a PR for this branch already exists, report its URL. Update title/body only when the user asked to refresh; do not open a duplicate.
 
 6. **Report** — Paste the PR URL and note whether it is draft or ready for review.

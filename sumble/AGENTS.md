@@ -1,6 +1,6 @@
 # Sumble prototype — agent notes
 
-Read this before working in `sumble/`. It is the handoff doc for Cursor, Claude Code, or any other agent picking this back up. The root [`AGENTS.md`](../AGENTS.md) still applies for repo-wide rules (ask before new deps, Ted handles merges, never edit `dist/`), **except** the rules about the main site's stack and visual design, which do **not** apply here.
+Read this before working in `sumble/`. It is the handoff doc for Claude Code, Codex, or any other agent picking this back up. The root [`AGENTS.md`](../AGENTS.md) still applies for repo-wide rules (ask before new deps, Ted handles merges, never edit `dist/`), **except** the rules about the main site's stack and visual design, which do **not** apply here.
 
 ## Goal
 
