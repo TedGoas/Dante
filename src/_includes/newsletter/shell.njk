@@ -1,0 +1,105 @@
+{#
+  Newsletter shell: the Cerberus Fluid <body> shared by both outputs
+  (layouts/newsletter.njk for the web page, layouts/newsletter-email.njk
+  for the email file). Header (logo + month / issue), issue title,
+  the issue body, and a short shared footer.
+
+  shell(body, opts)
+    body        rendered issue HTML: a stack of full-width bands, one per
+                section (see .agents/skills/newsletter-start/reference.md)
+    opts.issue  issue number
+    opts.date   JS Date (page.date)
+    opts.title  issue title (h1)
+    opts.top    optional HTML above the column (web banner / view in browser)
+    opts.bottom optional HTML below the column (email merge-tag footer)
+
+  Tokens (inline values; email has no CSS variables). Mirrors themes/theme.css:
+    canvas #f3f3f3 · text #141414 · body #3a3a3a · muted #6b6b6b
+    hairline #d9d9d9 · link #c41230 · dark band #141414 / #f5f5f5
+#}
+{% macro shell(body, opts) %}
+<body width="100%" style="margin: 0; padding: 0 !important; mso-line-height-rule: exactly; background-color: #f3f3f3;">
+  <center role="article" aria-roledescription="email" lang="en" class="newsletter" style="width: 100%; background-color: #f3f3f3;">
+  <!--[if mso | IE]>
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f3f3f3;">
+  <tr>
+  <td>
+  <![endif]-->
+
+    {{ opts.top | safe }}
+
+    <!-- Header: logo + month / issue, title -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f3f3f3;">
+      <tr>
+        <td>
+          <div style="max-width: 700px; margin: 0 auto;" class="email-container">
+            <!--[if mso]><table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" width="700"><tr><td><![endif]-->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+              <!-- Header: logo + month / issue -->
+              <tr>
+                <td class="pad" style="padding: 40px 24px 0;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                      <td valign="bottom" style="padding: 0 0 16px; border-bottom: 1px solid #d9d9d9; text-align: left;">
+                        {# Logo: swap this text for Ted's 2× PNG once supplied, e.g.
+                           <img src="/assets/img/newsletter/logo.png" width="120" height="40" alt="Ted Goas" style="display: block; height: auto; border: 0;"> #}
+                        <a href="https://www.tedgoas.com/" class="serif" style="font-family: Georgia, 'Times New Roman', serif; font-size: 26px; line-height: 1; font-style: italic; color: #141414; text-decoration: none;">Ted Goas</a>
+                      </td>
+                      <td valign="bottom" style="padding: 0 0 18px; border-bottom: 1px solid #d9d9d9; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.4; color: #6b6b6b;">
+                        {{ opts.date | readableDate('LLLL yyyy') }}&nbsp;&middot; No.&nbsp;{{ opts.issue }}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Issue title -->
+              <tr>
+                <td class="pad" style="padding: 40px 24px 8px;">
+                  <h1 class="serif title" style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 32px; line-height: 1.15; font-weight: bold; color: #141414;">{{ opts.title }}</h1>
+                </td>
+              </tr>
+            </table>
+            <!--[if mso]></td></tr></table><![endif]-->
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    {{ body | safe }}
+
+    <!-- Shared footer -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f3f3f3;">
+      <tr>
+        <td>
+          <div style="max-width: 700px; margin: 0 auto;" class="email-container">
+            <!--[if mso]><table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" width="700"><tr><td><![endif]-->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+              <tr>
+                <td class="pad" style="padding: 48px 24px 40px;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                      <td style="padding: 24px 0 0; border-top: 1px solid #d9d9d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #6b6b6b;">
+                        The Last Few Weeks is a newsletter about product design and leadership by <a href="https://www.tedgoas.com/" style="color: #6b6b6b; text-decoration: underline;">Ted Goas</a>. <a href="https://www.tedgoas.com/newsletter/" style="color: #6b6b6b; text-decoration: underline;">Past issues</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            <!--[if mso]></td></tr></table><![endif]-->
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    {{ opts.bottom | safe }}
+
+  <!--[if mso | IE]>
+  </td>
+  </tr>
+  </table>
+  <![endif]-->
+  </center>
+</body>
+{% endmacro %}

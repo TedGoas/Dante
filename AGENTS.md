@@ -72,6 +72,21 @@ Hand-drawn highlights and double underlines on single words (`{% annotate %}`, h
 
 `/labs/` order is the literal array order in [`src/_data/labs.js`](src/_data/labs.js): **prepend** new labs (newest first, no date sort). Each lab is a self-contained bundle in `src/labs/{slug}/` wired in `.eleventy.js`. Full checklist: [labs skill](.agents/skills/labs/SKILL.md).
 
+## Newsletter
+
+Each issue is one raw-HTML file, `src/newsletter/{issue}/index.njk` (full-width section bands with inline styles), rendered inside a shared [Cerberus Fluid](https://github.com/emailmonday/Cerberus) shell twice:
+- as a standalone web page at `/newsletter/{issue}/` (no site chrome, just a slim dark banner back to the site)
+- as a gitignored `newsletter-email/{issue}.html` pasted by hand into Email Octopus "Code your own" (no API sending)
+
+- Use `.njk`, not `.html` (`.html` renders as Liquid here). The permalink comes from `issue`; never set it by hand.
+- `draft: true` renders in dev only: no listing, sitemap, or production build.
+- The design mirrors the site with web-safe fonts:
+  - Georgia for display text, always with `class="serif"` so Outlook keeps it
+  - the system sans stack for everything else
+  - site colors as literal hex values
+- The web page never contains merge tags, the unsubscribe link, sender info, or view-in-browser. Issues aren't in RSS.
+- Workflow: [newsletter-start](.agents/skills/newsletter-start/SKILL.md) → [newsletter-build](.agents/skills/newsletter-build/SKILL.md) (`npm run newsletter:email -- {issue}`) → [newsletter-review](.agents/skills/newsletter-review/SKILL.md). Section patterns, tokens, file map, merge-tag rules: [reference](.agents/skills/newsletter-start/reference.md).
+
 ## Work case study galleries
 
 Figures are `<figure class="work-gallery__item">` blocks in case study Markdown; build transforms wrap caption and description into `.work-gallery__intro`. Pick the pattern, then follow its skill:
