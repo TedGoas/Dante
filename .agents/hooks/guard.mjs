@@ -86,7 +86,8 @@ for (const p of filePaths) {
 
 if (command && !isPatch) {
   // Only inspect real command segments that start with `git …`, so text inside
-  // heredocs, echo strings, or commit messages can't trigger a false block.
+  // echo strings or one-line commit messages can't trigger a false block. A heredoc
+  // line that itself starts with a blocked `git …` command still will.
   const segments = command.split(/\n|;|&&|\|\||\|/).map((s) => s.trim());
   const gitSegs = segments.filter((s) => /^git\s/.test(s));
   const createsBranch = gitSegs.some((s) => /^git\s+(checkout\s+-b|switch\s+(-c|--create))\b/.test(s));
