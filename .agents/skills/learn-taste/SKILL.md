@@ -80,9 +80,9 @@ token, or exception.
 | Workflow or code convention across the repo | `AGENTS.md`, matching section — keep it lean |
 | Checkable by code | New `lib/checks/{name}.check.js` (picked up by `npm run check`) + one-line rule above |
 
-**Never write to DESIGN.md** — `/impeccable document` regenerates it. Never
-write rules into harness adapters (`CLAUDE.md`, `.claude/`, `.codex/`); AGENTS.md ›
-Agent file layout.
+**Never write to DESIGN.md** — the impeccable skill regenerates it (not in this
+repo; if it isn't installed, ask Ted). Never write rules into harness adapters;
+see AGENTS.md › Agent file layout.
 
 Entry format — the comment keeps the date and Ted's words so a later conflict
 shows which is newer:

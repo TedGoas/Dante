@@ -5,8 +5,8 @@ description: >-
   loaded on the wrong layout, unused theme tokens, legacy lazy-loading, broken
   ARIA references, and orphaned assets. Use when the user asks for a code
   sweep, cleanup, dead-code or orphan audit, or after a large feature lands.
-  For general refactor/simplify of a diff, use the built-in simplify/code-review
-  tools instead.
+  For general refactor/simplify of a diff, use your tool's own simplify or
+  code-review feature, if it has one.
 ---
 
 # Code health sweep

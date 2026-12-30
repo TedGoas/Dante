@@ -35,7 +35,7 @@ description: >-
 - `src/posts/`, work entries → `content` or `feat`
 - `src/assets/css/`, themes → `style` or `perf`
 - `.eleventy.js`, `_data`, layouts, includes → `chore` or `fix`
-- `AGENTS.md`, `.agents/`, harness adapters (`.claude/`, `.codex/`) → `chore`
+- `AGENTS.md`, `.agents/`, `.githooks/`, harness adapters (see AGENTS.md › Agent file layout) → `chore`
 
 ## Workflow
 

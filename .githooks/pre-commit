@@ -1,0 +1,9 @@
+#!/bin/sh
+# Block commits on main, whatever tool made them. Enabled by `npm install`.
+branch=$(git branch --show-current)
+case "$branch" in
+  main|master)
+    echo "Blocked: on $branch. Create a feature branch first: git switch -c <name>" >&2
+    echo "Agents: don't bypass this. Ted can, with git commit --no-verify." >&2
+    exit 1 ;;
+esac

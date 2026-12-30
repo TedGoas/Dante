@@ -30,7 +30,7 @@ If the remote rejects (e.g. behind `origin`), explain briefly, then suggest `git
 
 ## Safety
 
-- Never push `main` (the guard hook blocks it; Ted pushes `main` himself if he ever needs to).
+- Never push `main` (the git hooks block it; Ted pushes `main` himself if he ever needs to).
 - Never skip unique-commit checks after a `main` refusal or branch switch.
 - Never hard-stop a valid push solely because unrelated leftovers are unstaged.
 - Never `git push --force` or `--force-with-lease` unless the user explicitly requests it and understands the risk.

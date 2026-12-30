@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Shared pre-tool guard for Claude Code and Codex.
-// One script, thin per-harness adapters:
-//   .claude/settings.json  (PreToolUse)
-//   .codex/hooks.json      (PreToolUse)
+// Shared guard for any AI tool with a pre-tool hook: reads the tool call as JSON
+// on stdin, exits 2 with the reason on stderr to block, exits 0 to allow.
+// Adapters that call it:
+//   .claude/settings.json  (Claude Code; Grok Build, formerly Cursor, reads it too)
+//   .codex/hooks.json      (Codex)
+// Tools without hooks are still covered for rule 3 by the git hooks in .githooks/.
 //
 // Blocks, inside this repo only:
 //   1. File edits under dist/ (generated output; edit src/ instead)
@@ -24,8 +26,10 @@ try {
   input = {}; // Unknown payload: fail open rather than wedge the agent.
 }
 
-const toolInput = input.tool_input || {};
-const cwd = input.cwd || toolInput.working_directory || (input.workspace_roots || [])[0] || process.cwd();
+// Tools disagree on snake_case vs camelCase, so accept both.
+const toolInput = input.tool_input || input.toolInput || {};
+const cwd = input.cwd || toolInput.working_directory || toolInput.workingDirectory
+  || (input.workspace_roots || [])[0] || input.workspaceRoot || process.cwd();
 
 function git(args, dir = cwd) {
   try {
@@ -42,7 +46,7 @@ const onMain = branch === 'main' || branch === 'master';
 
 function deny(reason) {
   process.stderr.write(`${reason}\n`);
-  process.exit(2); // Claude Code + Codex: exit 2 blocks and feeds stderr to the agent.
+  process.exit(2); // Exit 2 blocks and feeds stderr to the agent.
 }
 
 // --- Shell commands -------------------------------------------------------
@@ -53,7 +57,7 @@ const command = typeof input.command === 'string' ? input.command
 
 // --- File paths being written ----------------------------------------------
 const filePaths = [];
-for (const key of ['file_path', 'path', 'target_file', 'notebook_path']) {
+for (const key of ['file_path', 'filePath', 'path', 'target_file', 'targetFile', 'notebook_path', 'notebookPath']) {
   if (typeof toolInput[key] === 'string') filePaths.push(toolInput[key]);
 }
 // Codex apply_patch carries the patch text; pull out the touched files.
@@ -99,5 +103,8 @@ if (command && !isPatch) {
 allow();
 
 function allow() {
+  // Payloads with cursor_version (Grok Build desktop, formerly Cursor) come from a
+  // tool that has treated empty hook output as a deny, so answer explicitly.
+  if ('cursor_version' in input) process.stdout.write(JSON.stringify({ permission: 'allow' }));
   process.exit(0);
 }
