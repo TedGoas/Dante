@@ -1,7 +1,7 @@
 import * as React from 'react'
 
 /*
- * Motion beats for the whole prototype. Follows .cursor/skills/motion:
+ * Motion beats for the whole prototype. Follows .agents/skills/motion:
  * ease-out only, chrome under ~300ms, exits faster than enters, stagger
  * 40–80ms, never delay keyboard paths, reduced motion = final frame.
  * CSS keyframes in index.css use the same numbers.

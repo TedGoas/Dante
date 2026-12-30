@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Shared pre-tool guard for Claude Code, Codex, and Cursor.
-// One script, thin per-harness adapters:
-//   .claude/settings.json  (PreToolUse)
-//   .codex/hooks.json      (PreToolUse)
-//   .cursor/hooks.json     (beforeShellExecution + preToolUse)
+// Shared guard for any AI tool with a pre-tool hook: reads the tool call as JSON
+// on stdin, exits 2 with the reason on stderr to block, exits 0 to allow.
+// Adapters that call it:
+//   .claude/settings.json  (Claude Code; Grok Build, formerly Cursor, reads it too)
+//   .codex/hooks.json      (Codex)
+// Tools without hooks are still covered for rule 3 by the git hooks in .githooks/.
 //
 // Blocks, inside this repo only:
 //   1. File edits under dist/ (generated output; edit src/ instead)
@@ -25,9 +26,10 @@ try {
   input = {}; // Unknown payload: fail open rather than wedge the agent.
 }
 
-const isCursor = 'cursor_version' in input;
-const toolInput = input.tool_input || {};
-const cwd = input.cwd || toolInput.working_directory || (input.workspace_roots || [])[0] || process.cwd();
+// Tools disagree on snake_case vs camelCase, so accept both.
+const toolInput = input.tool_input || input.toolInput || {};
+const cwd = input.cwd || toolInput.working_directory || toolInput.workingDirectory
+  || (input.workspace_roots || [])[0] || input.workspaceRoot || process.cwd();
 
 function git(args, dir = cwd) {
   try {
@@ -43,12 +45,8 @@ const branch = git(['branch', '--show-current']);
 const onMain = branch === 'main' || branch === 'master';
 
 function deny(reason) {
-  if (isCursor) {
-    process.stdout.write(JSON.stringify({ permission: 'deny', user_message: reason, agent_message: reason }));
-    process.exit(0);
-  }
   process.stderr.write(`${reason}\n`);
-  process.exit(2); // Claude Code + Codex: exit 2 blocks and feeds stderr to the agent.
+  process.exit(2); // Exit 2 blocks and feeds stderr to the agent.
 }
 
 // --- Shell commands -------------------------------------------------------
@@ -59,7 +57,7 @@ const command = typeof input.command === 'string' ? input.command
 
 // --- File paths being written ----------------------------------------------
 const filePaths = [];
-for (const key of ['file_path', 'path', 'target_file', 'notebook_path']) {
+for (const key of ['file_path', 'filePath', 'path', 'target_file', 'targetFile', 'notebook_path', 'notebookPath']) {
   if (typeof toolInput[key] === 'string') filePaths.push(toolInput[key]);
 }
 // Codex apply_patch carries the patch text; pull out the touched files.
@@ -88,7 +86,8 @@ for (const p of filePaths) {
 
 if (command && !isPatch) {
   // Only inspect real command segments that start with `git …`, so text inside
-  // heredocs, echo strings, or commit messages can't trigger a false block.
+  // echo strings or one-line commit messages can't trigger a false block. A heredoc
+  // line that itself starts with a blocked `git …` command still will.
   const segments = command.split(/\n|;|&&|\|\||\|/).map((s) => s.trim());
   const gitSegs = segments.filter((s) => /^git\s/.test(s));
   const createsBranch = gitSegs.some((s) => /^git\s+(checkout\s+-b|switch\s+(-c|--create))\b/.test(s));
@@ -105,7 +104,8 @@ if (command && !isPatch) {
 allow();
 
 function allow() {
-  // Cursor treats empty/invalid output from a permission hook as a deny, so answer explicitly.
-  if (isCursor) process.stdout.write(JSON.stringify({ permission: 'allow' }));
+  // Payloads with cursor_version (Grok Build desktop, formerly Cursor) come from a
+  // tool that has treated empty hook output as a deny, so answer explicitly.
+  if ('cursor_version' in input) process.stdout.write(JSON.stringify({ permission: 'allow' }));
   process.exit(0);
 }

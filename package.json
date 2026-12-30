@@ -3,7 +3,7 @@
 	"version": "1.0.0",
 	"description": "Ted Goas is a reliable product designer and front-end developer working on websites, applications, and HTML emails.",
 	"scripts": {
-		"postinstall": "npm install --prefix sumble && npm install --prefix loancrate",
+		"postinstall": "(git config core.hooksPath .githooks || true) && npm install --prefix sumble && npm install --prefix loancrate",
 		"clean": "rimraf dist",
 		"check": "node lib/checks/run-all.js",
 		"eleventy:serve": "cross-env NODE_ENV=development eleventy --serve",

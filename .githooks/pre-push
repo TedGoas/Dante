@@ -1,0 +1,12 @@
+#!/bin/sh
+# Block pushes to main, whatever tool made them. Enabled by `npm install`.
+# Git sends one line per ref: <local ref> <local sha> <remote ref> <remote sha>
+while read -r _ _ remote_ref _; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      echo "Blocked: this pushes to ${remote_ref#refs/heads/}. Push a feature branch and open a PR." >&2
+      echo "Agents: don't bypass this. Ted can, with git push --no-verify." >&2
+      exit 1 ;;
+  esac
+done
+exit 0

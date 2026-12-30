@@ -2,7 +2,7 @@
 
 Personal site for Ted Goas (product designer, researcher, front-end developer): https://www.tedgoas.com/ · repo https://github.com/TedGoas/Dante
 
-This file is the **single source of truth** for every agent harness (Claude Code, Codex, Cursor). Workflow detail lives in skills under [`.agents/skills/`](.agents/skills/). See *Agent file layout* at the end before adding rules anywhere else.
+This file is the **single source of truth** for any AI coding agent. Workflow detail lives in skills under [`.agents/skills/`](.agents/skills/). See *Agent file layout* at the end before adding rules anywhere else.
 
 **Golden rule:** when unsure about implementation details, ask before changing things.
 
@@ -27,7 +27,7 @@ Homepage · Work (case studies, `src/work/`) · Labs (`/labs/`, `src/labs/`) · 
 
 ## Visual design
 
-Read before any visual or UX work: [`PRODUCT.md`](PRODUCT.md) (register, users, anti-references), [`DESIGN.md`](DESIGN.md) (tokens, components, north star *The Editorial Lab*), [`.impeccable/design.json`](.impeccable/design.json), and [`docs/visual-design-language.md`](docs/visual-design-language.md) (guardrails, frozen regions). Re-run `/impeccable document` after major palette or component changes.
+Read before any visual or UX work: [`PRODUCT.md`](PRODUCT.md) (register, users, anti-references), [`DESIGN.md`](DESIGN.md) (tokens, components, north star *The Editorial Lab*), [`.impeccable/design.json`](.impeccable/design.json), and [`docs/visual-design-language.md`](docs/visual-design-language.md) (guardrails, frozen regions). After major palette or component changes, re-run the impeccable skill's `document` command if it's installed; it isn't in this repo, so otherwise ask Ted.
 
 - **Type — two roles:** Redaction for h1–h3 display; Geist for everything else (body, captions, labels, nav, footer). No monospace (`--font-mono` aliases Geist).
 - **Color — single theme** in [`themes/theme.css`](themes/theme.css): Swiss light canvas `#f3f3f3`, near-black text `#141414`, dark bands for footer and homepage showcase, Swiss red `#c41230` for interactive chrome, deep amber for editorial moments only. No theme picker.
@@ -94,7 +94,7 @@ Rules that apply to all of them:
 
 ## Working with agents
 
-- **Branch first.** If a session starts on `main` and Ted hasn't named a branch, create a descriptive feature branch **before the first file edit**. Don't ask; tell Ted the branch name. (Hook-enforced: edits and commits on `main` are blocked.)
+- **Branch first.** If a session starts on `main` and Ted hasn't named a branch, create a descriptive feature branch **before the first file edit**. Don't ask; tell Ted the branch name. (Hook-enforced: `git commit` on `main` is blocked in any tool; tools with the guard script also block edits.)
 - **Commits are Ted's call.** Commit or push only when asked, using the [commit](.agents/skills/commit/SKILL.md), [push](.agents/skills/push/SKILL.md), and [pr-create](.agents/skills/pr-create/SKILL.md) skills. Stage only this task's paths and surface other agents' dirty files. Deploys are automatic from `main` via Netlify.
 - **Plan, then one option.** For visual or exploratory UI, give a short plan or two concrete options, wait for a pick, then build one. Variant-picker chrome is throwaway.
 - **One visual variable per polish turn**, then stop for review.
@@ -106,14 +106,18 @@ Rules that apply to all of them:
 
 ## Agent file layout
 
-All guidance lives in this file and `.agents/`. Harness-specific files are thin adapters with **no rules of their own**. To add a rule, put it here or in a skill; never in an adapter.
+One shared set for every AI tool. All guidance lives in this file and `.agents/`. Adapters only point a tool at the shared set and hold **no rules of their own**.
 
-| Concern | Source of truth | Claude Code | Codex | Cursor |
-|---------|-----------------|-------------|-------|--------|
-| Project rules | `AGENTS.md` | `CLAUDE.md` (`@AGENTS.md` import) | native | native; `.cursor/rules/dante-11ty.mdc` is a pointer stub |
-| Skills | `.agents/skills/{name}/SKILL.md` | `.claude/skills` → symlink | native | native |
-| Hard guards | [`.agents/hooks/guard.mjs`](.agents/hooks/guard.mjs) | `.claude/settings.json` | `.codex/hooks.json` (trust it once via `/hooks`) | `.cursor/hooks.json` |
+| Concern | Lives in | Adapters |
+|---------|----------|----------|
+| Rules | `AGENTS.md` | `CLAUDE.md` (one-line import) |
+| Skills | `.agents/skills/{name}/SKILL.md` | `.claude/skills` (symlink) |
+| Guards | [`.githooks/`](.githooks/) (any tool) and [`.agents/hooks/guard.mjs`](.agents/hooks/guard.mjs) (tools with pre-tool hooks) | `.claude/settings.json`, `.codex/hooks.json` |
 
-- **Skills:** create them in `.agents/skills/` with only `name` + `description` frontmatter (portable across all three). Write plain shell steps, not one harness's tool names. Never create a real `.claude/skills/` or `.cursor/skills/` directory.
-- **Guard hook** blocks edits under `dist/`, file edits on `main`, `git commit`/`git push` on `main`, and any push targeting `main`. It ignores files outside the repo. Ted can bypass by running a command himself.
-- **Keep it lean:** rules here are only for what an agent can't infer from the code. Audit periodically (issue #265; Claude Code `/doctor`).
+- **New tool:** if it reads `AGENTS.md` and `.agents/skills/`, add nothing. If not, add only a pointer (import, symlink, or hook config), never a copy.
+- **No skill support in your tool?** List `.agents/skills/`, open the matching `SKILL.md`, and follow it as plain instructions.
+- **Skills:** create them in `.agents/skills/` with only `name` + `description` frontmatter. Write plain shell steps, not one tool's tool names.
+- **Git hooks** block `git commit` on `main` and pushes to `main`, for every tool and for Ted. Cherry-picks, reverts, and clean merges on `main` still work locally; the push is what's stopped. `npm install` turns the hooks on, but a branch without `.githooks/` has none, so merge `main` into older branches first. Agents never use `--no-verify`; that bypass is Ted's.
+- **Guard script** blocks the same things earlier, plus edits under `dist/` and file edits on `main`. It ignores files outside the repo. Some tools make you trust project hooks once (Codex: `/hooks`; Grok Build terminal: `/hooks-trust`).
+- `npm run check` fails if common tool-specific rules, skills, or commands files appear. It doesn't know every tool.
+- **Keep it lean:** rules here are only for what an agent can't infer from the code. Audit periodically (issue #265).

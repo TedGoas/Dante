@@ -2,7 +2,7 @@
 name: learn-taste
 description: >-
   Turn Ted's design and workflow corrections from a session into durable repo
-  rules, each with its why, so every harness (Claude Code, Codex, Cursor) stops
+  rules, each with its why, so every agent harness stops
   repeating the mistake. Proposes rules and writes only the approved ones, to
   AGENTS.md, the matching skill, docs/visual-design-language.md, or a
   lib/checks/ check. Run only when Ted asks (/learn-taste, "learn from this
@@ -80,9 +80,9 @@ token, or exception.
 | Workflow or code convention across the repo | `AGENTS.md`, matching section — keep it lean |
 | Checkable by code | New `lib/checks/{name}.check.js` (picked up by `npm run check`) + one-line rule above |
 
-**Never write to DESIGN.md** — `/impeccable document` regenerates it. Never
-write rules into harness adapters (`CLAUDE.md`, `.cursor/rules/`); AGENTS.md ›
-Agent file layout.
+**Never write to DESIGN.md** — the impeccable skill regenerates it (not in this
+repo; if it isn't installed, ask Ted). Never write rules into harness adapters;
+see AGENTS.md › Agent file layout.
 
 Entry format — the comment keeps the date and Ted's words so a later conflict
 shows which is newer:

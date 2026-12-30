@@ -1,4 +1,4 @@
-# Visual Design Language — Cursor Guardrails
+# Visual Design Language — Guardrails
 
 This document defines the visual design constraints and direction for tedgoas.com. Use it as guardrails when generating design variations. The goal is to explore within these boundaries — not to invent a new palette or layout system.
 

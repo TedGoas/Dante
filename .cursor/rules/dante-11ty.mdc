@@ -1,6 +1,0 @@
----
-description: Dante — follow AGENTS.md (single source of truth for all agents)
-alwaysApply: true
----
-
-All project rules live in `AGENTS.md` at the repo root, and workflows live in `.agents/skills/`. Read and follow them. Do not add rules to this file; it is a pointer only (see AGENTS.md *Agent file layout*).

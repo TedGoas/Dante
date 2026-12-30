@@ -186,7 +186,7 @@ Generic pieces for "AI working on a loan file". Recombine; don't treat `LoanDeta
 
 ## Motion
 
-Patterns are inspired by [beautifului.dev](https://www.beautifului.dev/) (loading state, thinking, streaming text, approval card, diff table, task rows, tool chips, search, selection actions, sidebar glide). Its motion values aren't public, so the craft follows the repo skill [`.cursor/skills/motion/SKILL.md`](../.cursor/skills/motion/SKILL.md).
+Patterns are inspired by [beautifului.dev](https://www.beautifului.dev/) (loading state, thinking, streaming text, approval card, diff table, task rows, tool chips, search, selection actions, sidebar glide). Its motion values aren't public, so the craft follows the repo skill [`.agents/skills/motion/SKILL.md`](../.agents/skills/motion/SKILL.md).
 
 - **Beats** live in `MOTION` (`src/lib/motion.ts`), and the CSS keyframes in `index.css` match them: ease `cubic-bezier(0.23, 1, 0.32, 1)`, chrome 120–220ms, exits 140ms, stagger 50ms, stream 28ms/word, sweep 270ms/row.
 - **Never animate text on load.** Streaming only answers an action (Regenerate, a copilot message). `AiSummary` takes `stream` for the rare case that needs it on load.

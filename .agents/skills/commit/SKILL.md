@@ -35,12 +35,12 @@ description: >-
 - `src/posts/`, work entries → `content` or `feat`
 - `src/assets/css/`, themes → `style` or `perf`
 - `.eleventy.js`, `_data`, layouts, includes → `chore` or `fix`
-- `AGENTS.md`, `.agents/`, harness adapters (`.claude/`, `.codex/`, `.cursor/`) → `chore`
+- `AGENTS.md`, `.agents/`, `.githooks/`, harness adapters (see AGENTS.md › Agent file layout) → `chore`
 
 ## Workflow
 
 1. **Status check first** — If the user asks “did we commit?” / “is this committed?” / similar, run `git status` (and `git log -1` if useful) and answer from that. Do **not** create a new commit unless they explicitly ask to commit.
-2. **Feature branch** — Run `git branch --show-current`. If on `main` (or the default branch), create a descriptive feature branch before staging (`git checkout -b <name>`; use Ted's name if he gave one) and tell him its name — don't ask. Then continue. (AGENTS.md *Branch first*; the guard hook blocks commits on `main`.)
+2. **Feature branch** — Run `git branch --show-current`. If on `main` (or the default branch), create a descriptive feature branch before staging (`git checkout -b <name>`; use Ted's name if he gave one) and tell him its name — don't ask. Then continue. (AGENTS.md *Branch first*; the git hooks block `git commit` on `main`.)
 3. **Review** — `git status`; `git diff` (staged and unstaged) so the message matches what will be committed.
 4. **Dirty tree** — List every modified/untracked path. Separate **this task** from leftovers (other agents, WIP, unrelated experiments).
 5. **Stage selectively** — `git add <paths>` or `git add -p` for **only** the task paths. Never `git add -A` / `git add .` when unrelated changes exist.
